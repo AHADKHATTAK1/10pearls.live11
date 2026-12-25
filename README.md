@@ -51,6 +51,14 @@ Streamlit opens at `http://localhost:8501`. To preview the Vercel files without 
 python -m http.server 8502 --directory public
 ```
 
+## Tests
+
+Run the focused agent workflow tests with:
+
+```powershell
+python -m unittest discover -s tests
+```
+
 ## Data sources and fusion
 
 - **Weather:** Open-Meteo Forecast API for live/future hours and Historical Forecast API for backfill; the optional OpenWeather 3-hour feed fills only missing aligned values.

@@ -493,14 +493,16 @@ def run_agent_graph(features: pd.DataFrame, force_report: bool = False) -> dict[
         "previous_state": previous_state,
     }
     try:
-        result = _build_graph().invoke(initial)
-        engine = "langgraph"
+        graph = _build_graph()
     except ImportError:
         state = dict(initial)
         for node in (_forecast_node, _alert_node, _report_node, _drift_node):
             state.update(node(state))
         result = state
         engine = "sequential_fallback"
+    else:
+        result = graph.invoke(initial)
+        engine = "langgraph"
     result["engine"] = engine
     store.write_json("forecast_state", {
         "updated_at": _now().isoformat(),

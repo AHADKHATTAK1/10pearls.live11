@@ -1,6 +1,7 @@
 """AgentWeather Streamlit dashboard."""
 from __future__ import annotations
 
+from html import escape
 import json
 from pathlib import Path
 from typing import Any
@@ -158,9 +159,12 @@ if "forecast_created_at" in forecasts:
         created = values.max().tz_convert(SETTINGS.timezone).strftime("%d %b, %H:%M %Z")
 source_list = imputation_report.get("active_sources", [])
 source_label = "Open-Meteo" if any("open_meteo" in str(source) for source in source_list) else ", ".join(source_list) or "Local forecast"
+city_html = escape(SETTINGS.city)
+source_html = escape(source_label)
+model_html = escape(str(model_label))
 
-st.markdown(f'<div class="brand"><div class="brand-icon">☀</div><div><div class="brand-name">AgentWeather</div><div class="brand-sub">WEATHER INTELLIGENCE</div></div><div class="brand-meta">{SETTINGS.city} · Live outlook · Hourly updates</div></div>', unsafe_allow_html=True)
-st.markdown(f'<section class="hero"><div class="hero-kicker">24-hour weather & air-quality outlook</div><div class="hero-title">{SETTINGS.city}, Pakistan</div><div class="hero-note">Clear forecasts, practical alerts, and data health—together in one view.</div><div class="hero-meta"><span>Forecast created · {created}</span><span>Feed · {source_label}</span><span>Model · {model_label}</span></div></section>', unsafe_allow_html=True)
+st.markdown(f'<div class="brand"><div class="brand-icon">☀</div><div><div class="brand-name">AgentWeather</div><div class="brand-sub">WEATHER INTELLIGENCE</div></div><div class="brand-meta">{city_html} · Live outlook · Hourly updates</div></div>', unsafe_allow_html=True)
+st.markdown(f'<section class="hero"><div class="hero-kicker">24-hour weather & air-quality outlook</div><div class="hero-title">{city_html}, Pakistan</div><div class="hero-note">Clear forecasts, practical alerts, and data health—together in one view.</div><div class="hero-meta"><span>Forecast created · {created}</span><span>Feed · {source_html}</span><span>Model · {model_html}</span></div></section>', unsafe_allow_html=True)
 
 with st.sidebar:
     st.markdown("### Station controls")
