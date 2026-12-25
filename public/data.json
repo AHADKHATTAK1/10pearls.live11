@@ -1,0 +1,6044 @@
+{
+  "generated_at": "2026-12-25T20:46:48.475807+00:00",
+  "city": "Islamabad",
+  "timezone": "Asia/Karachi",
+  "source": "Open-Meteo feature forecast",
+  "model": "per_metric_champion",
+  "metrics": {
+    "aqi": {
+      "value": 115.0,
+      "unit": "US AQI",
+      "label": "Air quality"
+    },
+    "temperature": {
+      "value": 10.4,
+      "unit": "°C",
+      "label": "Temperature",
+      "low": 9.8,
+      "high": 15.4
+    },
+    "rain": {
+      "value": 6.3,
+      "unit": "mm",
+      "probability": 98.0,
+      "label": "Precipitation"
+    },
+    "humidity": {
+      "value": 91.0,
+      "unit": "%",
+      "label": "Humidity"
+    },
+    "uv_index": {
+      "value": 0.3,
+      "unit": "",
+      "label": "UV index"
+    },
+    "wind": {
+      "value": 7.0,
+      "unit": "km/h",
+      "direction": 350.0,
+      "label": "Wind"
+    }
+  },
+  "forecast": [
+    {
+      "timestamp": "2026-12-25T21:00:00+00:00",
+      "aqi": 115,
+      "temperature": 10.4,
+      "precipitation_mm": 1.6,
+      "rain_probability": 98.0,
+      "humidity": 91,
+      "uv_index": 0.0,
+      "wind_speed": 7.0,
+      "wind_direction": 350
+    },
+    {
+      "timestamp": "2026-12-25T22:00:00+00:00",
+      "aqi": 112,
+      "temperature": 10.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 93.0,
+      "humidity": 90,
+      "uv_index": 0.0,
+      "wind_speed": 7.4,
+      "wind_direction": 13
+    },
+    {
+      "timestamp": "2026-12-25T23:00:00+00:00",
+      "aqi": 109,
+      "temperature": 11.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 86.0,
+      "humidity": 89,
+      "uv_index": 0.0,
+      "wind_speed": 5.5,
+      "wind_direction": 27
+    },
+    {
+      "timestamp": "2026-12-26T00:00:00+00:00",
+      "aqi": 107,
+      "temperature": 11.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 76.0,
+      "humidity": 87,
+      "uv_index": 0.0,
+      "wind_speed": 4.4,
+      "wind_direction": 27
+    },
+    {
+      "timestamp": "2026-12-26T01:00:00+00:00",
+      "aqi": 104,
+      "temperature": 11.4,
+      "precipitation_mm": 0.6,
+      "rain_probability": 61.0,
+      "humidity": 91,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 32
+    },
+    {
+      "timestamp": "2026-12-26T02:00:00+00:00",
+      "aqi": 101,
+      "temperature": 11.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 45.0,
+      "humidity": 85,
+      "uv_index": 0.0,
+      "wind_speed": 0.8,
+      "wind_direction": 315
+    },
+    {
+      "timestamp": "2026-12-26T03:00:00+00:00",
+      "aqi": 99,
+      "temperature": 11.3,
+      "precipitation_mm": 0.1,
+      "rain_probability": 35.0,
+      "humidity": 88,
+      "uv_index": 0.0,
+      "wind_speed": 1.7,
+      "wind_direction": 13
+    },
+    {
+      "timestamp": "2026-12-26T04:00:00+00:00",
+      "aqi": 97,
+      "temperature": 12.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 37.0,
+      "humidity": 86,
+      "uv_index": 0.2,
+      "wind_speed": 1.8,
+      "wind_direction": 66
+    },
+    {
+      "timestamp": "2026-12-26T05:00:00+00:00",
+      "aqi": 95,
+      "temperature": 13.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 45.0,
+      "humidity": 77,
+      "uv_index": 0.15,
+      "wind_speed": 4.3,
+      "wind_direction": 66
+    },
+    {
+      "timestamp": "2026-12-26T06:00:00+00:00",
+      "aqi": 92,
+      "temperature": 13.4,
+      "precipitation_mm": 0.4,
+      "rain_probability": 55.0,
+      "humidity": 76,
+      "uv_index": 0.3,
+      "wind_speed": 8.3,
+      "wind_direction": 92
+    },
+    {
+      "timestamp": "2026-12-26T07:00:00+00:00",
+      "aqi": 90,
+      "temperature": 13.9,
+      "precipitation_mm": 0.5,
+      "rain_probability": 68.0,
+      "humidity": 79,
+      "uv_index": 0.2,
+      "wind_speed": 9.1,
+      "wind_direction": 126
+    },
+    {
+      "timestamp": "2026-12-26T08:00:00+00:00",
+      "aqi": 88,
+      "temperature": 14.4,
+      "precipitation_mm": 0.2,
+      "rain_probability": 82.0,
+      "humidity": 78,
+      "uv_index": 0.15,
+      "wind_speed": 9.3,
+      "wind_direction": 146
+    },
+    {
+      "timestamp": "2026-12-26T09:00:00+00:00",
+      "aqi": 86,
+      "temperature": 15.4,
+      "precipitation_mm": 0.1,
+      "rain_probability": 92.0,
+      "humidity": 71,
+      "uv_index": 0.3,
+      "wind_speed": 9.6,
+      "wind_direction": 131
+    },
+    {
+      "timestamp": "2026-12-26T10:00:00+00:00",
+      "aqi": 84,
+      "temperature": 13.3,
+      "precipitation_mm": 0.5,
+      "rain_probability": 94.0,
+      "humidity": 83,
+      "uv_index": 0.1,
+      "wind_speed": 11.0,
+      "wind_direction": 131
+    },
+    {
+      "timestamp": "2026-12-26T11:00:00+00:00",
+      "aqi": 83,
+      "temperature": 11.3,
+      "precipitation_mm": 0.9,
+      "rain_probability": 91.0,
+      "humidity": 94,
+      "uv_index": 0.05,
+      "wind_speed": 8.0,
+      "wind_direction": 175
+    },
+    {
+      "timestamp": "2026-12-26T12:00:00+00:00",
+      "aqi": 81,
+      "temperature": 11.1,
+      "precipitation_mm": 1.2,
+      "rain_probability": 86.0,
+      "humidity": 93,
+      "uv_index": 0.05,
+      "wind_speed": 3.5,
+      "wind_direction": 102
+    },
+    {
+      "timestamp": "2026-12-26T13:00:00+00:00",
+      "aqi": 80,
+      "temperature": 11.2,
+      "precipitation_mm": 0.1,
+      "rain_probability": 79.0,
+      "humidity": 89,
+      "uv_index": 0.0,
+      "wind_speed": 6.5,
+      "wind_direction": 46
+    },
+    {
+      "timestamp": "2026-12-26T14:00:00+00:00",
+      "aqi": 78,
+      "temperature": 10.5,
+      "precipitation_mm": 0.1,
+      "rain_probability": 70.0,
+      "humidity": 90,
+      "uv_index": 0.0,
+      "wind_speed": 3.8,
+      "wind_direction": 8
+    },
+    {
+      "timestamp": "2026-12-26T15:00:00+00:00",
+      "aqi": 76,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 61.0,
+      "humidity": 90,
+      "uv_index": 0.0,
+      "wind_speed": 6.5,
+      "wind_direction": 46
+    },
+    {
+      "timestamp": "2026-12-26T16:00:00+00:00",
+      "aqi": 75,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 52.0,
+      "humidity": 91,
+      "uv_index": 0.0,
+      "wind_speed": 7.3,
+      "wind_direction": 48
+    },
+    {
+      "timestamp": "2026-12-26T17:00:00+00:00",
+      "aqi": 74,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 43.0,
+      "humidity": 91,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 56
+    },
+    {
+      "timestamp": "2026-12-26T18:00:00+00:00",
+      "aqi": 72,
+      "temperature": 9.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 35.0,
+      "humidity": 92,
+      "uv_index": 0.0,
+      "wind_speed": 2.7,
+      "wind_direction": 332
+    },
+    {
+      "timestamp": "2026-12-26T19:00:00+00:00",
+      "aqi": 71,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 28.0,
+      "humidity": 92,
+      "uv_index": 0.0,
+      "wind_speed": 1.6,
+      "wind_direction": 333
+    },
+    {
+      "timestamp": "2026-12-26T20:00:00+00:00",
+      "aqi": 70,
+      "temperature": 11.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 21.0,
+      "humidity": 87,
+      "uv_index": 0.0,
+      "wind_speed": 3.2,
+      "wind_direction": 19
+    }
+  ],
+  "alerts": [
+    {
+      "metric": "aqi",
+      "severity": "high",
+      "title": "Air quality unhealthy for sensitive groups",
+      "threshold": 151,
+      "value": 152.63715363782526,
+      "message": "US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion.",
+      "audience": "sensitive groups"
+    },
+    {
+      "metric": "humidity",
+      "severity": "advisory",
+      "title": "Very high humidity",
+      "threshold": 90,
+      "value": 93.78915500611512,
+      "message": "Humidity reaches 94%; take rest breaks and stay hydrated during outdoor work.",
+      "audience": "general public"
+    }
+  ],
+  "audience_advisories": {
+    "general_public": [
+      "US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion."
+    ],
+    "sensitive_groups": [
+      "US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion."
+    ],
+    "outdoor_workers": [
+      "US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion.",
+      "Humidity reaches 94%; take rest breaks and stay hydrated during outdoor work."
+    ]
+  },
+  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 9.7 °C in the first hour. Forecast US AQI peaks near 153. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 22%. Humidity starts near 80%. UV index may peak near 3.0. Winds may reach 6.9 km/h. Advisory: US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion.; Humidity reaches 94%; take rest breaks and stay hydrated during outdoor work.",
+  "history": [
+    {
+      "timestamp": "2026-12-12T00:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 8.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 89.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.7,
+      "wind_direction": 328.0
+    },
+    {
+      "timestamp": "2026-12-12T01:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 7.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 89.0,
+      "uv_index": 0.44,
+      "wind_speed": 1.1,
+      "wind_direction": 342.0
+    },
+    {
+      "timestamp": "2026-12-12T02:00:00+00:00",
+      "aqi": 149.0,
+      "temperature": 7.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 85.0,
+      "uv_index": 0.88,
+      "wind_speed": 2.5,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-12T03:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 8.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 1.31,
+      "wind_speed": 5.6,
+      "wind_direction": 301.0
+    },
+    {
+      "timestamp": "2026-12-12T04:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 11.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 76.0,
+      "uv_index": 1.75,
+      "wind_speed": 5.6,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-12T05:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 13.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 65.0,
+      "uv_index": 2.19,
+      "wind_speed": 3.6,
+      "wind_direction": 300.0
+    },
+    {
+      "timestamp": "2026-12-12T06:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 15.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 57.0,
+      "uv_index": 2.62,
+      "wind_speed": 7.7,
+      "wind_direction": 300.0
+    },
+    {
+      "timestamp": "2026-12-12T07:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 16.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 2.62,
+      "wind_speed": 10.1,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-12T08:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 16.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 54.0,
+      "uv_index": 3.5,
+      "wind_speed": 12.8,
+      "wind_direction": 299.0
+    },
+    {
+      "timestamp": "2026-12-12T09:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 16.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 56.0,
+      "uv_index": 2.95,
+      "wind_speed": 13.1,
+      "wind_direction": 302.0
+    },
+    {
+      "timestamp": "2026-12-12T10:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 16.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 56.0,
+      "uv_index": 2.05,
+      "wind_speed": 12.0,
+      "wind_direction": 305.0
+    },
+    {
+      "timestamp": "2026-12-12T11:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 15.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 60.0,
+      "uv_index": 1.05,
+      "wind_speed": 9.6,
+      "wind_direction": 303.0
+    },
+    {
+      "timestamp": "2026-12-12T12:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 13.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.2,
+      "wind_speed": 11.0,
+      "wind_direction": 302.0
+    },
+    {
+      "timestamp": "2026-12-12T13:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 12.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 70.0,
+      "uv_index": 0.0,
+      "wind_speed": 11.1,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-12T14:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 11.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.8,
+      "wind_direction": 316.0
+    },
+    {
+      "timestamp": "2026-12-12T15:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 11.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 11.2,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-12T16:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 10.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 74.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.7,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-12T17:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 9.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.5,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-12T18:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.8,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-12T19:00:00+00:00",
+      "aqi": 149.0,
+      "temperature": 9.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.3,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-12T20:00:00+00:00",
+      "aqi": 145.0,
+      "temperature": 9.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 79.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.2,
+      "wind_direction": 325.0
+    },
+    {
+      "timestamp": "2026-12-12T21:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 81.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.6,
+      "wind_direction": 331.0
+    },
+    {
+      "timestamp": "2026-12-12T22:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 8.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 82.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.6,
+      "wind_direction": 311.0
+    },
+    {
+      "timestamp": "2026-12-12T23:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 8.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.6,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-13T00:00:00+00:00",
+      "aqi": 135.0,
+      "temperature": 8.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.6,
+      "wind_direction": 306.0
+    },
+    {
+      "timestamp": "2026-12-13T01:00:00+00:00",
+      "aqi": 133.0,
+      "temperature": 7.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.07,
+      "wind_speed": 3.6,
+      "wind_direction": 330.0
+    },
+    {
+      "timestamp": "2026-12-13T02:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 7.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.13,
+      "wind_speed": 1.9,
+      "wind_direction": 319.0
+    },
+    {
+      "timestamp": "2026-12-13T03:00:00+00:00",
+      "aqi": 128.0,
+      "temperature": 8.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.2,
+      "wind_speed": 2.1,
+      "wind_direction": 290.0
+    },
+    {
+      "timestamp": "2026-12-13T04:00:00+00:00",
+      "aqi": 126.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 1.0,
+      "wind_speed": 3.1,
+      "wind_direction": 277.0
+    },
+    {
+      "timestamp": "2026-12-13T05:00:00+00:00",
+      "aqi": 126.0,
+      "temperature": 12.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 69.0,
+      "uv_index": 2.0,
+      "wind_speed": 2.6,
+      "wind_direction": 258.0
+    },
+    {
+      "timestamp": "2026-12-13T06:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 14.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 64.0,
+      "uv_index": 2.9,
+      "wind_speed": 6.3,
+      "wind_direction": 290.0
+    },
+    {
+      "timestamp": "2026-12-13T07:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 15.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 53.0,
+      "uv_index": 3.17,
+      "wind_speed": 8.2,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-13T08:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 16.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 46.0,
+      "uv_index": 3.45,
+      "wind_speed": 10.6,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-13T09:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 16.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 43.0,
+      "uv_index": 2.75,
+      "wind_speed": 11.4,
+      "wind_direction": 289.0
+    },
+    {
+      "timestamp": "2026-12-13T10:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 15.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 43.0,
+      "uv_index": 2.05,
+      "wind_speed": 9.5,
+      "wind_direction": 291.0
+    },
+    {
+      "timestamp": "2026-12-13T11:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 14.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 48.0,
+      "uv_index": 1.64,
+      "wind_speed": 7.7,
+      "wind_direction": 279.0
+    },
+    {
+      "timestamp": "2026-12-13T12:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 12.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 47.0,
+      "uv_index": 1.23,
+      "wind_speed": 8.5,
+      "wind_direction": 305.0
+    },
+    {
+      "timestamp": "2026-12-13T13:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 11.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 50.0,
+      "uv_index": 0.82,
+      "wind_speed": 7.6,
+      "wind_direction": 326.0
+    },
+    {
+      "timestamp": "2026-12-13T14:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 53.0,
+      "uv_index": 0.41,
+      "wind_speed": 7.2,
+      "wind_direction": 333.0
+    },
+    {
+      "timestamp": "2026-12-13T15:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 9.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 54.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.9,
+      "wind_direction": 333.0
+    },
+    {
+      "timestamp": "2026-12-13T16:00:00+00:00",
+      "aqi": 118.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 54.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 334.0
+    },
+    {
+      "timestamp": "2026-12-13T17:00:00+00:00",
+      "aqi": 117.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 55.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.4,
+      "wind_direction": 331.0
+    },
+    {
+      "timestamp": "2026-12-13T18:00:00+00:00",
+      "aqi": 116.0,
+      "temperature": 9.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 55.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.6,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-13T19:00:00+00:00",
+      "aqi": 115.0,
+      "temperature": 8.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 61.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.7,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-13T20:00:00+00:00",
+      "aqi": 115.0,
+      "temperature": 7.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 64.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.1,
+      "wind_direction": 319.0
+    },
+    {
+      "timestamp": "2026-12-13T21:00:00+00:00",
+      "aqi": 116.0,
+      "temperature": 6.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 66.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.9,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-13T22:00:00+00:00",
+      "aqi": 118.0,
+      "temperature": 6.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.0,
+      "wind_direction": 328.0
+    },
+    {
+      "timestamp": "2026-12-13T23:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 6.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.3,
+      "wind_direction": 327.0
+    },
+    {
+      "timestamp": "2026-12-14T00:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 7.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 62.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.7,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-14T01:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 6.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.6,
+      "wind_direction": 324.0
+    },
+    {
+      "timestamp": "2026-12-14T02:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 6.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 66.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.5,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-14T03:00:00+00:00",
+      "aqi": 119.0,
+      "temperature": 6.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.2,
+      "wind_speed": 4.7,
+      "wind_direction": 310.0
+    },
+    {
+      "timestamp": "2026-12-14T04:00:00+00:00",
+      "aqi": 120.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 64.0,
+      "uv_index": 0.95,
+      "wind_speed": 4.2,
+      "wind_direction": 310.0
+    },
+    {
+      "timestamp": "2026-12-14T05:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 11.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 57.0,
+      "uv_index": 2.0,
+      "wind_speed": 2.2,
+      "wind_direction": 261.0
+    },
+    {
+      "timestamp": "2026-12-14T06:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 13.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 2.5,
+      "wind_speed": 6.6,
+      "wind_direction": 287.0
+    },
+    {
+      "timestamp": "2026-12-14T07:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 15.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 44.0,
+      "uv_index": 3.0,
+      "wind_speed": 8.3,
+      "wind_direction": 292.0
+    },
+    {
+      "timestamp": "2026-12-14T08:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 15.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 42.0,
+      "uv_index": 3.5,
+      "wind_speed": 10.8,
+      "wind_direction": 291.0
+    },
+    {
+      "timestamp": "2026-12-14T09:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 15.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 44.0,
+      "uv_index": 3.0,
+      "wind_speed": 11.8,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-14T10:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 15.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 46.0,
+      "uv_index": 2.62,
+      "wind_speed": 10.0,
+      "wind_direction": 300.0
+    },
+    {
+      "timestamp": "2026-12-14T11:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 13.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 55.0,
+      "uv_index": 2.25,
+      "wind_speed": 6.7,
+      "wind_direction": 294.0
+    },
+    {
+      "timestamp": "2026-12-14T12:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 11.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 59.0,
+      "uv_index": 1.88,
+      "wind_speed": 9.8,
+      "wind_direction": 298.0
+    },
+    {
+      "timestamp": "2026-12-14T13:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 10.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 60.0,
+      "uv_index": 1.5,
+      "wind_speed": 9.9,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-14T14:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 9.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 64.0,
+      "uv_index": 1.12,
+      "wind_speed": 9.6,
+      "wind_direction": 327.0
+    },
+    {
+      "timestamp": "2026-12-14T15:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 65.0,
+      "uv_index": 0.75,
+      "wind_speed": 8.4,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-14T16:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 8.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 61.0,
+      "uv_index": 0.75,
+      "wind_speed": 9.0,
+      "wind_direction": 308.0
+    },
+    {
+      "timestamp": "2026-12-14T17:00:00+00:00",
+      "aqi": 126.0,
+      "temperature": 8.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 57.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.1,
+      "wind_direction": 308.0
+    },
+    {
+      "timestamp": "2026-12-14T18:00:00+00:00",
+      "aqi": 127.0,
+      "temperature": 8.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 60.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.3,
+      "wind_direction": 306.0
+    },
+    {
+      "timestamp": "2026-12-14T19:00:00+00:00",
+      "aqi": 126.0,
+      "temperature": 7.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 62.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-14T20:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 7.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 65.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.2,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-14T21:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 6.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 68.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.5,
+      "wind_direction": 316.0
+    },
+    {
+      "timestamp": "2026-12-14T22:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 6.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.3,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-14T23:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 6.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 72.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.4,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-15T00:00:00+00:00",
+      "aqi": 121.0,
+      "temperature": 5.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 79.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.2,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-15T01:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 5.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 74.0,
+      "uv_index": 0.25,
+      "wind_speed": 3.4,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-15T02:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 5.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 68.0,
+      "uv_index": 0.5,
+      "wind_speed": 3.4,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-15T03:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 6.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.75,
+      "wind_speed": 3.1,
+      "wind_direction": 301.0
+    },
+    {
+      "timestamp": "2026-12-15T04:00:00+00:00",
+      "aqi": 127.0,
+      "temperature": 9.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 55.0,
+      "uv_index": 1.0,
+      "wind_speed": 3.2,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-15T05:00:00+00:00",
+      "aqi": 129.0,
+      "temperature": 11.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 48.0,
+      "uv_index": 1.98,
+      "wind_speed": 0.3,
+      "wind_direction": 135.0
+    },
+    {
+      "timestamp": "2026-12-15T06:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 12.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 46.0,
+      "uv_index": 2.95,
+      "wind_speed": 3.0,
+      "wind_direction": 303.0
+    },
+    {
+      "timestamp": "2026-12-15T07:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 14.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 41.0,
+      "uv_index": 3.5,
+      "wind_speed": 3.7,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-15T08:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 15.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 38.0,
+      "uv_index": 2.85,
+      "wind_speed": 6.1,
+      "wind_direction": 284.0
+    },
+    {
+      "timestamp": "2026-12-15T09:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 15.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 39.0,
+      "uv_index": 2.2,
+      "wind_speed": 7.5,
+      "wind_direction": 280.0
+    },
+    {
+      "timestamp": "2026-12-15T10:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 15.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 40.0,
+      "uv_index": 1.55,
+      "wind_speed": 7.3,
+      "wind_direction": 279.0
+    },
+    {
+      "timestamp": "2026-12-15T11:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 13.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 50.0,
+      "uv_index": 0.9,
+      "wind_speed": 4.7,
+      "wind_direction": 272.0
+    },
+    {
+      "timestamp": "2026-12-15T12:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 11.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 56.0,
+      "uv_index": 0.25,
+      "wind_speed": 6.6,
+      "wind_direction": 279.0
+    },
+    {
+      "timestamp": "2026-12-15T13:00:00+00:00",
+      "aqi": 132.0,
+      "temperature": 10.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.7,
+      "wind_direction": 314.0
+    },
+    {
+      "timestamp": "2026-12-15T14:00:00+00:00",
+      "aqi": 134.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 70.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.1,
+      "wind_direction": 333.0
+    },
+    {
+      "timestamp": "2026-12-15T15:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 8.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.3,
+      "wind_direction": 343.0
+    },
+    {
+      "timestamp": "2026-12-15T16:00:00+00:00",
+      "aqi": 137.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.5,
+      "wind_direction": 351.0
+    },
+    {
+      "timestamp": "2026-12-15T17:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 65.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.1,
+      "wind_direction": 350.0
+    },
+    {
+      "timestamp": "2026-12-15T18:00:00+00:00",
+      "aqi": 143.0,
+      "temperature": 9.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 59.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.4,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-15T19:00:00+00:00",
+      "aqi": 146.0,
+      "temperature": 8.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 58.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.1,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-15T20:00:00+00:00",
+      "aqi": 149.0,
+      "temperature": 8.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 59.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.1,
+      "wind_direction": 345.0
+    },
+    {
+      "timestamp": "2026-12-15T21:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 7.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 61.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.1,
+      "wind_direction": 360.0
+    },
+    {
+      "timestamp": "2026-12-15T22:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 7.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.0,
+      "wind_direction": 45.0
+    },
+    {
+      "timestamp": "2026-12-15T23:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 7.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.0,
+      "wind_direction": 25.0
+    },
+    {
+      "timestamp": "2026-12-16T00:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 8.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.5,
+      "humidity": 65.0,
+      "uv_index": 0.03,
+      "wind_speed": 0.6,
+      "wind_direction": 304.0
+    },
+    {
+      "timestamp": "2026-12-16T01:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 7.7,
+      "precipitation_mm": 0.2,
+      "rain_probability": 11.0,
+      "humidity": 64.0,
+      "uv_index": 0.05,
+      "wind_speed": 0.3,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-16T02:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 7.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 16.5,
+      "humidity": 66.0,
+      "uv_index": 0.07,
+      "wind_speed": 3.5,
+      "wind_direction": 69.0
+    },
+    {
+      "timestamp": "2026-12-16T03:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 8.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 22.0,
+      "humidity": 69.0,
+      "uv_index": 0.1,
+      "wind_speed": 4.7,
+      "wind_direction": 32.0
+    },
+    {
+      "timestamp": "2026-12-16T04:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 9.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 43.33,
+      "humidity": 67.0,
+      "uv_index": 0.58,
+      "wind_speed": 4.1,
+      "wind_direction": 311.0
+    },
+    {
+      "timestamp": "2026-12-16T05:00:00+00:00",
+      "aqi": 156.0,
+      "temperature": 9.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 64.67,
+      "humidity": 68.0,
+      "uv_index": 1.07,
+      "wind_speed": 6.1,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-16T06:00:00+00:00",
+      "aqi": 157.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 86.0,
+      "humidity": 67.0,
+      "uv_index": 1.55,
+      "wind_speed": 6.6,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-16T07:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 11.7,
+      "precipitation_mm": 0.1,
+      "rain_probability": 82.25,
+      "humidity": 65.0,
+      "uv_index": 1.49,
+      "wind_speed": 3.6,
+      "wind_direction": 3.0
+    },
+    {
+      "timestamp": "2026-12-16T08:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 12.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 78.5,
+      "humidity": 56.0,
+      "uv_index": 1.43,
+      "wind_speed": 0.6,
+      "wind_direction": 124.0
+    },
+    {
+      "timestamp": "2026-12-16T09:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 12.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 74.75,
+      "humidity": 56.0,
+      "uv_index": 1.36,
+      "wind_speed": 1.9,
+      "wind_direction": 112.0
+    },
+    {
+      "timestamp": "2026-12-16T10:00:00+00:00",
+      "aqi": 159.0,
+      "temperature": 12.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 71.0,
+      "humidity": 51.0,
+      "uv_index": 1.3,
+      "wind_speed": 5.0,
+      "wind_direction": 109.0
+    },
+    {
+      "timestamp": "2026-12-16T11:00:00+00:00",
+      "aqi": 159.0,
+      "temperature": 12.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 44.0,
+      "humidity": 57.0,
+      "uv_index": 1.0,
+      "wind_speed": 3.8,
+      "wind_direction": 93.0
+    },
+    {
+      "timestamp": "2026-12-16T12:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 11.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 27.0,
+      "humidity": 66.0,
+      "uv_index": 0.5,
+      "wind_speed": 4.7,
+      "wind_direction": 97.0
+    },
+    {
+      "timestamp": "2026-12-16T13:00:00+00:00",
+      "aqi": 159.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 10.0,
+      "humidity": 68.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.4,
+      "wind_direction": 90.0
+    },
+    {
+      "timestamp": "2026-12-16T14:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 9.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 8.0,
+      "humidity": 69.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.2,
+      "wind_direction": 63.0
+    },
+    {
+      "timestamp": "2026-12-16T15:00:00+00:00",
+      "aqi": 157.0,
+      "temperature": 9.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 6.0,
+      "humidity": 68.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.4,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-16T16:00:00+00:00",
+      "aqi": 156.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 4.0,
+      "humidity": 72.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.6,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-16T17:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 8.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 335.0
+    },
+    {
+      "timestamp": "2026-12-16T18:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 7.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 76.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.7,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-16T19:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 6.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.5,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-16T20:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 6.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 77.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.4,
+      "wind_direction": 321.0
+    },
+    {
+      "timestamp": "2026-12-16T21:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 6.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 77.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.3,
+      "wind_direction": 327.0
+    },
+    {
+      "timestamp": "2026-12-16T22:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 5.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 79.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.8,
+      "wind_direction": 328.0
+    },
+    {
+      "timestamp": "2026-12-16T23:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 5.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.3,
+      "wind_direction": 325.0
+    },
+    {
+      "timestamp": "2026-12-17T00:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 4.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 84.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.6,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-17T01:00:00+00:00",
+      "aqi": 149.0,
+      "temperature": 4.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 85.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.8,
+      "wind_direction": 321.0
+    },
+    {
+      "timestamp": "2026-12-17T02:00:00+00:00",
+      "aqi": 149.0,
+      "temperature": 4.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 82.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.3,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-17T03:00:00+00:00",
+      "aqi": 146.0,
+      "temperature": 5.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 79.0,
+      "uv_index": 0.47,
+      "wind_speed": 7.4,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-17T04:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 8.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 72.0,
+      "uv_index": 0.95,
+      "wind_speed": 6.1,
+      "wind_direction": 304.0
+    },
+    {
+      "timestamp": "2026-12-17T05:00:00+00:00",
+      "aqi": 135.0,
+      "temperature": 10.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 62.0,
+      "uv_index": 1.93,
+      "wind_speed": 4.2,
+      "wind_direction": 288.0
+    },
+    {
+      "timestamp": "2026-12-17T06:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 12.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 58.0,
+      "uv_index": 2.9,
+      "wind_speed": 8.0,
+      "wind_direction": 308.0
+    },
+    {
+      "timestamp": "2026-12-17T07:00:00+00:00",
+      "aqi": 127.0,
+      "temperature": 13.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 53.0,
+      "uv_index": 3.2,
+      "wind_speed": 7.2,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-17T08:00:00+00:00",
+      "aqi": 125.0,
+      "temperature": 14.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 3.5,
+      "wind_speed": 8.4,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-17T09:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 14.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 3.0,
+      "wind_speed": 10.0,
+      "wind_direction": 283.0
+    },
+    {
+      "timestamp": "2026-12-17T10:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 13.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 53.0,
+      "uv_index": 2.1,
+      "wind_speed": 10.0,
+      "wind_direction": 287.0
+    },
+    {
+      "timestamp": "2026-12-17T11:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 12.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 59.0,
+      "uv_index": 1.1,
+      "wind_speed": 8.4,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-17T12:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 10.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.25,
+      "wind_speed": 10.6,
+      "wind_direction": 302.0
+    },
+    {
+      "timestamp": "2026-12-17T13:00:00+00:00",
+      "aqi": 123.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 68.0,
+      "uv_index": 0.12,
+      "wind_speed": 9.7,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-17T14:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 8.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.4,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-17T15:00:00+00:00",
+      "aqi": 127.0,
+      "temperature": 7.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 77.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.3,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-17T16:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 7.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 77.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.7,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-17T17:00:00+00:00",
+      "aqi": 134.0,
+      "temperature": 6.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.8,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-17T18:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 6.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 11.2,
+      "wind_direction": 308.0
+    },
+    {
+      "timestamp": "2026-12-17T19:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 6.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.9,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-17T20:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 6.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 82.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.1,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-17T21:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 5.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 9.4,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-17T22:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 5.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.4,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-17T23:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 5.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 84.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.6,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-18T00:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 5.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 86.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-18T01:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 5.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.1,
+      "wind_direction": 319.0
+    },
+    {
+      "timestamp": "2026-12-18T02:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 4.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.0,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-18T03:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 6.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 74.0,
+      "uv_index": 0.15,
+      "wind_speed": 6.7,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-18T04:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 8.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 66.0,
+      "uv_index": 0.9,
+      "wind_speed": 5.4,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-18T05:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 11.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 56.0,
+      "uv_index": 1.44,
+      "wind_speed": 4.4,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-18T06:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 12.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 1.98,
+      "wind_speed": 6.7,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-18T07:00:00+00:00",
+      "aqi": 141.0,
+      "temperature": 13.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 49.0,
+      "uv_index": 2.51,
+      "wind_speed": 6.8,
+      "wind_direction": 302.0
+    },
+    {
+      "timestamp": "2026-12-18T08:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 14.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 47.0,
+      "uv_index": 3.05,
+      "wind_speed": 7.3,
+      "wind_direction": 298.0
+    },
+    {
+      "timestamp": "2026-12-18T09:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 13.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 48.0,
+      "uv_index": 2.35,
+      "wind_speed": 6.9,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-18T10:00:00+00:00",
+      "aqi": 143.0,
+      "temperature": 13.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 49.0,
+      "uv_index": 1.8,
+      "wind_speed": 7.3,
+      "wind_direction": 280.0
+    },
+    {
+      "timestamp": "2026-12-18T11:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 12.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 57.0,
+      "uv_index": 0.95,
+      "wind_speed": 6.0,
+      "wind_direction": 275.0
+    },
+    {
+      "timestamp": "2026-12-18T12:00:00+00:00",
+      "aqi": 145.0,
+      "temperature": 11.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 58.0,
+      "uv_index": 0.63,
+      "wind_speed": 7.2,
+      "wind_direction": 267.0
+    },
+    {
+      "timestamp": "2026-12-18T13:00:00+00:00",
+      "aqi": 146.0,
+      "temperature": 10.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 65.0,
+      "uv_index": 0.32,
+      "wind_speed": 8.1,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-18T14:00:00+00:00",
+      "aqi": 148.0,
+      "temperature": 9.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.2,
+      "wind_direction": 340.0
+    },
+    {
+      "timestamp": "2026-12-18T15:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 8.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.7,
+      "wind_direction": 344.0
+    },
+    {
+      "timestamp": "2026-12-18T16:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.9,
+      "wind_direction": 336.0
+    },
+    {
+      "timestamp": "2026-12-18T17:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 8.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.4,
+      "wind_direction": 348.0
+    },
+    {
+      "timestamp": "2026-12-18T18:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 74.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.7,
+      "wind_direction": 18.0
+    },
+    {
+      "timestamp": "2026-12-18T19:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 68.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.8,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-18T20:00:00+00:00",
+      "aqi": 156.0,
+      "temperature": 8.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 70.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.0,
+      "wind_direction": 306.0
+    },
+    {
+      "timestamp": "2026-12-18T21:00:00+00:00",
+      "aqi": 157.0,
+      "temperature": 8.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 68.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.0,
+      "wind_direction": 355.0
+    },
+    {
+      "timestamp": "2026-12-18T22:00:00+00:00",
+      "aqi": 159.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.25,
+      "humidity": 62.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.3,
+      "wind_direction": 356.0
+    },
+    {
+      "timestamp": "2026-12-18T23:00:00+00:00",
+      "aqi": 160.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.5,
+      "humidity": 61.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.6,
+      "wind_direction": 295.0
+    },
+    {
+      "timestamp": "2026-12-19T00:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 8.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 3.75,
+      "humidity": 64.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.1,
+      "wind_direction": 292.0
+    },
+    {
+      "timestamp": "2026-12-19T01:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 8.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.0,
+      "humidity": 65.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.2,
+      "wind_direction": 299.0
+    },
+    {
+      "timestamp": "2026-12-19T02:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 7.3,
+      "precipitation_mm": 0.1,
+      "rain_probability": 13.0,
+      "humidity": 69.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.2,
+      "wind_direction": 292.0
+    },
+    {
+      "timestamp": "2026-12-19T03:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 7.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 19.5,
+      "humidity": 65.0,
+      "uv_index": 0.35,
+      "wind_speed": 9.6,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-19T04:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 26.0,
+      "humidity": 61.0,
+      "uv_index": 0.7,
+      "wind_speed": 6.2,
+      "wind_direction": 330.0
+    },
+    {
+      "timestamp": "2026-12-19T05:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 11.8,
+      "precipitation_mm": 0.8,
+      "rain_probability": 29.5,
+      "humidity": 65.0,
+      "uv_index": 1.73,
+      "wind_speed": 7.2,
+      "wind_direction": 348.0
+    },
+    {
+      "timestamp": "2026-12-19T06:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 15.0,
+      "precipitation_mm": 0.4,
+      "rain_probability": 33.0,
+      "humidity": 49.0,
+      "uv_index": 2.75,
+      "wind_speed": 4.3,
+      "wind_direction": 292.0
+    },
+    {
+      "timestamp": "2026-12-19T07:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 16.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 27.5,
+      "humidity": 44.0,
+      "uv_index": 2.33,
+      "wind_speed": 7.8,
+      "wind_direction": 302.0
+    },
+    {
+      "timestamp": "2026-12-19T08:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 17.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 22.0,
+      "humidity": 43.0,
+      "uv_index": 1.92,
+      "wind_speed": 6.5,
+      "wind_direction": 298.0
+    },
+    {
+      "timestamp": "2026-12-19T09:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 17.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 16.5,
+      "humidity": 44.0,
+      "uv_index": 1.5,
+      "wind_speed": 6.2,
+      "wind_direction": 292.0
+    },
+    {
+      "timestamp": "2026-12-19T10:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 17.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 11.0,
+      "humidity": 47.0,
+      "uv_index": 1.08,
+      "wind_speed": 7.2,
+      "wind_direction": 284.0
+    },
+    {
+      "timestamp": "2026-12-19T11:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 15.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.5,
+      "humidity": 54.0,
+      "uv_index": 0.67,
+      "wind_speed": 7.2,
+      "wind_direction": 284.0
+    },
+    {
+      "timestamp": "2026-12-19T12:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 13.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 58.0,
+      "uv_index": 0.25,
+      "wind_speed": 9.1,
+      "wind_direction": 291.0
+    },
+    {
+      "timestamp": "2026-12-19T13:00:00+00:00",
+      "aqi": 163.0,
+      "temperature": 12.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 60.0,
+      "uv_index": 0.12,
+      "wind_speed": 9.2,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-19T14:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 11.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 62.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-19T15:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 11.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.4,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-19T16:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 10.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.1,
+      "wind_direction": 321.0
+    },
+    {
+      "timestamp": "2026-12-19T17:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 70.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.1,
+      "wind_direction": 326.0
+    },
+    {
+      "timestamp": "2026-12-19T18:00:00+00:00",
+      "aqi": 160.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.7,
+      "wind_direction": 352.0
+    },
+    {
+      "timestamp": "2026-12-19T19:00:00+00:00",
+      "aqi": 159.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 84.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.9,
+      "wind_direction": 338.0
+    },
+    {
+      "timestamp": "2026-12-19T20:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 8.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 81.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.6,
+      "wind_direction": 326.0
+    },
+    {
+      "timestamp": "2026-12-19T21:00:00+00:00",
+      "aqi": 156.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 78.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.9,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-19T22:00:00+00:00",
+      "aqi": 155.0,
+      "temperature": 8.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 76.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.6,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-19T23:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 9.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.6,
+      "wind_direction": 311.0
+    },
+    {
+      "timestamp": "2026-12-20T00:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 9.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.0,
+      "humidity": 74.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.3,
+      "wind_direction": 262.0
+    },
+    {
+      "timestamp": "2026-12-20T01:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.4,
+      "wind_direction": 42.0
+    },
+    {
+      "timestamp": "2026-12-20T02:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 9.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.8,
+      "wind_direction": 230.0
+    },
+    {
+      "timestamp": "2026-12-20T03:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 8.25,
+      "humidity": 76.0,
+      "uv_index": 0.38,
+      "wind_speed": 7.2,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-20T04:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 11.5,
+      "humidity": 73.0,
+      "uv_index": 0.75,
+      "wind_speed": 4.0,
+      "wind_direction": 8.0
+    },
+    {
+      "timestamp": "2026-12-20T05:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 11.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 14.75,
+      "humidity": 73.0,
+      "uv_index": 1.12,
+      "wind_speed": 2.3,
+      "wind_direction": 4.0
+    },
+    {
+      "timestamp": "2026-12-20T06:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 11.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 18.0,
+      "humidity": 71.0,
+      "uv_index": 1.5,
+      "wind_speed": 2.5,
+      "wind_direction": 270.0
+    },
+    {
+      "timestamp": "2026-12-20T07:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 12.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 21.56,
+      "humidity": 66.0,
+      "uv_index": 1.41,
+      "wind_speed": 2.6,
+      "wind_direction": 39.0
+    },
+    {
+      "timestamp": "2026-12-20T08:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 13.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 25.12,
+      "humidity": 60.0,
+      "uv_index": 1.31,
+      "wind_speed": 3.5,
+      "wind_direction": 69.0
+    },
+    {
+      "timestamp": "2026-12-20T09:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 15.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 28.69,
+      "humidity": 55.0,
+      "uv_index": 1.22,
+      "wind_speed": 5.6,
+      "wind_direction": 117.0
+    },
+    {
+      "timestamp": "2026-12-20T10:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 15.3,
+      "precipitation_mm": 0.1,
+      "rain_probability": 32.25,
+      "humidity": 59.0,
+      "uv_index": 1.12,
+      "wind_speed": 2.9,
+      "wind_direction": 150.0
+    },
+    {
+      "timestamp": "2026-12-20T11:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 14.1,
+      "precipitation_mm": 0.2,
+      "rain_probability": 35.81,
+      "humidity": 72.0,
+      "uv_index": 1.03,
+      "wind_speed": 4.5,
+      "wind_direction": 130.0
+    },
+    {
+      "timestamp": "2026-12-20T12:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 13.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 39.38,
+      "humidity": 68.0,
+      "uv_index": 0.94,
+      "wind_speed": 6.7,
+      "wind_direction": 84.0
+    },
+    {
+      "timestamp": "2026-12-20T13:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 12.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 39.38,
+      "humidity": 69.0,
+      "uv_index": 0.94,
+      "wind_speed": 1.2,
+      "wind_direction": 63.0
+    },
+    {
+      "timestamp": "2026-12-20T14:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 13.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 39.38,
+      "humidity": 66.0,
+      "uv_index": 0.94,
+      "wind_speed": 1.5,
+      "wind_direction": 159.0
+    },
+    {
+      "timestamp": "2026-12-20T15:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 12.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 39.38,
+      "humidity": 68.0,
+      "uv_index": 0.94,
+      "wind_speed": 2.3,
+      "wind_direction": 288.0
+    },
+    {
+      "timestamp": "2026-12-20T16:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 11.6,
+      "precipitation_mm": 0.4,
+      "rain_probability": 39.38,
+      "humidity": 76.0,
+      "uv_index": 0.94,
+      "wind_speed": 2.8,
+      "wind_direction": 305.0
+    },
+    {
+      "timestamp": "2026-12-20T17:00:00+00:00",
+      "aqi": 146.0,
+      "temperature": 10.7,
+      "precipitation_mm": 0.3,
+      "rain_probability": 39.38,
+      "humidity": 83.0,
+      "uv_index": 0.94,
+      "wind_speed": 3.9,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-20T18:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.4,
+      "rain_probability": 39.38,
+      "humidity": 84.0,
+      "uv_index": 0.94,
+      "wind_speed": 3.8,
+      "wind_direction": 360.0
+    },
+    {
+      "timestamp": "2026-12-20T19:00:00+00:00",
+      "aqi": 139.0,
+      "temperature": 10.6,
+      "precipitation_mm": 1.4,
+      "rain_probability": 39.38,
+      "humidity": 84.0,
+      "uv_index": 0.94,
+      "wind_speed": 6.9,
+      "wind_direction": 30.0
+    },
+    {
+      "timestamp": "2026-12-20T20:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.4,
+      "rain_probability": 39.38,
+      "humidity": 84.0,
+      "uv_index": 0.94,
+      "wind_speed": 12.3,
+      "wind_direction": 51.0
+    },
+    {
+      "timestamp": "2026-12-20T21:00:00+00:00",
+      "aqi": 134.0,
+      "temperature": 9.9,
+      "precipitation_mm": 0.2,
+      "rain_probability": 39.38,
+      "humidity": 81.0,
+      "uv_index": 0.94,
+      "wind_speed": 11.4,
+      "wind_direction": 59.0
+    },
+    {
+      "timestamp": "2026-12-20T22:00:00+00:00",
+      "aqi": 133.0,
+      "temperature": 10.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 75.0,
+      "humidity": 79.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.5,
+      "wind_direction": 78.0
+    },
+    {
+      "timestamp": "2026-12-20T23:00:00+00:00",
+      "aqi": 132.0,
+      "temperature": 10.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 57.0,
+      "humidity": 79.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.9,
+      "wind_direction": 45.0
+    },
+    {
+      "timestamp": "2026-12-21T00:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 10.6,
+      "precipitation_mm": 0.1,
+      "rain_probability": 49.0,
+      "humidity": 85.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.0,
+      "wind_direction": 63.0
+    },
+    {
+      "timestamp": "2026-12-21T01:00:00+00:00",
+      "aqi": 132.0,
+      "temperature": 10.8,
+      "precipitation_mm": 0.1,
+      "rain_probability": 63.0,
+      "humidity": 82.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.6,
+      "wind_direction": 12.0
+    },
+    {
+      "timestamp": "2026-12-21T02:00:00+00:00",
+      "aqi": 132.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.6,
+      "rain_probability": 86.0,
+      "humidity": 89.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.6,
+      "wind_direction": 310.0
+    },
+    {
+      "timestamp": "2026-12-21T03:00:00+00:00",
+      "aqi": 133.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.6,
+      "rain_probability": 98.0,
+      "humidity": 90.0,
+      "uv_index": 0.1,
+      "wind_speed": 2.2,
+      "wind_direction": 14.0
+    },
+    {
+      "timestamp": "2026-12-21T04:00:00+00:00",
+      "aqi": 134.0,
+      "temperature": 11.9,
+      "precipitation_mm": 0.4,
+      "rain_probability": 86.0,
+      "humidity": 88.0,
+      "uv_index": 0.8,
+      "wind_speed": 4.7,
+      "wind_direction": 358.0
+    },
+    {
+      "timestamp": "2026-12-21T05:00:00+00:00",
+      "aqi": 135.0,
+      "temperature": 13.1,
+      "precipitation_mm": 0.3,
+      "rain_probability": 62.0,
+      "humidity": 83.0,
+      "uv_index": 1.85,
+      "wind_speed": 2.8,
+      "wind_direction": 325.0
+    },
+    {
+      "timestamp": "2026-12-21T06:00:00+00:00",
+      "aqi": 134.0,
+      "temperature": 14.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 43.0,
+      "humidity": 70.0,
+      "uv_index": 2.75,
+      "wind_speed": 3.1,
+      "wind_direction": 294.0
+    },
+    {
+      "timestamp": "2026-12-21T07:00:00+00:00",
+      "aqi": 132.0,
+      "temperature": 15.5,
+      "precipitation_mm": 0.1,
+      "rain_probability": 37.0,
+      "humidity": 63.0,
+      "uv_index": 3.15,
+      "wind_speed": 4.0,
+      "wind_direction": 297.0
+    },
+    {
+      "timestamp": "2026-12-21T08:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 15.9,
+      "precipitation_mm": 0.1,
+      "rain_probability": 36.0,
+      "humidity": 60.0,
+      "uv_index": 3.35,
+      "wind_speed": 3.3,
+      "wind_direction": 306.0
+    },
+    {
+      "timestamp": "2026-12-21T09:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 16.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 30.5,
+      "humidity": 58.0,
+      "uv_index": 2.73,
+      "wind_speed": 2.1,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-21T10:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 16.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 25.0,
+      "humidity": 58.0,
+      "uv_index": 2.1,
+      "wind_speed": 2.7,
+      "wind_direction": 4.0
+    },
+    {
+      "timestamp": "2026-12-21T11:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 15.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 16.5,
+      "humidity": 65.0,
+      "uv_index": 1.18,
+      "wind_speed": 5.3,
+      "wind_direction": 28.0
+    },
+    {
+      "timestamp": "2026-12-21T12:00:00+00:00",
+      "aqi": 130.0,
+      "temperature": 13.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 8.0,
+      "humidity": 71.0,
+      "uv_index": 0.25,
+      "wind_speed": 1.1,
+      "wind_direction": 342.0
+    },
+    {
+      "timestamp": "2026-12-21T13:00:00+00:00",
+      "aqi": 129.0,
+      "temperature": 12.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 4.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-21T14:00:00+00:00",
+      "aqi": 127.0,
+      "temperature": 11.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.0,
+      "humidity": 86.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.2,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-21T15:00:00+00:00",
+      "aqi": 126.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 88.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.8,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-21T16:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 86.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.9,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-21T17:00:00+00:00",
+      "aqi": 122.0,
+      "temperature": 9.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 84.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.3,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-21T18:00:00+00:00",
+      "aqi": 120.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 84.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.3,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-21T19:00:00+00:00",
+      "aqi": 117.0,
+      "temperature": 9.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.7,
+      "wind_direction": 324.0
+    },
+    {
+      "timestamp": "2026-12-21T20:00:00+00:00",
+      "aqi": 114.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.3,
+      "wind_direction": 325.0
+    },
+    {
+      "timestamp": "2026-12-21T21:00:00+00:00",
+      "aqi": 111.0,
+      "temperature": 8.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.8,
+      "wind_direction": 334.0
+    },
+    {
+      "timestamp": "2026-12-21T22:00:00+00:00",
+      "aqi": 109.0,
+      "temperature": 8.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.5,
+      "wind_direction": 331.0
+    },
+    {
+      "timestamp": "2026-12-21T23:00:00+00:00",
+      "aqi": 107.0,
+      "temperature": 8.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 88.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.4,
+      "wind_direction": 322.0
+    },
+    {
+      "timestamp": "2026-12-22T00:00:00+00:00",
+      "aqi": 104.0,
+      "temperature": 7.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 90.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.3,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-22T01:00:00+00:00",
+      "aqi": 103.0,
+      "temperature": 7.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 90.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.5,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-22T02:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 7.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.7,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-22T03:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 8.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 85.0,
+      "uv_index": 0.15,
+      "wind_speed": 7.2,
+      "wind_direction": 305.0
+    },
+    {
+      "timestamp": "2026-12-22T04:00:00+00:00",
+      "aqi": 99.0,
+      "temperature": 10.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 1.02,
+      "wind_speed": 5.7,
+      "wind_direction": 298.0
+    },
+    {
+      "timestamp": "2026-12-22T05:00:00+00:00",
+      "aqi": 100.0,
+      "temperature": 13.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 66.0,
+      "uv_index": 1.9,
+      "wind_speed": 4.1,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-22T06:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 15.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 58.0,
+      "uv_index": 2.8,
+      "wind_speed": 5.6,
+      "wind_direction": 299.0
+    },
+    {
+      "timestamp": "2026-12-22T07:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 16.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 54.0,
+      "uv_index": 3.4,
+      "wind_speed": 4.7,
+      "wind_direction": 288.0
+    },
+    {
+      "timestamp": "2026-12-22T08:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 17.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 51.0,
+      "uv_index": 3.45,
+      "wind_speed": 5.9,
+      "wind_direction": 288.0
+    },
+    {
+      "timestamp": "2026-12-22T09:00:00+00:00",
+      "aqi": 100.0,
+      "temperature": 17.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 51.0,
+      "uv_index": 2.65,
+      "wind_speed": 6.5,
+      "wind_direction": 293.0
+    },
+    {
+      "timestamp": "2026-12-22T10:00:00+00:00",
+      "aqi": 100.0,
+      "temperature": 17.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 52.0,
+      "uv_index": 1.85,
+      "wind_speed": 7.2,
+      "wind_direction": 298.0
+    },
+    {
+      "timestamp": "2026-12-22T11:00:00+00:00",
+      "aqi": 100.0,
+      "temperature": 15.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 57.0,
+      "uv_index": 1.05,
+      "wind_speed": 7.5,
+      "wind_direction": 294.0
+    },
+    {
+      "timestamp": "2026-12-22T12:00:00+00:00",
+      "aqi": 99.0,
+      "temperature": 14.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 63.0,
+      "uv_index": 0.25,
+      "wind_speed": 8.7,
+      "wind_direction": 304.0
+    },
+    {
+      "timestamp": "2026-12-22T13:00:00+00:00",
+      "aqi": 103.0,
+      "temperature": 13.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 67.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.8,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-22T14:00:00+00:00",
+      "aqi": 109.0,
+      "temperature": 12.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.7,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-22T15:00:00+00:00",
+      "aqi": 116.0,
+      "temperature": 11.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 74.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.0,
+      "wind_direction": 320.0
+    },
+    {
+      "timestamp": "2026-12-22T16:00:00+00:00",
+      "aqi": 124.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.9,
+      "wind_direction": 321.0
+    },
+    {
+      "timestamp": "2026-12-22T17:00:00+00:00",
+      "aqi": 131.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.6,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-22T18:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 8.9,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-22T19:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 10.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.3,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-22T20:00:00+00:00",
+      "aqi": 143.0,
+      "temperature": 9.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.17,
+      "humidity": 77.0,
+      "uv_index": 0.27,
+      "wind_speed": 5.7,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-22T21:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 9.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.33,
+      "humidity": 78.0,
+      "uv_index": 0.55,
+      "wind_speed": 4.7,
+      "wind_direction": 317.0
+    },
+    {
+      "timestamp": "2026-12-22T22:00:00+00:00",
+      "aqi": 145.0,
+      "temperature": 9.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.5,
+      "humidity": 77.0,
+      "uv_index": 0.82,
+      "wind_speed": 4.5,
+      "wind_direction": 307.0
+    },
+    {
+      "timestamp": "2026-12-22T23:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.67,
+      "humidity": 74.0,
+      "uv_index": 1.1,
+      "wind_speed": 5.5,
+      "wind_direction": 306.0
+    },
+    {
+      "timestamp": "2026-12-23T00:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 9.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.83,
+      "humidity": 77.0,
+      "uv_index": 1.37,
+      "wind_speed": 4.4,
+      "wind_direction": 305.0
+    },
+    {
+      "timestamp": "2026-12-23T01:00:00+00:00",
+      "aqi": 143.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 74.0,
+      "uv_index": 1.65,
+      "wind_speed": 4.5,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-23T02:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 70.0,
+      "uv_index": 1.65,
+      "wind_speed": 3.8,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-23T03:00:00+00:00",
+      "aqi": 141.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 71.0,
+      "uv_index": 1.65,
+      "wind_speed": 5.2,
+      "wind_direction": 295.0
+    },
+    {
+      "timestamp": "2026-12-23T04:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 11.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 70.0,
+      "uv_index": 1.65,
+      "wind_speed": 5.7,
+      "wind_direction": 279.0
+    },
+    {
+      "timestamp": "2026-12-23T05:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 13.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 61.0,
+      "uv_index": 1.65,
+      "wind_speed": 5.1,
+      "wind_direction": 266.0
+    },
+    {
+      "timestamp": "2026-12-23T06:00:00+00:00",
+      "aqi": 137.0,
+      "temperature": 15.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 2.0,
+      "humidity": 56.0,
+      "uv_index": 1.65,
+      "wind_speed": 4.6,
+      "wind_direction": 249.0
+    },
+    {
+      "timestamp": "2026-12-23T07:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 16.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 3.0,
+      "humidity": 52.0,
+      "uv_index": 3.3,
+      "wind_speed": 4.8,
+      "wind_direction": 281.0
+    },
+    {
+      "timestamp": "2026-12-23T08:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 17.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 6.0,
+      "humidity": 49.0,
+      "uv_index": 3.35,
+      "wind_speed": 2.2,
+      "wind_direction": 275.0
+    },
+    {
+      "timestamp": "2026-12-23T09:00:00+00:00",
+      "aqi": 136.0,
+      "temperature": 17.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 4.5,
+      "humidity": 49.0,
+      "uv_index": 2.58,
+      "wind_speed": 1.6,
+      "wind_direction": 243.0
+    },
+    {
+      "timestamp": "2026-12-23T10:00:00+00:00",
+      "aqi": 137.0,
+      "temperature": 17.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 3.0,
+      "humidity": 50.0,
+      "uv_index": 1.8,
+      "wind_speed": 2.7,
+      "wind_direction": 250.0
+    },
+    {
+      "timestamp": "2026-12-23T11:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 16.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 1.5,
+      "humidity": 59.0,
+      "uv_index": 1.02,
+      "wind_speed": 3.8,
+      "wind_direction": 253.0
+    },
+    {
+      "timestamp": "2026-12-23T12:00:00+00:00",
+      "aqi": 140.0,
+      "temperature": 14.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 71.0,
+      "uv_index": 0.25,
+      "wind_speed": 2.1,
+      "wind_direction": 290.0
+    },
+    {
+      "timestamp": "2026-12-23T13:00:00+00:00",
+      "aqi": 141.0,
+      "temperature": 12.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 77.0,
+      "uv_index": 0.12,
+      "wind_speed": 4.9,
+      "wind_direction": 327.0
+    },
+    {
+      "timestamp": "2026-12-23T14:00:00+00:00",
+      "aqi": 142.0,
+      "temperature": 11.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.6,
+      "wind_direction": 330.0
+    },
+    {
+      "timestamp": "2026-12-23T15:00:00+00:00",
+      "aqi": 144.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 328.0
+    },
+    {
+      "timestamp": "2026-12-23T16:00:00+00:00",
+      "aqi": 146.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 85.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.0,
+      "wind_direction": 314.0
+    },
+    {
+      "timestamp": "2026-12-23T17:00:00+00:00",
+      "aqi": 150.0,
+      "temperature": 10.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.0,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-23T18:00:00+00:00",
+      "aqi": 151.0,
+      "temperature": 10.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 83.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.6,
+      "wind_direction": 312.0
+    },
+    {
+      "timestamp": "2026-12-23T19:00:00+00:00",
+      "aqi": 152.0,
+      "temperature": 10.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 80.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-23T20:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 0.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.7,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-23T21:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.0,
+      "humidity": 73.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.2,
+      "wind_direction": 310.0
+    },
+    {
+      "timestamp": "2026-12-23T22:00:00+00:00",
+      "aqi": 154.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 10.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.5,
+      "wind_direction": 313.0
+    },
+    {
+      "timestamp": "2026-12-23T23:00:00+00:00",
+      "aqi": 155.0,
+      "temperature": 10.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 15.0,
+      "humidity": 70.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.3,
+      "wind_direction": 318.0
+    },
+    {
+      "timestamp": "2026-12-25T00:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 20.0,
+      "humidity": 77.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.3,
+      "wind_direction": 36.0
+    },
+    {
+      "timestamp": "2026-12-25T01:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 10.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 18.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.4,
+      "wind_direction": 58.0
+    },
+    {
+      "timestamp": "2026-12-25T02:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 12.0,
+      "humidity": 69.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.3,
+      "wind_direction": 351.0
+    },
+    {
+      "timestamp": "2026-12-25T03:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 10.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 8.0,
+      "humidity": 75.0,
+      "uv_index": 0.05,
+      "wind_speed": 2.9,
+      "wind_direction": 300.0
+    },
+    {
+      "timestamp": "2026-12-25T04:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 11.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 6.0,
+      "humidity": 81.0,
+      "uv_index": 0.4,
+      "wind_speed": 4.3,
+      "wind_direction": 285.0
+    },
+    {
+      "timestamp": "2026-12-25T05:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 13.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 6.0,
+      "humidity": 68.0,
+      "uv_index": 0.45,
+      "wind_speed": 1.7,
+      "wind_direction": 288.0
+    },
+    {
+      "timestamp": "2026-12-25T06:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 16.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 6.0,
+      "humidity": 51.0,
+      "uv_index": 1.0,
+      "wind_speed": 6.0,
+      "wind_direction": 117.0
+    },
+    {
+      "timestamp": "2026-12-25T07:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 17.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 5.0,
+      "humidity": 51.0,
+      "uv_index": 2.25,
+      "wind_speed": 14.6,
+      "wind_direction": 116.0
+    },
+    {
+      "timestamp": "2026-12-25T08:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 17.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 4.0,
+      "humidity": 55.0,
+      "uv_index": 3.35,
+      "wind_speed": 15.7,
+      "wind_direction": 115.0
+    },
+    {
+      "timestamp": "2026-12-25T09:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 16.9,
+      "precipitation_mm": 0.0,
+      "rain_probability": 8.0,
+      "humidity": 60.0,
+      "uv_index": 2.8,
+      "wind_speed": 19.6,
+      "wind_direction": 122.0
+    },
+    {
+      "timestamp": "2026-12-25T10:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 16.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 19.0,
+      "humidity": 61.0,
+      "uv_index": 2.05,
+      "wind_speed": 17.7,
+      "wind_direction": 117.0
+    },
+    {
+      "timestamp": "2026-12-25T11:00:00+00:00",
+      "aqi": 162.0,
+      "temperature": 15.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 34.0,
+      "humidity": 67.0,
+      "uv_index": 0.6,
+      "wind_speed": 13.4,
+      "wind_direction": 110.0
+    },
+    {
+      "timestamp": "2026-12-25T12:00:00+00:00",
+      "aqi": 161.0,
+      "temperature": 14.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 49.0,
+      "humidity": 68.0,
+      "uv_index": 0.05,
+      "wind_speed": 11.9,
+      "wind_direction": 101.0
+    },
+    {
+      "timestamp": "2026-12-25T13:00:00+00:00",
+      "aqi": 160.0,
+      "temperature": 13.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 65.0,
+      "humidity": 71.0,
+      "uv_index": 0.0,
+      "wind_speed": 12.6,
+      "wind_direction": 89.0
+    },
+    {
+      "timestamp": "2026-12-25T14:00:00+00:00",
+      "aqi": 158.0,
+      "temperature": 12.4,
+      "precipitation_mm": 0.0,
+      "rain_probability": 80.0,
+      "humidity": 75.0,
+      "uv_index": 0.0,
+      "wind_speed": 12.0,
+      "wind_direction": 73.0
+    },
+    {
+      "timestamp": "2026-12-25T15:00:00+00:00",
+      "aqi": 155.0,
+      "temperature": 11.8,
+      "precipitation_mm": 0.3,
+      "rain_probability": 92.0,
+      "humidity": 96.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.6,
+      "wind_direction": 67.0
+    },
+    {
+      "timestamp": "2026-12-25T16:00:00+00:00",
+      "aqi": 153.0,
+      "temperature": 11.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 97.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 11.7,
+      "wind_direction": 76.0
+    },
+    {
+      "timestamp": "2026-12-25T17:00:00+00:00",
+      "aqi": 148.0,
+      "temperature": 11.1,
+      "precipitation_mm": 0.2,
+      "rain_probability": 98.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 12.4,
+      "wind_direction": 68.0
+    },
+    {
+      "timestamp": "2026-12-25T18:00:00+00:00",
+      "aqi": 138.0,
+      "temperature": 10.8,
+      "precipitation_mm": 0.1,
+      "rain_probability": 98.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.5,
+      "wind_direction": 73.0
+    },
+    {
+      "timestamp": "2026-12-25T19:00:00+00:00",
+      "aqi": 128.0,
+      "temperature": 10.4,
+      "precipitation_mm": 1.4,
+      "rain_probability": 99.0,
+      "humidity": 88.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.9,
+      "wind_direction": 50.0
+    },
+    {
+      "timestamp": "2026-12-25T20:00:00+00:00",
+      "aqi": 120.0,
+      "temperature": 11.0,
+      "precipitation_mm": 1.1,
+      "rain_probability": 100.0,
+      "humidity": 92.0,
+      "uv_index": 0.0,
+      "wind_speed": 10.2,
+      "wind_direction": 53.0
+    },
+    {
+      "timestamp": "2026-12-25T21:00:00+00:00",
+      "aqi": 115.0,
+      "temperature": 10.4,
+      "precipitation_mm": 1.6,
+      "rain_probability": 98.0,
+      "humidity": 91.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.0,
+      "wind_direction": 350.0
+    },
+    {
+      "timestamp": "2026-12-25T22:00:00+00:00",
+      "aqi": 112.0,
+      "temperature": 10.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 93.0,
+      "humidity": 90.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.4,
+      "wind_direction": 13.0
+    },
+    {
+      "timestamp": "2026-12-25T23:00:00+00:00",
+      "aqi": 109.0,
+      "temperature": 11.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 86.0,
+      "humidity": 89.0,
+      "uv_index": 0.0,
+      "wind_speed": 5.5,
+      "wind_direction": 27.0
+    },
+    {
+      "timestamp": "2026-12-26T00:00:00+00:00",
+      "aqi": 107.0,
+      "temperature": 11.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 76.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 4.4,
+      "wind_direction": 27.0
+    },
+    {
+      "timestamp": "2026-12-26T01:00:00+00:00",
+      "aqi": 104.0,
+      "temperature": 11.4,
+      "precipitation_mm": 0.6,
+      "rain_probability": 61.0,
+      "humidity": 91.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.4,
+      "wind_direction": 32.0
+    },
+    {
+      "timestamp": "2026-12-26T02:00:00+00:00",
+      "aqi": 101.0,
+      "temperature": 11.6,
+      "precipitation_mm": 0.0,
+      "rain_probability": 45.0,
+      "humidity": 85.0,
+      "uv_index": 0.0,
+      "wind_speed": 0.8,
+      "wind_direction": 315.0
+    },
+    {
+      "timestamp": "2026-12-26T03:00:00+00:00",
+      "aqi": 99.0,
+      "temperature": 11.3,
+      "precipitation_mm": 0.1,
+      "rain_probability": 35.0,
+      "humidity": 88.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.7,
+      "wind_direction": 13.0
+    },
+    {
+      "timestamp": "2026-12-26T04:00:00+00:00",
+      "aqi": 97.0,
+      "temperature": 12.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 37.0,
+      "humidity": 86.0,
+      "uv_index": 0.2,
+      "wind_speed": 1.8,
+      "wind_direction": 66.0
+    },
+    {
+      "timestamp": "2026-12-26T05:00:00+00:00",
+      "aqi": 95.0,
+      "temperature": 13.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 45.0,
+      "humidity": 77.0,
+      "uv_index": 0.15,
+      "wind_speed": 4.3,
+      "wind_direction": 66.0
+    },
+    {
+      "timestamp": "2026-12-26T06:00:00+00:00",
+      "aqi": 92.0,
+      "temperature": 13.4,
+      "precipitation_mm": 0.4,
+      "rain_probability": 55.0,
+      "humidity": 76.0,
+      "uv_index": 0.3,
+      "wind_speed": 8.3,
+      "wind_direction": 92.0
+    },
+    {
+      "timestamp": "2026-12-26T07:00:00+00:00",
+      "aqi": 90.0,
+      "temperature": 13.9,
+      "precipitation_mm": 0.5,
+      "rain_probability": 68.0,
+      "humidity": 79.0,
+      "uv_index": 0.2,
+      "wind_speed": 9.1,
+      "wind_direction": 126.0
+    },
+    {
+      "timestamp": "2026-12-26T08:00:00+00:00",
+      "aqi": 88.0,
+      "temperature": 14.4,
+      "precipitation_mm": 0.2,
+      "rain_probability": 82.0,
+      "humidity": 78.0,
+      "uv_index": 0.15,
+      "wind_speed": 9.3,
+      "wind_direction": 146.0
+    },
+    {
+      "timestamp": "2026-12-26T09:00:00+00:00",
+      "aqi": 86.0,
+      "temperature": 15.4,
+      "precipitation_mm": 0.1,
+      "rain_probability": 92.0,
+      "humidity": 71.0,
+      "uv_index": 0.3,
+      "wind_speed": 9.6,
+      "wind_direction": 131.0
+    },
+    {
+      "timestamp": "2026-12-26T10:00:00+00:00",
+      "aqi": 84.0,
+      "temperature": 13.3,
+      "precipitation_mm": 0.5,
+      "rain_probability": 94.0,
+      "humidity": 83.0,
+      "uv_index": 0.1,
+      "wind_speed": 11.0,
+      "wind_direction": 131.0
+    },
+    {
+      "timestamp": "2026-12-26T11:00:00+00:00",
+      "aqi": 83.0,
+      "temperature": 11.3,
+      "precipitation_mm": 0.9,
+      "rain_probability": 91.0,
+      "humidity": 94.0,
+      "uv_index": 0.05,
+      "wind_speed": 8.0,
+      "wind_direction": 175.0
+    },
+    {
+      "timestamp": "2026-12-26T12:00:00+00:00",
+      "aqi": 81.0,
+      "temperature": 11.1,
+      "precipitation_mm": 1.2,
+      "rain_probability": 86.0,
+      "humidity": 93.0,
+      "uv_index": 0.05,
+      "wind_speed": 3.5,
+      "wind_direction": 102.0
+    },
+    {
+      "timestamp": "2026-12-26T13:00:00+00:00",
+      "aqi": 80.0,
+      "temperature": 11.2,
+      "precipitation_mm": 0.1,
+      "rain_probability": 79.0,
+      "humidity": 89.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.5,
+      "wind_direction": 46.0
+    },
+    {
+      "timestamp": "2026-12-26T14:00:00+00:00",
+      "aqi": 78.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.1,
+      "rain_probability": 70.0,
+      "humidity": 90.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.8,
+      "wind_direction": 8.0
+    },
+    {
+      "timestamp": "2026-12-26T15:00:00+00:00",
+      "aqi": 76.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 61.0,
+      "humidity": 90.0,
+      "uv_index": 0.0,
+      "wind_speed": 6.5,
+      "wind_direction": 46.0
+    },
+    {
+      "timestamp": "2026-12-26T16:00:00+00:00",
+      "aqi": 75.0,
+      "temperature": 10.2,
+      "precipitation_mm": 0.0,
+      "rain_probability": 52.0,
+      "humidity": 91.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.3,
+      "wind_direction": 48.0
+    },
+    {
+      "timestamp": "2026-12-26T17:00:00+00:00",
+      "aqi": 74.0,
+      "temperature": 10.1,
+      "precipitation_mm": 0.0,
+      "rain_probability": 43.0,
+      "humidity": 91.0,
+      "uv_index": 0.0,
+      "wind_speed": 7.8,
+      "wind_direction": 56.0
+    },
+    {
+      "timestamp": "2026-12-26T18:00:00+00:00",
+      "aqi": 72.0,
+      "temperature": 9.8,
+      "precipitation_mm": 0.0,
+      "rain_probability": 35.0,
+      "humidity": 92.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.7,
+      "wind_direction": 332.0
+    },
+    {
+      "timestamp": "2026-12-26T19:00:00+00:00",
+      "aqi": 71.0,
+      "temperature": 10.5,
+      "precipitation_mm": 0.0,
+      "rain_probability": 28.0,
+      "humidity": 92.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.6,
+      "wind_direction": 333.0
+    },
+    {
+      "timestamp": "2026-12-26T20:00:00+00:00",
+      "aqi": 70.0,
+      "temperature": 11.0,
+      "precipitation_mm": 0.0,
+      "rain_probability": 21.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 3.2,
+      "wind_direction": 19.0
+    },
+    {
+      "timestamp": "2026-12-26T21:00:00+00:00",
+      "aqi": 69.0,
+      "temperature": 10.6,
+      "precipitation_mm": 0.1,
+      "rain_probability": 16.0,
+      "humidity": 87.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.2,
+      "wind_direction": 309.0
+    },
+    {
+      "timestamp": "2026-12-26T22:00:00+00:00",
+      "aqi": 69.0,
+      "temperature": 9.7,
+      "precipitation_mm": 0.0,
+      "rain_probability": 14.0,
+      "humidity": 92.0,
+      "uv_index": 0.0,
+      "wind_speed": 1.8,
+      "wind_direction": 323.0
+    },
+    {
+      "timestamp": "2026-12-26T23:00:00+00:00",
+      "aqi": 69.0,
+      "temperature": 9.3,
+      "precipitation_mm": 0.0,
+      "rain_probability": 15.0,
+      "humidity": 93.0,
+      "uv_index": 0.0,
+      "wind_speed": 2.4,
+      "wind_direction": 306.0
+    }
+  ],
+  "eda": {
+    "labels": {
+      "aqi": "AQI",
+      "temperature": "Temperature (°C)",
+      "precipitation_mm": "Precipitation (mm)",
+      "rain_probability": "Rain probability (%)",
+      "humidity": "Humidity (%)",
+      "uv_index": "UV Index",
+      "wind_speed": "Wind speed (km/h)",
+      "wind_direction": "Wind direction (°)"
+    },
+    "stats": {
+      "aqi": {
+        "count": 723,
+        "mean": 142.13,
+        "median": 149.0,
+        "std": 26.26,
+        "min": 69.0,
+        "max": 195.0
+      },
+      "temperature": {
+        "count": 723,
+        "mean": 12.25,
+        "median": 11.9,
+        "std": 3.43,
+        "min": 4.3,
+        "max": 21.2
+      },
+      "precipitation_mm": {
+        "count": 723,
+        "mean": 0.06,
+        "median": 0.0,
+        "std": 0.36,
+        "min": 0.0,
+        "max": 5.5
+      },
+      "rain_probability": {
+        "count": 723,
+        "mean": 12.23,
+        "median": 0.0,
+        "std": 24.51,
+        "min": 0.0,
+        "max": 100.0
+      },
+      "humidity": {
+        "count": 723,
+        "mean": 70.0,
+        "median": 71.0,
+        "std": 12.93,
+        "min": 38.0,
+        "max": 96.0
+      },
+      "uv_index": {
+        "count": 723,
+        "mean": 0.74,
+        "median": 0.08,
+        "std": 1.05,
+        "min": 0.0,
+        "max": 3.9
+      },
+      "wind_speed": {
+        "count": 723,
+        "mean": 4.96,
+        "median": 4.4,
+        "std": 3.03,
+        "min": 0.2,
+        "max": 19.6
+      },
+      "wind_direction": {
+        "count": 723,
+        "mean": 242.71,
+        "median": 302.0,
+        "std": 112.98,
+        "min": 1.0,
+        "max": 360.0
+      }
+    }
+  },
+  "agent_calls": [
+    {
+      "timestamp": "2026-12-25T12:58:55.971500+00:00",
+      "agent": "Forecast Agent",
+      "prompt": "Create a 24-hour forecast from latest engineered features",
+      "response": "[{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.942805+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.942977+00:00\",\"metric\":\"temperature\",\"forecast\":11.3958333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.943078+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.943196+00:00\",\"metric\":\"rain_probability\",\"forecast\":51.8333333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.943745+00:00\",\"metric\":\"humidity\",\"forecast\":86.9583333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.943945+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.944054+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.9875,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T12:58:55.944146+00:00\",\"metric\":\"wind_direction\",\"forecast\":154.2083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944240+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944318+00:00\",\"metric\":\"temperature\",\"forecast\":10.9458333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944392+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944480+00:00\",\"metric\":\"rain_probability\",\"forecast\":41.6666666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944562+00:00\",\"metric\":\"humidity\",\"forecast\":87.7916666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944643+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944721+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.9208333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T12:58:55.944797+00:00\",\"metric\":\"wind_direction\",\"forecast\":200.7083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.944874+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.944951+00:00\",\"metric\":\"temperature\",\"forecast\":10.4958333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945031+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945119+00:00\",\"metric\":\"rain_probability\",\"forecast\":31.5,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945199+00:00\",\"metric\":\"humidity\",\"forecast\":88.625,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945276+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945348+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.8541666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T12:58:55.945446+00:00\",\"metric\":\"wind_direction\",\"forecast\":247.2083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798340400000,\"forecast_",
+      "latency_ms": 37.5,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T12:58:55.982715+00:00",
+      "agent": "Alert Agent",
+      "prompt": "Apply fixed hazard thresholds",
+      "response": "[]",
+      "latency_ms": 48.71,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T12:58:55.984236+00:00",
+      "agent": "Weather Report Agent",
+      "prompt": "Write a news-style forecast report",
+      "response": "Islamabad Weather Desk: The next 24 hours show temperatures around 9.1°C. No configured hazard threshold is crossed.",
+      "latency_ms": 50.23,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T12:58:55.986117+00:00",
+      "agent": "Drift Agent",
+      "prompt": "Compare live and training distributions plus realized errors",
+      "response": "{\"checked_at\": \"2026-12-25T12:58:55.982160+00:00\", \"events_count\": 0, \"triggered_training\": false, \"matched_forecast_actual_pairs\": 0, \"data_drift\": {}, \"model_drift\": {}}",
+      "latency_ms": 52.11,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T13:10:17.912707+00:00",
+      "agent": "Forecast Agent",
+      "prompt": "Create a 24-hour forecast from latest engineered features",
+      "response": "[{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.765292+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.765724+00:00\",\"metric\":\"temperature\",\"forecast\":11.3958333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.765968+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.766132+00:00\",\"metric\":\"rain_probability\",\"forecast\":51.8333333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.766299+00:00\",\"metric\":\"humidity\",\"forecast\":86.9583333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.766419+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.766588+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.9875,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798329600000,\"forecast_created_at\":\"2026-12-25T13:10:17.766696+00:00\",\"metric\":\"wind_direction\",\"forecast\":154.2083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.766802+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.766915+00:00\",\"metric\":\"temperature\",\"forecast\":10.9458333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767016+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767169+00:00\",\"metric\":\"rain_probability\",\"forecast\":41.6666666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767277+00:00\",\"metric\":\"humidity\",\"forecast\":87.7916666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767376+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767477+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.9208333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798333200000,\"forecast_created_at\":\"2026-12-25T13:10:17.767573+00:00\",\"metric\":\"wind_direction\",\"forecast\":200.7083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.767668+00:00\",\"metric\":\"aqi\",\"forecast\":null,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.767756+00:00\",\"metric\":\"temperature\",\"forecast\":10.4958333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.767852+00:00\",\"metric\":\"precipitation_mm\",\"forecast\":0.2375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.767943+00:00\",\"metric\":\"rain_probability\",\"forecast\":31.5,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.768040+00:00\",\"metric\":\"humidity\",\"forecast\":88.625,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.768133+00:00\",\"metric\":\"uv_index\",\"forecast\":0.09375,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.768220+00:00\",\"metric\":\"wind_speed\",\"forecast\":4.8541666667,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798336800000,\"forecast_created_at\":\"2026-12-25T13:10:17.768303+00:00\",\"metric\":\"wind_direction\",\"forecast\":247.2083333333,\"model\":\"best_local_or_persistence\"},{\"timestamp\":1798340400000,\"forecast_",
+      "latency_ms": 160.48,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T13:10:17.932849+00:00",
+      "agent": "Alert Agent",
+      "prompt": "Apply fixed hazard thresholds",
+      "response": "[]",
+      "latency_ms": 180.62,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T13:10:17.946853+00:00",
+      "agent": "Weather Report Agent",
+      "prompt": "Write a news-style forecast report",
+      "response": "Islamabad Weather Desk: The next 24 hours show temperatures around 9.1°C. No configured hazard threshold is crossed.",
+      "latency_ms": 194.63,
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-12-25T13:10:17.948125+00:00",
+      "agent": "Drift Agent",
+      "prompt": "Compare live and training distributions plus realized errors",
+      "response": "{\"checked_at\": \"2026-12-25T13:10:17.931179+00:00\", \"events_count\": 0, \"triggered_training\": false, \"matched_forecast_actual_pairs\": 0, \"data_drift\": {}, \"model_drift\": {}}",
+      "latency_ms": 195.89,
+      "status": "success"
+    }
+  ],
+  "agent_decisions": [
+    {
+      "timestamp": "2026-12-25T14:41:58.533098+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T14:41:58.494444+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "naive_24h",
+          "temperature": "naive_24h",
+          "precipitation_mm": "naive_24h",
+          "rain_probability": "naive_24h",
+          "humidity": "naive_24h",
+          "uv_index": "naive_24h",
+          "wind_speed": "naive_24h",
+          "wind_direction": "naive_24h"
+        },
+        "observations": 2919
+      }
+    },
+    {
+      "timestamp": "2026-12-25T14:41:58.549544+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 3,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 3
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T14:41:58.565472+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T14:41:58.598091+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 5,
+        "model_metrics_checked": 0,
+        "event_count": 1,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T14:42:18.450232+00:00",
+      "agent": "drift",
+      "action": "training_subprocess_finished",
+      "details": {
+        "return_code": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.365428+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:05:51.142047+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "ridge",
+          "temperature": "ridge",
+          "precipitation_mm": "sarimax",
+          "rain_probability": "naive_24h",
+          "humidity": "ridge",
+          "uv_index": "naive_24h",
+          "wind_speed": "random_forest",
+          "wind_direction": "sarimax"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.416565+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 3,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 3
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.477370+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.926543+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 6,
+        "model_metrics_checked": 0,
+        "event_count": 4,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:11:34.811242+00:00",
+      "agent": "drift",
+      "action": "training_subprocess_finished",
+      "details": {
+        "return_code": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:11:37.950292+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:11:37.837822+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "ridge",
+          "temperature": "ridge",
+          "precipitation_mm": "sarimax",
+          "rain_probability": "naive_24h",
+          "humidity": "ridge",
+          "uv_index": "naive_24h",
+          "wind_speed": "random_forest",
+          "wind_direction": "sarimax"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.023830+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 3,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 3
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.089326+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.558095+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 6,
+        "model_metrics_checked": 0,
+        "event_count": 4,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.127916+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:28:37.103382+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "random_forest",
+          "temperature": "ridge",
+          "precipitation_mm": "sarimax",
+          "rain_probability": "lstm",
+          "humidity": "ridge",
+          "uv_index": "ridge",
+          "wind_speed": "random_forest",
+          "wind_direction": "sarimax"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.135262+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 2,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 2
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.150967+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.317972+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 8,
+        "model_metrics_checked": 0,
+        "event_count": 5,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:28:43.931887+00:00",
+      "agent": "drift",
+      "action": "training_subprocess_finished",
+      "details": {
+        "return_code": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:31:36.125121+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:31:36.083815+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "random_forest",
+          "temperature": "ridge",
+          "precipitation_mm": "sarimax",
+          "rain_probability": "lstm",
+          "humidity": "ridge",
+          "uv_index": "ridge",
+          "wind_speed": "random_forest",
+          "wind_direction": "sarimax"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:31:36.200963+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 2,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 2
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:31:36.231868+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.135792+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 8,
+        "model_metrics_checked": 0,
+        "event_count": 5,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:33:43.337396+00:00",
+      "agent": "drift",
+      "action": "training_run_failed",
+      "details": {
+        "error": "OSError: [Errno 28] No space left on device"
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:45:41.963740+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:45:41.926510+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "naive_24h",
+          "temperature": "naive_24h",
+          "precipitation_mm": "naive_24h",
+          "rain_probability": "naive_24h",
+          "humidity": "naive_24h",
+          "uv_index": "naive_24h",
+          "wind_speed": "naive_24h",
+          "wind_direction": "naive_24h"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:45:41.970536+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 2,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 0,
+          "sensitive_groups": 0,
+          "outdoor_workers": 2
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:45:41.984552+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.176615+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 8,
+        "model_metrics_checked": 0,
+        "event_count": 5,
+        "triggered_training": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:46:18.960796+00:00",
+      "agent": "drift",
+      "action": "training_run_finished",
+      "details": {
+        "success": true
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.479547+00:00",
+      "agent": "forecast",
+      "action": "forecast_written",
+      "details": {
+        "created_at": "2026-12-25T20:46:19.471522+00:00",
+        "rows": 192,
+        "models": {
+          "aqi": "random_forest",
+          "temperature": "ridge",
+          "precipitation_mm": "sarimax",
+          "rain_probability": "lstm",
+          "humidity": "ridge",
+          "uv_index": "ridge",
+          "wind_speed": "random_forest",
+          "wind_direction": "sarimax"
+        },
+        "observations": 2925
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.512137+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 2,
+        "new_alert": true,
+        "audience_counts": {
+          "general_public": 1,
+          "sensitive_groups": 1,
+          "outdoor_workers": 2
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.530412+00:00",
+      "agent": "weather_report",
+      "action": "report_written",
+      "details": {
+        "status": "deterministic_fallback",
+        "alert_count": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.783510+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 8,
+        "model_metrics_checked": 0,
+        "event_count": 5,
+        "triggered_training": true
+      }
+    }
+  ],
+  "failed_calls": [],
+  "drift": {
+    "checked_at": "2026-12-25T20:46:19.782502+00:00",
+    "events_count": 5,
+    "triggered_training": true,
+    "matched_forecast_actual_pairs": 0,
+    "data_drift": {
+      "aqi": {
+        "z_shift": 1.1025597098153452,
+        "ks_stat": 0.39583333333333337,
+        "train_mean": 124.06358974358974,
+        "live_mean": 155.29166666666666,
+        "score": 1.1025597098153452
+      },
+      "temperature": {
+        "z_shift": -1.1740337981725104,
+        "ks_stat": 0.28055555555555556,
+        "train_mean": 20.429435897435898,
+        "live_mean": 12.641666666666666,
+        "score": 1.1740337981725104
+      },
+      "precipitation_mm": {
+        "z_shift": 0.11687249077154552,
+        "ks_stat": 0.14027777777777783,
+        "train_mean": 0.07524786324786324,
+        "live_mean": 0.12916666666666665,
+        "score": 0.14027777777777783
+      },
+      "rain_probability": {
+        "z_shift": 1.1122470001242908,
+        "ks_stat": 0.7805555555555556,
+        "train_mean": 12.852015902615902,
+        "live_mean": 39.75,
+        "score": 1.1122470001242908
+      },
+      "humidity": {
+        "z_shift": 0.4326567623710198,
+        "ks_stat": 0.21527777777777776,
+        "train_mean": 66.6557264957265,
+        "live_mean": 72.95833333333333,
+        "score": 0.4326567623710198
+      },
+      "uv_index": {
+        "z_shift": -0.45937255095133434,
+        "ks_stat": 0.19444444444444442,
+        "train_mean": 1.40395586826028,
+        "live_mean": 0.5416666666666666,
+        "score": 0.45937255095133434
+      },
+      "wind_speed": {
+        "z_shift": 1.4978118302153862,
+        "ks_stat": 0.538888888888889,
+        "train_mean": 5.057230769230769,
+        "live_mean": 9.362499999999999,
+        "score": 1.4978118302153862
+      },
+      "wind_direction": {
+        "z_shift": -0.5101246064015944,
+        "ks_stat": 0.49722222222222223,
+        "train_mean": 212.32615384615386,
+        "live_mean": 150.25,
+        "score": 0.5101246064015944
+      }
+    },
+    "model_drift": {},
+    "events": [
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "aqi",
+        "drift_type": "data",
+        "score": 1.1025597098153452,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "temperature",
+        "drift_type": "data",
+        "score": 1.1740337981725104,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "rain_probability",
+        "drift_type": "data",
+        "score": 1.1122470001242908,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "wind_speed",
+        "drift_type": "data",
+        "score": 1.4978118302153862,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "wind_direction",
+        "drift_type": "data",
+        "score": 0.5101246064015944,
+        "threshold": 0.5,
+        "action": "request_training"
+      }
+    ]
+  },
+  "drift_events": [
+    {
+      "timestamp": "2026-12-25T14:41:58.596247+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.1027302295041208,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.923124+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.923124+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1739077491281575,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.923124+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4993071500406028,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:05:51.923124+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5109885572636867,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.537105+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.537105+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1740337981725104,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.537105+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4978118302153862,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:11:38.537105+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5101246064015944,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.313580+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.313580+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1740337981725104,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.313580+00:00",
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "score": 1.1122470001242908,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.313580+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4978118302153862,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:28:37.313580+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5101246064015944,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.117333+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.117333+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1740337981725104,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.117333+00:00",
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "score": 1.1122470001242908,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.117333+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4978118302153862,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:31:37.117333+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5101246064015944,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.156313+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.156313+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1740337981725104,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.156313+00:00",
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "score": 1.1122470001242908,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.156313+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4978118302153862,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:45:42.156313+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5101246064015944,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.779556+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 1.1025597098153452,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.779556+00:00",
+      "metric": "temperature",
+      "drift_type": "data",
+      "score": 1.1740337981725104,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.779556+00:00",
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "score": 1.1122470001242908,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.779556+00:00",
+      "metric": "wind_speed",
+      "drift_type": "data",
+      "score": 1.4978118302153862,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-25T20:46:19.779556+00:00",
+      "metric": "wind_direction",
+      "drift_type": "data",
+      "score": 0.5101246064015944,
+      "threshold": 0.5,
+      "action": "request_training"
+    }
+  ],
+  "training_runs": [
+    {
+      "best_model": "ridge",
+      "trained_at": "2026-12-25T12:58:54.278541+00:00",
+      "feature_cols": [
+        "hour",
+        "day",
+        "month",
+        "day_of_week",
+        "is_weekend",
+        "hour_sin",
+        "hour_cos",
+        "doy_sin",
+        "doy_cos",
+        "wind_dir_sin",
+        "wind_dir_cos",
+        "aqi_change_1h",
+        "aqi_change_6h",
+        "aqi_rolling_6h",
+        "aqi_rolling_24h",
+        "aqi_rolling_std_24h",
+        "aqi_lag_24h",
+        "temperature_change_1h",
+        "temperature_change_6h",
+        "temperature_rolling_6h",
+        "temperature_rolling_24h",
+        "temperature_rolling_std_24h",
+        "temperature_lag_24h",
+        "precipitation_mm_change_1h",
+        "precipitation_mm_change_6h",
+        "precipitation_mm_rolling_6h",
+        "precipitation_mm_rolling_24h",
+        "precipitation_mm_rolling_std_24h",
+        "precipitation_mm_lag_24h",
+        "rain_probability_change_1h",
+        "rain_probability_change_6h",
+        "rain_probability_rolling_6h",
+        "rain_probability_rolling_24h",
+        "rain_probability_rolling_std_24h",
+        "rain_probability_lag_24h",
+        "humidity_change_1h",
+        "humidity_change_6h",
+        "humidity_rolling_6h",
+        "humidity_rolling_24h",
+        "humidity_rolling_std_24h",
+        "humidity_lag_24h",
+        "uv_index_change_1h",
+        "uv_index_change_6h",
+        "uv_index_rolling_6h",
+        "uv_index_rolling_24h",
+        "uv_index_rolling_std_24h",
+        "uv_index_lag_24h",
+        "wind_speed_change_1h",
+        "wind_speed_change_6h",
+        "wind_speed_rolling_6h",
+        "wind_speed_rolling_24h",
+        "wind_speed_rolling_std_24h",
+        "wind_speed_lag_24h",
+        "wind_direction_change_1h",
+        "wind_direction_change_6h",
+        "wind_direction_rolling_6h",
+        "wind_direction_rolling_24h",
+        "wind_direction_rolling_std_24h",
+        "wind_direction_lag_24h"
+      ],
+      "metrics": [
+        {
+          "metric": "temperature",
+          "model": "ridge",
+          "rmse": 1.6433703144659135,
+          "mae": 1.333661018534308,
+          "r2": 0.7082528318096848,
+          "baseline_rmse": 2.062998109377353
+        },
+        {
+          "metric": "precipitation_mm",
+          "model": "ridge",
+          "rmse": 0.44782854740302197,
+          "mae": 0.21781229986453965,
+          "r2": -0.10075023868197874,
+          "baseline_rmse": 0.5863376903502114
+        },
+        {
+          "metric": "rain_probability",
+          "model": "ridge",
+          "rmse": 14.150924960887794,
+          "mae": 3.3527336860670194,
+          "r2": -0.04602286336991224,
+          "baseline_rmse": 14.150924960887794
+        },
+        {
+          "metric": "humidity",
+          "model": "ridge",
+          "rmse": 11.390106896280999,
+          "mae": 8.518377712608915,
+          "r2": 0.29354822783390977,
+          "baseline_rmse": 16.464702237000413
+        },
+        {
+          "metric": "uv_index",
+          "model": "ridge",
+          "rmse": 0.2337769780902491,
+          "mae": 0.026895943562610228,
+          "r2": -0.01341395888068253,
+          "baseline_rmse": 0.2337769780902491
+        },
+        {
+          "metric": "wind_speed",
+          "model": "ridge",
+          "rmse": 4.024471412700374,
+          "mae": 3.2076074326876367,
+          "r2": -0.7272723744538612,
+          "baseline_rmse": 3.798786123764978
+        },
+        {
+          "metric": "wind_direction",
+          "model": "ridge",
+          "rmse": 123.57919804039526,
+          "mae": 110.71111789386417,
+          "r2": -0.3740287221034604,
+          "baseline_rmse": 144.17787979758785
+        }
+      ],
+      "rows": 2952,
+      "candidate_best": "ridge",
+      "promoted": true,
+      "candidate_nrmse": 22.209953878603375
+    },
+    {
+      "best_model": "ridge",
+      "trained_at": "2026-12-25T13:04:31.659166+00:00",
+      "feature_cols": [
+        "hour",
+        "day",
+        "month",
+        "day_of_week",
+        "is_weekend",
+        "hour_sin",
+        "hour_cos",
+        "doy_sin",
+        "doy_cos",
+        "wind_dir_sin",
+        "wind_dir_cos",
+        "aqi_change_1h",
+        "aqi_change_6h",
+        "aqi_rolling_6h",
+        "aqi_rolling_24h",
+        "aqi_rolling_std_24h",
+        "aqi_lag_24h",
+        "temperature_change_1h",
+        "temperature_change_6h",
+        "temperature_rolling_6h",
+        "temperature_rolling_24h",
+        "temperature_rolling_std_24h",
+        "temperature_lag_24h",
+        "precipitation_mm_change_1h",
+        "precipitation_mm_change_6h",
+        "precipitation_mm_rolling_6h",
+        "precipitation_mm_rolling_24h",
+        "precipitation_mm_rolling_std_24h",
+        "precipitation_mm_lag_24h",
+        "rain_probability_change_1h",
+        "rain_probability_change_6h",
+        "rain_probability_rolling_6h",
+        "rain_probability_rolling_24h",
+        "rain_probability_rolling_std_24h",
+        "rain_probability_lag_24h",
+        "humidity_change_1h",
+        "humidity_change_6h",
+        "humidity_rolling_6h",
+        "humidity_rolling_24h",
+        "humidity_rolling_std_24h",
+        "humidity_lag_24h",
+        "uv_index_change_1h",
+        "uv_index_change_6h",
+        "uv_index_rolling_6h",
+        "uv_index_rolling_24h",
+        "uv_index_rolling_std_24h",
+        "uv_index_lag_24h",
+        "wind_speed_change_1h",
+        "wind_speed_change_6h",
+        "wind_speed_rolling_6h",
+        "wind_speed_rolling_24h",
+        "wind_speed_rolling_std_24h",
+        "wind_speed_lag_24h",
+        "wind_direction_change_1h",
+        "wind_direction_change_6h",
+        "wind_direction_rolling_6h",
+        "wind_direction_rolling_24h",
+        "wind_direction_rolling_std_24h",
+        "wind_direction_lag_24h"
+      ],
+      "metrics": {
+        "ridge": {
+          "rmse": 22.209953878603375,
+          "mae": 18.195457998169886,
+          "r2": -0.03709815683518579,
+          "nrmse": 22.209953878603375,
+          "per_metric": {
+            "temperature": {
+              "rmse": 1.6433703144659135,
+              "mae": 1.333661018534308,
+              "r2": 0.7082528318096848
+            },
+            "precipitation_mm": {
+              "rmse": 0.44782854740302197,
+              "mae": 0.21781229986453965,
+              "r2": -0.10075023868197874
+            },
+            "rain_probability": {
+              "rmse": 14.150924960887794,
+              "mae": 3.3527336860670194,
+              "r2": -0.04602286336991224
+            },
+            "humidity": {
+              "rmse": 11.390106896280999,
+              "mae": 8.518377712608915,
+              "r2": 0.29354822783390977
+            },
+            "uv_index": {
+              "rmse": 0.2337769780902491,
+              "mae": 0.026895943562610228,
+              "r2": -0.01341395888068253
+            },
+            "wind_speed": {
+              "rmse": 4.024471412700374,
+              "mae": 3.2076074326876367,
+              "r2": -0.7272723744538612
+            },
+            "wind_direction": {
+              "rmse": 123.57919804039526,
+              "mae": 110.71111789386417,
+              "r2": -0.3740287221034604
+            }
+          }
+        }
+      },
+      "rows": 2952,
+      "candidate_best": "ridge",
+      "promoted": true,
+      "candidate_nrmse": 22.209953878603375
+    },
+    {
+      "best_model": "ridge",
+      "trained_at": "2026-12-25T13:10:15.588432+00:00",
+      "feature_cols": [
+        "hour",
+        "day",
+        "month",
+        "day_of_week",
+        "is_weekend",
+        "hour_sin",
+        "hour_cos",
+        "doy_sin",
+        "doy_cos",
+        "wind_dir_sin",
+        "wind_dir_cos",
+        "aqi_change_1h",
+        "aqi_change_6h",
+        "aqi_rolling_6h",
+        "aqi_rolling_24h",
+        "aqi_rolling_std_24h",
+        "aqi_lag_24h",
+        "temperature_change_1h",
+        "temperature_change_6h",
+        "temperature_rolling_6h",
+        "temperature_rolling_24h",
+        "temperature_rolling_std_24h",
+        "temperature_lag_24h",
+        "precipitation_mm_change_1h",
+        "precipitation_mm_change_6h",
+        "precipitation_mm_rolling_6h",
+        "precipitation_mm_rolling_24h",
+        "precipitation_mm_rolling_std_24h",
+        "precipitation_mm_lag_24h",
+        "rain_probability_change_1h",
+        "rain_probability_change_6h",
+        "rain_probability_rolling_6h",
+        "rain_probability_rolling_24h",
+        "rain_probability_rolling_std_24h",
+        "rain_probability_lag_24h",
+        "humidity_change_1h",
+        "humidity_change_6h",
+        "humidity_rolling_6h",
+        "humidity_rolling_24h",
+        "humidity_rolling_std_24h",
+        "humidity_lag_24h",
+        "uv_index_change_1h",
+        "uv_index_change_6h",
+        "uv_index_rolling_6h",
+        "uv_index_rolling_24h",
+        "uv_index_rolling_std_24h",
+        "uv_index_lag_24h",
+        "wind_speed_change_1h",
+        "wind_speed_change_6h",
+        "wind_speed_rolling_6h",
+        "wind_speed_rolling_24h",
+        "wind_speed_rolling_std_24h",
+        "wind_speed_lag_24h",
+        "wind_direction_change_1h",
+        "wind_direction_change_6h",
+        "wind_direction_rolling_6h",
+        "wind_direction_rolling_24h",
+        "wind_direction_rolling_std_24h",
+        "wind_direction_lag_24h"
+      ],
+      "metrics": {
+        "ridge": {
+          "rmse": 22.209953878603375,
+          "mae": 18.195457998169886,
+          "r2": -0.03709815683518579,
+          "nrmse": 22.209953878603375,
+          "per_metric": {
+            "temperature": {
+              "rmse": 1.6433703144659135,
+              "mae": 1.333661018534308,
+              "r2": 0.7082528318096848
+            },
+            "precipitation_mm": {
+              "rmse": 0.44782854740302197,
+              "mae": 0.21781229986453965,
+              "r2": -0.10075023868197874
+            },
+            "rain_probability": {
+              "rmse": 14.150924960887794,
+              "mae": 3.3527336860670194,
+              "r2": -0.04602286336991224
+            },
+            "humidity": {
+              "rmse": 11.390106896280999,
+              "mae": 8.518377712608915,
+              "r2": 0.29354822783390977
+            },
+            "uv_index": {
+              "rmse": 0.2337769780902491,
+              "mae": 0.026895943562610228,
+              "r2": -0.01341395888068253
+            },
+            "wind_speed": {
+              "rmse": 4.024471412700374,
+              "mae": 3.2076074326876367,
+              "r2": -0.7272723744538612
+            },
+            "wind_direction": {
+              "rmse": 123.57919804039526,
+              "mae": 110.71111789386417,
+              "r2": -0.3740287221034604
+            }
+          }
+        }
+      },
+      "rows": 2952,
+      "candidate_best": "ridge",
+      "promoted": true,
+      "candidate_nrmse": 22.209953878603375
+    },
+    {
+      "trained_at": "2026-12-25T15:44:13.862330+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 629121.6468871877,
+      "promoted": true,
+      "rows": 2920,
+      "per_metric": {
+        "aqi": {
+          "rmse": 22.150664147864305,
+          "mae": 16.33533233336976,
+          "r2": 0.20374537030777362,
+          "nrmse": 0.2636983827126703,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "temperature": {
+          "rmse": 1.597964628726488,
+          "mae": 1.2836758862496065,
+          "r2": 0.7510491826205176,
+          "nrmse": 0.08977329374867911,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "precipitation_mm": {
+          "rmse": 0.39202928018419636,
+          "mae": 0.06104347826086957,
+          "r2": -0.02484856014654091,
+          "nrmse": 0.8141020622516074,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "rain_probability": {
+          "rmse": 4.804345858744433,
+          "mae": 0.5704347826086956,
+          "r2": -0.001646441408001298,
+          "nrmse": 4804345.858744434,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "humidity": {
+          "rmse": 11.520619607170712,
+          "mae": 8.560507622024222,
+          "r2": 0.2143842585572998,
+          "nrmse": 0.22972322247598587,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "uv_index": {
+          "rmse": 0.22862538183104542,
+          "mae": 0.022608695652173917,
+          "r2": -0.009875749629294495,
+          "nrmse": 228625.38183104544,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "wind_speed": {
+          "rmse": 3.099217932450322,
+          "mae": 2.3690206642349456,
+          "r2": -0.02836198860632244,
+          "nrmse": 0.3476408224846123,
+          "family": "random_forest",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "wind_direction": {
+          "rmse": 63.131551313237736,
+          "mae": 54.82436608219012,
+          "r2": -6.196769684319232,
+          "nrmse": 0.1895842381778911,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        }
+      },
+      "family_scores": {
+        "ridge": 629121.6946520956,
+        "random_forest": 629121.7976464139,
+        "sarimax": 629121.9569130578,
+        "lstm": 751961.4272779906
+      }
+    },
+    {
+      "trained_at": "2026-12-25T20:02:52.216601+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 1.2675205664426419,
+      "promoted": true,
+      "rows": 2925,
+      "per_metric": {
+        "aqi": {
+          "rmse": 17.647766367134267,
+          "mae": 13.428458571232568,
+          "r2": 0.4912975047809417,
+          "nrmse": 0.2100924567515984,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "temperature": {
+          "rmse": 1.3715073968805274,
+          "mae": 1.0575723795526064,
+          "r2": 0.8155793028855227,
+          "nrmse": 0.07705097735283863,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "precipitation_mm": {
+          "rmse": 0.4179563374325122,
+          "mae": 0.06944444444444445,
+          "r2": -0.02839037906834152,
+          "nrmse": 0.4179563374325122,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "rain_probability": {
+          "rmse": 8.741066868523545,
+          "mae": 1.25,
+          "r2": -0.01012187564552769,
+          "nrmse": 8.741066868523545,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "humidity": {
+          "rmse": 9.29733817946979,
+          "mae": 6.8446806570741625,
+          "r2": 0.49544595120414037,
+          "nrmse": 0.1859467635893958,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "uv_index": {
+          "rmse": 0.22842683608640305,
+          "mae": 0.022569444444444444,
+          "r2": -0.009858435203830673,
+          "nrmse": 0.22842683608640305,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "wind_speed": {
+          "rmse": 0.8149494421365594,
+          "mae": 0.5892759181109838,
+          "r2": 0.9302275634155075,
+          "nrmse": 0.09161882429865761,
+          "family": "random_forest",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "wind_direction": {
+          "rmse": 62.60582067955952,
+          "mae": 54.319982458159565,
+          "r2": -6.042788406195917,
+          "nrmse": 0.18800546750618474,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        }
+      },
+      "family_scores": {
+        "ridge": 1.3465808558693129,
+        "random_forest": 1.389925638505944,
+        "sarimax": 1.626597173206743,
+        "lstm": 1.7226218418790242
+      }
+    },
+    {
+      "trained_at": "2026-12-25T20:11:29.385063+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 1.2653847689591418,
+      "promoted": true,
+      "rows": 2925,
+      "per_metric": {
+        "aqi": {
+          "rmse": 17.647766367134267,
+          "mae": 13.428458571232568,
+          "r2": 0.4912975047809417,
+          "nrmse": 0.2100924567515984,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "temperature": {
+          "rmse": 1.3723026923129868,
+          "mae": 1.0591348795526063,
+          "r2": 0.8153130053023225,
+          "nrmse": 0.07709565687151612,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "precipitation_mm": {
+          "rmse": 0.3987611022487859,
+          "mae": 0.06579861111111111,
+          "r2": -0.027989593804919277,
+          "nrmse": 0.3987611022487859,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "rain_probability": {
+          "rmse": 8.741066868523545,
+          "mae": 1.25,
+          "r2": -0.01012187564552769,
+          "nrmse": 8.741066868523545,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "humidity": {
+          "rmse": 9.319998976101923,
+          "mae": 6.8707223237408295,
+          "r2": 0.496085646846534,
+          "nrmse": 0.18639997952203846,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "uv_index": {
+          "rmse": 0.22842683608640305,
+          "mae": 0.022569444444444444,
+          "r2": -0.009858435203830673,
+          "nrmse": 0.22842683608640305,
+          "family": "naive_baseline",
+          "promoted": false,
+          "reason": "No candidate beat the 24-hour naive baseline."
+        },
+        "wind_speed": {
+          "rmse": 0.8283458607741474,
+          "mae": 0.5938187165893564,
+          "r2": 0.9282556702877334,
+          "nrmse": 0.09312488597798173,
+          "family": "random_forest",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "wind_direction": {
+          "rmse": 62.640751775191546,
+          "mae": 54.382482458159565,
+          "r2": -5.986683418752819,
+          "nrmse": 0.1881103656912659,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        }
+      },
+      "family_scores": {
+        "ridge": 1.345274370280072,
+        "random_forest": 1.389213910230886,
+        "sarimax": 1.6244775507976421,
+        "lstm": 1.7219085122572118
+      }
+    },
+    {
+      "trained_at": "2026-12-25T20:23:56.568654+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 0.25214353457923844,
+      "promoted": false,
+      "rows": 2925,
+      "per_metric": {
+        "aqi": {
+          "rmse": 22.131795040489063,
+          "mae": 16.4641536115625,
+          "r2": 0.19994903053390756,
+          "nrmse": 0.26347375048201266,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "temperature": {
+          "rmse": 1.6126416225101101,
+          "mae": 1.2980590692888059,
+          "r2": 0.7449577017939764,
+          "nrmse": 0.09110969618701187,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not beat its validation score."
+        },
+        "precipitation_mm": {
+          "rmse": 0.3987611022487859,
+          "mae": 0.06579861111111111,
+          "r2": -0.027989593804919277,
+          "nrmse": 0.3987611022487859,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "humidity": {
+          "rmse": 11.52053854377116,
+          "mae": 8.577135232378932,
+          "r2": 0.23003574840510466,
+          "nrmse": 0.22589291262296393,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "wind_speed": {
+          "rmse": 3.0614855461559105,
+          "mae": 2.377071873000105,
+          "r2": 0.019994311966847422,
+          "nrmse": 0.343987140017518,
+          "family": "random_forest",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "wind_direction": {
+          "rmse": 63.16795343099872,
+          "mae": 54.85561537196127,
+          "r2": -0.15734278487714448,
+          "nrmse": 0.18963660591713816,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        }
+      },
+      "family_scores": {
+        "ridge": 0.298282049085919,
+        "random_forest": 0.3612827268871861,
+        "sarimax": 0.667579078424957,
+        "lstm": 0.6987697052906029
+      }
+    },
+    {
+      "trained_at": "2026-12-25T20:27:57.101827+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 0.2454546685533922,
+      "promoted": true,
+      "rows": 2925,
+      "per_metric": {
+        "aqi": {
+          "rmse": 22.206880840212133,
+          "mae": 17.531556656628137,
+          "r2": 0.19451120954608603,
+          "nrmse": 0.26436762905014444,
+          "family": "random_forest",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "temperature": {
+          "rmse": 1.5836601253884603,
+          "mae": 1.2633633545377354,
+          "r2": 0.7540422863660057,
+          "nrmse": 0.0894723234682746,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "precipitation_mm": {
+          "rmse": 0.3987611022487859,
+          "mae": 0.06579861111111111,
+          "r2": -0.027989593804919277,
+          "nrmse": 0.3987611022487859,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "rain_probability": {
+          "rmse": 27.054411088777297,
+          "mae": 12.961368709595668,
+          "r2": -0.24579274825372965,
+          "nrmse": 0.3559790932733855,
+          "family": "lstm",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "humidity": {
+          "rmse": 11.434103508735411,
+          "mae": 8.431965971911076,
+          "r2": 0.24154601378127716,
+          "nrmse": 0.22419810801441983,
+          "family": "ridge",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "uv_index": {
+          "rmse": 0.5995078602706804,
+          "mae": 0.35492732408252237,
+          "r2": 0.6492933013052823,
+          "nrmse": 0.10247997611464622,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "wind_speed": {
+          "rmse": 3.014808342029054,
+          "mae": 2.346752612050868,
+          "r2": 0.049649984354060095,
+          "nrmse": 0.33874251034034314,
+          "family": "random_forest",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        },
+        "wind_direction": {
+          "rmse": 63.16795343099872,
+          "mae": 54.85561537196127,
+          "r2": -0.15734278487714448,
+          "nrmse": 0.18963660591713816,
+          "family": "sarimax",
+          "promoted": false,
+          "reason": "Existing model retained; candidate did not improve validation nRMSE."
+        }
+      },
+      "family_scores": {
+        "ridge": 0.28990081207216567,
+        "random_forest": 0.30522484150365753,
+        "sarimax": 0.5701123803917553,
+        "lstm": 0.5683501508556126
+      }
+    },
+    {
+      "trained_at": "2026-12-25T20:46:18.568457+00:00",
+      "candidate_best": "per_metric_champion",
+      "best_model": "per_metric_champion",
+      "candidate_nrmse": 0.2454546685533922,
+      "promoted": true,
+      "rows": 2925,
+      "per_metric": {
+        "aqi": {
+          "rmse": 22.206880840212133,
+          "mae": 17.53155665662814,
+          "r2": 0.19451120954608603,
+          "nrmse": 0.26436762905014444,
+          "family": "random_forest",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "temperature": {
+          "rmse": 1.5836601253884603,
+          "mae": 1.2633633545377354,
+          "r2": 0.7540422863660057,
+          "nrmse": 0.0894723234682746,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "precipitation_mm": {
+          "rmse": 0.3987611022487859,
+          "mae": 0.06579861111111111,
+          "r2": -0.027989593804919277,
+          "nrmse": 0.3987611022487859,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "rain_probability": {
+          "rmse": 27.054411088777297,
+          "mae": 12.961368709595668,
+          "r2": -0.24579274825372965,
+          "nrmse": 0.3559790932733855,
+          "family": "lstm",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "humidity": {
+          "rmse": 11.434103508735411,
+          "mae": 8.431965971911076,
+          "r2": 0.24154601378127716,
+          "nrmse": 0.22419810801441983,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "uv_index": {
+          "rmse": 0.5995078602706804,
+          "mae": 0.35492732408252237,
+          "r2": 0.6492933013052823,
+          "nrmse": 0.10247997611464622,
+          "family": "ridge",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "wind_speed": {
+          "rmse": 3.0148083420290535,
+          "mae": 2.346752612050868,
+          "r2": 0.04964998435406032,
+          "nrmse": 0.3387425103403431,
+          "family": "random_forest",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        },
+        "wind_direction": {
+          "rmse": 63.16795343099872,
+          "mae": 54.85561537196127,
+          "r2": -0.15734278487714448,
+          "nrmse": 0.18963660591713816,
+          "family": "sarimax",
+          "promoted": true,
+          "reason": "Candidate beat the 24-hour naive baseline and current model."
+        }
+      },
+      "family_scores": {
+        "ridge": 0.28990081207216567,
+        "random_forest": 0.30522484150365753,
+        "sarimax": 0.5701123803917553,
+        "lstm": 0.5683501508556126
+      }
+    }
+  ],
+  "model_metrics": {
+    "ridge": {
+      "status": "available",
+      "rmse": 23.675297238771275,
+      "mae": 20.19329231468175,
+      "r2": -0.31595621959093867,
+      "nrmse": 0.28990081207216567,
+      "per_metric": {
+        "aqi": {
+          "rmse": 24.584248373479433,
+          "mae": 18.479373295808994,
+          "r2": 0.012815684953509487,
+          "nrmse": 0.29266962349380277
+        },
+        "temperature": {
+          "rmse": 1.5836601253884603,
+          "mae": 1.2633633545377354,
+          "r2": 0.7540422863660057,
+          "nrmse": 0.0894723234682746
+        },
+        "precipitation_mm": {
+          "rmse": 0.471144499776998,
+          "mae": 0.2776343903890972,
+          "r2": -0.43506440915639444,
+          "nrmse": 0.471144499776998
+        },
+        "rain_probability": {
+          "rmse": 32.05173282788625,
+          "mae": 24.219781991514267,
+          "r2": -0.7485282640258948,
+          "nrmse": 0.4217333266827138
+        },
+        "humidity": {
+          "rmse": 11.434103508735411,
+          "mae": 8.431965971911076,
+          "r2": 0.24154601378127716,
+          "nrmse": 0.22419810801441983
+        },
+        "uv_index": {
+          "rmse": 0.5995078602706804,
+          "mae": 0.35492732408252237,
+          "r2": 0.6492933013052823,
+          "nrmse": 0.10247997611464622
+        },
+        "wind_speed": {
+          "rmse": 3.303161344266655,
+          "mae": 2.5452145898466836,
+          "r2": -0.14083738531671397,
+          "nrmse": 0.37114172407490503
+        },
+        "wind_direction": {
+          "rmse": 115.37481937036631,
+          "mae": 105.97407759936361,
+          "r2": -2.8609169846345806,
+          "nrmse": 0.346366914951565
+        }
+      }
+    },
+    "random_forest": {
+      "status": "available",
+      "rmse": 20.650924505156794,
+      "mae": 17.048826437820516,
+      "r2": -0.34622991180956064,
+      "nrmse": 0.30522484150365753,
+      "per_metric": {
+        "aqi": {
+          "rmse": 22.206880840212133,
+          "mae": 17.53155665662814,
+          "r2": 0.19451120954608603,
+          "nrmse": 0.26436762905014444
+        },
+        "temperature": {
+          "rmse": 2.471695789645734,
+          "mae": 1.9380577164048394,
+          "r2": 0.40086247760844385,
+          "nrmse": 0.1396438299234878
+        },
+        "precipitation_mm": {
+          "rmse": 0.6370517265035393,
+          "mae": 0.33091271053888205,
+          "r2": -1.6236901018962309,
+          "nrmse": 0.6370517265035393
+        },
+        "rain_probability": {
+          "rmse": 28.842564313632575,
+          "mae": 22.079331375559125,
+          "r2": -0.4159156054145847,
+          "nrmse": 0.37950742517937597
+        },
+        "humidity": {
+          "rmse": 11.560572926326039,
+          "mae": 8.641294460518695,
+          "r2": 0.22467513049973364,
+          "nrmse": 0.22667790051619682
+        },
+        "uv_index": {
+          "rmse": 0.9895523259883487,
+          "mae": 0.6592051845571341,
+          "r2": 0.04449750378816819,
+          "nrmse": 0.1691542437586921
+        },
+        "wind_speed": {
+          "rmse": 3.0148083420290535,
+          "mae": 2.346752612050868,
+          "r2": 0.04964998435406032,
+          "nrmse": 0.3387425103403431
+        },
+        "wind_direction": {
+          "rmse": 95.48426977691693,
+          "mae": 82.86350078630646,
+          "r2": -1.6444298929621612,
+          "nrmse": 0.286653466757481
+        }
+      }
+    },
+    "sarimax": {
+      "status": "available",
+      "rmse": 31.911369761347306,
+      "mae": 26.891725624225174,
+      "r2": -5.206801619631126,
+      "nrmse": 0.5701123803917553,
+      "per_metric": {
+        "aqi": {
+          "rmse": 89.06955894812944,
+          "mae": 78.53468722829288,
+          "r2": -11.958149321115926,
+          "nrmse": 1.0603518922396362
+        },
+        "temperature": {
+          "rmse": 8.808547040821404,
+          "mae": 7.939551989190253,
+          "r2": -6.609305831455133,
+          "nrmse": 0.4976580249051641
+        },
+        "precipitation_mm": {
+          "rmse": 0.3987611022487859,
+          "mae": 0.06579861111111111,
+          "r2": -0.027989593804919277,
+          "nrmse": 0.3987611022487859
+        },
+        "rain_probability": {
+          "rmse": 27.322291665585574,
+          "mae": 12.60861545138889,
+          "r2": -0.27058544247047833,
+          "nrmse": 0.3595038377050733
+        },
+        "humidity": {
+          "rmse": 59.15517217927583,
+          "mae": 55.08350698454144,
+          "r2": -19.30067343124124,
+          "nrmse": 1.1599053368485457
+        },
+        "uv_index": {
+          "rmse": 1.146136299043477,
+          "mae": 0.6501663184648433,
+          "r2": -0.2818193769793702,
+          "nrmse": 0.19592073487922684
+        },
+        "wind_speed": {
+          "rmse": 6.222537424675199,
+          "mae": 5.395863038850722,
+          "r2": -3.048547175104801,
+          "nrmse": 0.6991615083904718
+        },
+        "wind_direction": {
+          "rmse": 63.16795343099872,
+          "mae": 54.85561537196127,
+          "r2": -0.15734278487714448,
+          "nrmse": 0.18963660591713816
+        }
+      }
+    },
+    "lstm": {
+      "status": "available",
+      "rmse": 35.40354253115858,
+      "mae": 32.03557871522652,
+      "r2": -5.242497551596593,
+      "nrmse": 0.5683501508556126,
+      "per_metric": {
+        "aqi": {
+          "rmse": 120.13978820866741,
+          "mae": 117.5626834531625,
+          "r2": -22.575347371594518,
+          "nrmse": 1.4302355739127073
+        },
+        "temperature": {
+          "rmse": 6.913342358668016,
+          "mae": 6.2221853941679,
+          "r2": -3.6871905799537625,
+          "nrmse": 0.3905843140490405
+        },
+        "precipitation_mm": {
+          "rmse": 0.5801943692371192,
+          "mae": 0.28944272277876737,
+          "r2": -1.176256905230535,
+          "nrmse": 0.5801943692371192
+        },
+        "rain_probability": {
+          "rmse": 27.054411088777297,
+          "mae": 12.961368709595668,
+          "r2": -0.24579274825372965,
+          "nrmse": 0.3559790932733855
+        },
+        "humidity": {
+          "rmse": 49.65444685852039,
+          "mae": 47.884933683607315,
+          "r2": -13.303466263686676,
+          "nrmse": 0.9736166050690273
+        },
+        "uv_index": {
+          "rmse": 0.822669100112142,
+          "mae": 0.5101321575044724,
+          "r2": 0.3396036434000367,
+          "nrmse": 0.14062719660036616
+        },
+        "wind_speed": {
+          "rmse": 4.034563218296348,
+          "mae": 3.05739515036241,
+          "r2": -0.7019908438206688,
+          "nrmse": 0.4533217099209379
+        },
+        "wind_direction": {
+          "rmse": 74.02892504698988,
+          "mae": 67.79648845063315,
+          "r2": -0.5895393436328806,
+          "nrmse": 0.22224234478231725
+        }
+      }
+    }
+  },
+  "model_artifact_available": true
+}

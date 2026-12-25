@@ -1,0 +1,51 @@
+name: AgentWeather hourly ingestion and dashboard refresh
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentweather-hourly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+      AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+      HOPSWORKS_PROJECT: ${{ vars.HOPSWORKS_PROJECT }}
+      DRIFT_DATA_THRESHOLD: ${{ vars.DRIFT_DATA_THRESHOLD || '0.5' }}
+      DRIFT_MODEL_RATIO_THRESHOLD: ${{ vars.DRIFT_MODEL_RATIO_THRESHOLD || '1.25' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+      - name: Install pipeline dependencies
+        run: python -m pip install -r requirements-pipeline.txt
+      - name: Ingest and engineer features
+        run: python scripts/run_feature_pipeline.py
+      - name: Run forecast and agents
+        run: python scripts/run_agents.py
+      - name: Export Vercel dashboard snapshot
+        run: python scripts/export_static.py
+      - name: Persist generated data for Vercel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public/data.json models
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh AgentWeather forecast snapshot"
+            git push
+          fi

@@ -1,0 +1,67 @@
+{
+  "active_sources": [
+    "open_meteo_weather",
+    "open_meteo_air_quality"
+  ],
+  "sources_used": [
+    "open_meteo_weather",
+    "open_meteo_air_quality"
+  ],
+  "fusion_strategy": "Open-Meteo weather + separate Open-Meteo AQI; optional OpenWeather fills only missing aligned values; AQICN may update the nearest live hour.",
+  "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; no backward fill. Leading gaps remain missing for model-time imputation.",
+  "missing_before": {
+    "aqi": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "temperature": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "precipitation_mm": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "rain_probability": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "humidity": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "uv_index": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "wind_speed": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "wind_direction": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "missing_after": {
+    "aqi": 0,
+    "temperature": 0,
+    "precipitation_mm": 0,
+    "rain_probability": 0,
+    "humidity": 0,
+    "uv_index": 0,
+    "wind_speed": 0,
+    "wind_direction": 0
+  },
+  "max_gap_hours": {
+    "aqi": 0,
+    "temperature": 0,
+    "precipitation_mm": 0,
+    "rain_probability": 0,
+    "humidity": 0,
+    "uv_index": 0,
+    "wind_speed": 0,
+    "wind_direction": 0
+  },
+  "source_errors": {}
+}

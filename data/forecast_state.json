@@ -1,0 +1,115 @@
+{
+  "updated_at": "2026-12-25T20:46:19.784216+00:00",
+  "engine": "langgraph",
+  "forecast_created_at": "2026-12-25T20:46:19.471522+00:00",
+  "alert_count": 2,
+  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 9.7 \u00b0C in the first hour. Forecast US AQI peaks near 153. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 22%. Humidity starts near 80%. UV index may peak near 3.0. Winds may reach 6.9 km/h. Advisory: US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion.; Humidity reaches 94%; take rest breaks and stay hydrated during outdoor work.",
+  "drift": {
+    "checked_at": "2026-12-25T20:46:19.782502+00:00",
+    "events_count": 5,
+    "triggered_training": true,
+    "matched_forecast_actual_pairs": 0,
+    "data_drift": {
+      "aqi": {
+        "z_shift": 1.1025597098153452,
+        "ks_stat": 0.39583333333333337,
+        "train_mean": 124.06358974358974,
+        "live_mean": 155.29166666666666,
+        "score": 1.1025597098153452
+      },
+      "temperature": {
+        "z_shift": -1.1740337981725104,
+        "ks_stat": 0.28055555555555556,
+        "train_mean": 20.429435897435898,
+        "live_mean": 12.641666666666666,
+        "score": 1.1740337981725104
+      },
+      "precipitation_mm": {
+        "z_shift": 0.11687249077154552,
+        "ks_stat": 0.14027777777777783,
+        "train_mean": 0.07524786324786324,
+        "live_mean": 0.12916666666666665,
+        "score": 0.14027777777777783
+      },
+      "rain_probability": {
+        "z_shift": 1.1122470001242908,
+        "ks_stat": 0.7805555555555556,
+        "train_mean": 12.852015902615902,
+        "live_mean": 39.75,
+        "score": 1.1122470001242908
+      },
+      "humidity": {
+        "z_shift": 0.4326567623710198,
+        "ks_stat": 0.21527777777777776,
+        "train_mean": 66.6557264957265,
+        "live_mean": 72.95833333333333,
+        "score": 0.4326567623710198
+      },
+      "uv_index": {
+        "z_shift": -0.45937255095133434,
+        "ks_stat": 0.19444444444444442,
+        "train_mean": 1.40395586826028,
+        "live_mean": 0.5416666666666666,
+        "score": 0.45937255095133434
+      },
+      "wind_speed": {
+        "z_shift": 1.4978118302153862,
+        "ks_stat": 0.538888888888889,
+        "train_mean": 5.057230769230769,
+        "live_mean": 9.362499999999999,
+        "score": 1.4978118302153862
+      },
+      "wind_direction": {
+        "z_shift": -0.5101246064015944,
+        "ks_stat": 0.49722222222222223,
+        "train_mean": 212.32615384615386,
+        "live_mean": 150.25,
+        "score": 0.5101246064015944
+      }
+    },
+    "model_drift": {},
+    "events": [
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "aqi",
+        "drift_type": "data",
+        "score": 1.1025597098153452,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "temperature",
+        "drift_type": "data",
+        "score": 1.1740337981725104,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "rain_probability",
+        "drift_type": "data",
+        "score": 1.1122470001242908,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "wind_speed",
+        "drift_type": "data",
+        "score": 1.4978118302153862,
+        "threshold": 0.5,
+        "action": "request_training"
+      },
+      {
+        "timestamp": "2026-12-25T20:46:19.779556+00:00",
+        "metric": "wind_direction",
+        "drift_type": "data",
+        "score": 0.5101246064015944,
+        "threshold": 0.5,
+        "action": "request_training"
+      }
+    ]
+  },
+  "previous_run_at": "2026-12-25T20:45:42.176615+00:00"
+}

@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.streamlit/
+data/forecast_ledger.json
+data/*.sqlite
+models/registry_candidate/
