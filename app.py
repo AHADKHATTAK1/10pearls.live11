@@ -62,6 +62,31 @@ div[data-testid="stMetric"]{background:white;border:1px solid var(--line);paddin
 .alert-box{border-left:5px solid #d35332;background:#fff5f1;border-radius:12px;padding:13px 15px;margin:8px 0;color:#542519}.good-box{border-left-color:#2c9665;background:#effaf4;color:#174e35}
 .stDataFrame{border-radius:12px;overflow:hidden}.stButton>button{border-radius:10px;font-weight:700}.stCaption{color:var(--muted)}
 @media(max-width:700px){.block-container{padding-left:1rem;padding-right:1rem}.hero{padding:20px}.brand-meta{display:none}div[data-testid="stMetric"]{min-height:100px}}
+:root{--ink:#12263a;--muted:#61758a;--line:#d8e3ec;--blue:#12668a;--sky:#eaf5f7;--radius:20px}
+.stApp{background:radial-gradient(ellipse at 2% 2%,rgba(38,185,190,.12),transparent 28%),radial-gradient(ellipse at 98% 0,rgba(65,132,205,.1),transparent 30%),linear-gradient(180deg,#f6f9fc,#edf3f8)}
+.block-container{max-width:1440px;padding-top:1.5rem;padding-bottom:3rem}
+.brand{gap:14px;margin:6px 0 20px}.brand-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#dff5f4,#dceefa);color:#087f8c;box-shadow:0 6px 16px rgba(8,127,140,.1)}
+.brand-name{font-size:23px;letter-spacing:-.7px}.brand-sub{letter-spacing:1.8px}.brand-meta{padding:9px 13px;border:1px solid #dbe6ed;border-radius:999px;background:rgba(255,255,255,.8)}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:30px 34px;background:radial-gradient(ellipse at 85% 0,rgba(73,224,220,.24),transparent 28%),linear-gradient(120deg,#102b47 0%,#124263 54%,#087f8c 115%);box-shadow:0 20px 46px rgba(16,49,77,.18);margin-bottom:20px}
+.hero:after{position:absolute;top:-150px;right:26%;width:320px;height:320px;border:1px solid rgba(255,255,255,.12);border-radius:50%;content:"";pointer-events:none}
+.hero-kicker,.hero-title,.hero-note,.hero-meta{position:relative;z-index:1}.hero-title{font-size:clamp(26px,3.2vw,40px);line-height:1.15;letter-spacing:-1px}.hero-note{max-width:650px;line-height:1.55}.hero-meta{gap:9px;margin-top:20px}
+.hero-meta span{padding:8px 11px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(5,27,45,.18)}
+.section-title{font-size:21px;letter-spacing:-.55px;margin:24px 0 5px}.section-note{font-size:13px;line-height:1.55;margin-bottom:15px}
+div[data-testid="stMetric"]{min-height:122px;padding:17px;border-color:#dbe5ed;border-radius:19px;background:linear-gradient(165deg,#fff,#fbfdff);box-shadow:0 8px 22px rgba(24,56,82,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+div[data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:#b9d1df;box-shadow:0 14px 28px rgba(24,56,82,.1)}
+div[data-testid="stMetricLabel"]{font-size:13px;letter-spacing:.02em}div[data-testid="stMetricValue"]{font-size:27px;letter-spacing:-.6px}
+.card{border-color:#dce6ee;border-radius:20px;padding:21px;box-shadow:0 9px 26px rgba(24,56,82,.055)}
+[data-baseweb="tab-list"]{gap:6px;background:rgba(231,239,245,.86);border-color:#d8e3ec;border-radius:16px;padding:7px}
+[data-baseweb="tab"]{border-radius:11px;padding:9px 14px;transition:background .16s ease,color .16s ease}
+[data-baseweb="tab"][aria-selected="true"]{color:#087f8c;box-shadow:0 4px 12px rgba(24,56,82,.09)}
+.alert-box{border-radius:14px;padding:15px 17px;box-shadow:0 5px 15px rgba(24,56,82,.04)}
+.stButton>button{min-height:42px;border:1px solid #d3e0e9;border-radius:12px;background:#fff;color:#29465e;transition:transform .16s ease,box-shadow .16s ease}
+.stButton>button:hover{transform:translateY(-1px);border-color:#9fcbd0;box-shadow:0 7px 16px rgba(22,57,79,.1);color:#087f8c}
+.stDataFrame{border:1px solid #dce6ee;border-radius:14px;overflow:hidden}
+[data-testid="stPlotlyChart"]{border:1px solid rgba(216,227,236,.75);border-radius:16px;background:rgba(255,255,255,.72);padding:5px}
+div[data-testid="stSidebar"]{background:linear-gradient(180deg,#f8fbfd,#eef4f7)}
+@media(max-width:900px){.block-container{padding-top:1rem}.hero{padding:25px}.hero-meta{gap:7px}.card{padding:18px}}
+@media(max-width:700px){.block-container{padding-left:1rem;padding-right:1rem;padding-top:.75rem}.brand{margin-bottom:14px}.brand-icon{width:40px;height:40px}.brand-name{font-size:20px}.hero{padding:22px;border-radius:22px}.hero:after{right:-85px}.hero-meta{display:grid;grid-template-columns:1fr;gap:6px}.hero-meta span{display:block}.section-title{font-size:19px}div[data-testid="stMetric"]{min-height:108px;padding:13px;border-radius:15px}div[data-testid="stMetricValue"]{font-size:22px}.card{padding:15px;border-radius:16px}}
 </style>
 """, unsafe_allow_html=True)
 
