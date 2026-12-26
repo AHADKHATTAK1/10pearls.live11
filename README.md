@@ -89,7 +89,7 @@ Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forec
 
 The Streamlit app includes the forecast, worldwide city explorer, report and alerts, EDA, model drivers, agent activity, and drift/health panels. Searching for a city updates the hero, metrics, chart, and hourly schedule together; city-specific history, reports, and trained-model explanations are not presented as if they belonged to that city when unavailable. Model-driver attribution uses model-agnostic permutation impact for fitted Ridge/Random Forest estimators; it is explicitly not labelled as SHAP values.
 
-The Vercel static site contains `public/index.html`, the exported `public/data.json`, and a server-side streaming `/api/chat` endpoint. The weather assistant streams replies from Groq using the selected-city forecast when `GROQ_API_KEY` is configured in Vercel's environment; otherwise, it uses built-in forecast guidance. The key must remain server-side and must never be embedded in browser code. Browser speech input and spoken replies are available when supported. The root `vercel.json` selects `public` as the output directory. After the GitHub repository is connected to Vercel, pushes—including hourly snapshot commits—can trigger a Vercel deployment. No public dashboard URL exists until that external deployment is completed.
+The Vercel static site contains `public/index.html`, styles/scripts, and the exported `public/data.json`. The root `vercel.json` selects `public` as the output directory. After the GitHub repository is connected to Vercel, pushes—including hourly snapshot commits—can trigger a Vercel deployment. No public dashboard URL exists until that external deployment is completed.
 
 ## Automation
 

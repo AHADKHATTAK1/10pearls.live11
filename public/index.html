@@ -18,7 +18,6 @@
     .city-finder{margin:15px 0 18px;padding:16px 18px;border:1px solid #cfdae6;border-radius:18px;background:linear-gradient(120deg,#ffffff,#f5fafc);box-shadow:var(--shadow)}.finder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.finder-heading strong,.finder-heading span{display:block}.finder-heading strong{color:#163650;font-size:.95rem}.finder-heading div>span{margin-top:3px;color:var(--muted);font-size:.76rem}.finder-tag{padding:6px 9px;border-radius:999px;background:#e6f5f3;color:#087f8c;font-size:.62rem;font-weight:800;letter-spacing:.08em}.city-finder .search-row{max-width:none;margin:11px 0 4px}.city-finder input{min-height:44px}.city-finder .status:empty{display:none}.city-finder #city-results:empty{display:none}.city-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}.city-shortcut{padding:12px 14px;border:1px solid #dce7ee;border-radius:12px;background:#f7fafc;color:#23455f;font-weight:700;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}.city-shortcut:hover{transform:translateY(-1px);border-color:#90c7cb;background:#ecf8f7}
     @media(max-width:680px){.city-finder{padding:14px}.city-finder .search-row{display:grid;grid-template-columns:1fr}.city-finder .search-row input,.city-finder .search-row button{width:100%}.finder-tag{font-size:.55rem}}
     @media(max-width:1100px){.overview{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:26px}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.shell{width:min(100% - 24px,1420px);padding-top:14px}.masthead{align-items:flex-start}.pill{font-size:.68rem;padding:8px 9px}.hero{align-items:flex-start;flex-direction:column;padding:22px;border-radius:21px}.hero-meta{width:100%;min-width:0}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{min-height:125px;padding:12px}.metric-label{font-size:.59rem;letter-spacing:.045em}.metric-value{font-size:1.12rem}.grid{grid-template-columns:1fr}.advisories{grid-template-columns:1fr}.tabs{top:4px}.heading{align-items:flex-start;flex-direction:column}.card{padding:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-    .weather-chat{margin:16px 0 20px}.chat-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.chat-heading h2{margin:0 0 5px;color:#173650;font-size:1rem}.chat-context{margin:0 0 12px;color:var(--muted);font-size:.78rem;line-height:1.5}.chat-log{display:flex;flex-direction:column;gap:9px;max-height:270px;min-height:94px;overflow:auto;padding:12px;border:1px solid #e1eaf0;border-radius:13px;background:#f7fafc;scroll-behavior:smooth}.chat-message{max-width:min(86%,680px);padding:10px 12px;border-radius:13px;background:white;color:#263e53;box-shadow:0 2px 6px #17324a0a;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}.chat-message p{margin:0}.chat-message.user{align-self:flex-end;background:#e4f3f4;color:#123e48}.chat-message.assistant{align-self:flex-start;border:1px solid #e4ebf0}.chat-read{margin-top:7px;padding:4px 8px;border:1px solid #cbd9e5;border-radius:8px;background:#fff;color:#35516b;font-size:.72rem;font-weight:700;cursor:pointer}.chat-prompts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chat-prompts-label{align-self:center;color:#718395;font-size:.7rem}.chat-prompt{padding:7px 10px;border:1px solid #cbd9e5;border-radius:999px;background:white;color:#35516b;font-size:.73rem;font-weight:700;cursor:pointer}.chat-prompt:hover{border-color:#90c7cb;background:#ecf8f7;color:#086d78}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;margin-top:10px}.chat-form input,.chat-form select{min-width:0;padding:10px 12px;border:1px solid #becdda;border-radius:10px;background:white;color:var(--ink)}.chat-form button{white-space:nowrap}.chat-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px}.chat-options label{display:flex;align-items:center;gap:6px;color:#526a7f;font-size:.75rem}.chat-status{min-height:1.3em;margin:4px 0 0;color:var(--muted);font-size:.74rem}.chat-privacy{margin:3px 0 0;color:#718395;font-size:.68rem}@media(max-width:680px){.chat-form{grid-template-columns:1fr 1fr}.chat-form input{grid-column:1/-1}.chat-form select{min-height:42px}.chat-form button{width:100%}.chat-options{align-items:flex-start;flex-direction:column;gap:3px}.chat-message{max-width:94%}}
   </style>
 </head>
 <body>
@@ -27,37 +26,6 @@
   <section class="city-finder" aria-label="Search weather by city"><div class="finder-heading"><div><strong>Find weather in any city</strong><span>Type a city name or choose a suggestion</span></div><span class="finder-tag">LIVE FORECAST</span></div><form class="search-row" id="city-form"><label class="sr-only" for="city-input">City name</label><input id="city-input" name="city" list="city-suggestions" autocomplete="off" placeholder="Search any city — Islamabad, Karachi, London..." required><datalist id="city-suggestions"><option value="Islamabad, Pakistan"><option value="Karachi, Pakistan"><option value="Lahore, Pakistan"><option value="Rawalpindi, Pakistan"><option value="Peshawar, Pakistan"><option value="Quetta, Pakistan"><option value="Faisalabad, Pakistan"><option value="Multan, Pakistan"><option value="Gilgit, Pakistan"><option value="Skardu, Pakistan"><option value="Delhi, India"><option value="Dubai, UAE"><option value="London, United Kingdom"><option value="New York, USA"><option value="Tokyo, Japan"><option value="Sydney, Australia"></datalist><button class="primary" type="submit">Search weather</button><button class="secondary" id="save-city-default" type="button">Save as my default</button></form><div id="city-status" class="status" aria-live="polite"></div><div id="city-results"></div></section>
   <section class="hero"><div><div class="eyebrow">24-hour weather &amp; air quality</div><h1 id="city-title">Loading city forecast…</h1><div class="summary" id="hero-summary">Getting the latest available snapshot.</div><div class="temperature"><div class="temp" id="hero-temp">—°</div><div class="temp-detail"><strong id="hero-condition">Forecast overview</strong><span id="hero-range">High —° · Low —°</span></div></div></div><div class="hero-meta"><div>Forecast source<strong id="hero-source">—</strong></div><div>Forecast model<strong id="hero-model">—</strong></div><div>Snapshot updated<strong id="hero-updated">—</strong></div></div></section>
   <div class="heading"><div><h2>Your 24-hour snapshot</h2><p>Six key conditions at a glance</p></div></div><section class="overview" id="overview" aria-label="Six forecast metrics"></section>
-  <section class="weather-chat card" aria-labelledby="weather-chat-title">
-    <div class="chat-heading">
-      <div>
-        <h2 id="weather-chat-title">Ask the weather assistant</h2>
-        <p class="chat-context" id="chat-context">Answers use the forecast currently shown above. Search a city for its latest live forecast.</p>
-      </div>
-    </div>
-    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
-      <div class="chat-message assistant"><p>Ask in English or Urdu about temperature, rain, air quality, wind, or outdoor plans. Example: “Kya barish hogi?”</p></div>
-    </div>
-    <div class="chat-prompts" role="group" aria-label="Suggested weather questions">
-      <span class="chat-prompts-label">Try:</span>
-      <button class="chat-prompt" type="button" data-question="Kya barish hogi?">Will it rain?</button>
-      <button class="chat-prompt" type="button" data-question="AQI kaisa hai?">AQI kaisa hai?</button>
-      <button class="chat-prompt" type="button" data-question="How warm will it be?">Temperature</button>
-      <button class="chat-prompt" type="button" data-question="What should I wear?">What should I wear?</button>
-    </div>
-    <form class="chat-form" id="chat-form">
-      <label class="sr-only" for="chat-input">Ask a weather question</label>
-      <input id="chat-input" name="question" maxlength="400" autocomplete="off" placeholder="Ask about this forecast…" required>
-      <label class="sr-only" for="voice-language">Voice input language</label>
-      <select id="voice-language" aria-label="Voice input language"><option value="en-US">English</option><option value="ur-PK">Urdu</option></select>
-      <button class="secondary" id="chat-voice" type="button">Ask by voice</button>
-      <button class="primary" type="submit">Send</button>
-    </form>
-    <div class="chat-options">
-      <label><input id="chat-auto-speak" type="checkbox"> Read answers aloud</label>
-      <p class="chat-privacy">AI replies send your question and forecast summary to Groq when configured. Voice input uses your browser’s speech service.</p>
-    </div>
-    <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
-  </section>
   <div class="workspace"><aside class="page-nav"><div class="nav-caption">DASHBOARD PAGES</div><nav class="tabs" role="tablist" aria-label="Dashboard pages"><button class="tab" id="tab-forecast" role="tab" aria-controls="panel-forecast" aria-selected="true">Overview</button><button class="tab" id="tab-bulletin" role="tab" aria-controls="panel-bulletin" aria-selected="false" tabindex="-1">Reports &amp; alerts</button><button class="tab" id="tab-analysis" role="tab" aria-controls="panel-analysis" aria-selected="false" tabindex="-1">Weather history</button><button class="tab" id="tab-agents" role="tab" aria-controls="panel-agents" aria-selected="false" tabindex="-1">Forecast models</button><button class="tab" id="tab-drift" role="tab" aria-controls="panel-drift" aria-selected="false" tabindex="-1">System health</button><button class="tab" id="tab-explorer" role="tab" aria-controls="panel-explorer" aria-selected="false" tabindex="-1">Explore cities</button></nav></aside><div class="page-content">
   <section class="panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast"><div class="grid"><article class="card"><h2>Temperature &amp; rain probability</h2><p class="sub">Hourly outlook for the next 24 hours</p><canvas class="chart" id="forecast-chart" aria-label="Temperature and rain probability chart"></canvas></article><article class="card"><h2>Hourly forecast schedule</h2><p class="sub">Local time · values from the latest snapshot</p><div class="table-wrap"><table><thead><tr><th>Time</th><th>Temp</th><th>Rain</th><th>Humidity</th><th>UV</th><th>Wind</th></tr></thead><tbody id="forecast-table"></tbody></table></div></article></div></section>
   <section class="panel" id="panel-bulletin" role="tabpanel" aria-labelledby="tab-bulletin" hidden><div class="grid"><article class="card"><h2>Weather desk report</h2><p id="report-text"></p></article><article class="card"><h2>Active alerts</h2><div id="alerts-list"></div></article></div><article class="card" style="margin-top:14px"><h2>Audience guidance</h2><div class="advisories" id="advisories"></div></article></section>
@@ -70,7 +38,7 @@
 <script>
   var $=function(id){return document.getElementById(id)};
   var names={aqi:"Air quality · US AQI",temperature:"Temperature · °C",precipitation_mm:"Precipitation · mm",rain_probability:"Rain chance · %",humidity:"Humidity · %",uv_index:"UV index",wind_speed:"Wind speed · km/h",wind_direction:"Wind direction · °"};
-  var snapshot=null,baseSnapshot=null,pendingCityForecast=null,chatHistory=[],chatRequestId=0,chatBusy=false;
+  var snapshot=null,baseSnapshot=null,pendingCityForecast=null;
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function num(v,d){return Number.isFinite(Number(v))?Number(v).toFixed(d==null?1:d):"—"}
   function date(v,opts){var x=new Date(v);return isNaN(x.valueOf())?"—":new Intl.DateTimeFormat(undefined,opts||{hour:"2-digit",minute:"2-digit"}).format(x)}
@@ -78,7 +46,7 @@
   function metric(label,icon,value,note){return '<article class="metric"><div class="metric-label"><span class="icon">'+esc(icon)+'</span>'+esc(label)+'</div><div class="metric-value">'+esc(value)+'</div><div class="metric-note">'+esc(note)+'</div></article>'}
   function readableDrift(values,kind){var keys=Object.keys(values||{});if(!keys.length)return '<div class="empty">There are no recent changes to report.</div>';return '<div class="table-wrap"><table><thead><tr><th>Weather measure</th><th>Status</th><th>Summary</th></tr></thead><tbody>'+keys.map(function(k){var v=values[k]||{},flagged=Boolean(v.flagged),label=names[k]||k.replace(/_/g," "),status=flagged?"Needs attention":"Looking normal",summary=kind==="data"?(flagged?"Recent readings differ from the usual pattern.":"Recent readings look consistent."):(flagged?"Forecast accuracy may have changed.":"Forecast accuracy is within its usual range.");return "<tr><td>"+esc(label)+"</td><td>"+status+"</td><td>"+summary+"</td></tr>"}).join("")+"</tbody></table></div>"}
   function draw(canvas,rows,series,zone){var rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1,w=Math.max(rect.width,280),h=240;canvas.width=w*ratio;canvas.height=h*ratio;var c=canvas.getContext("2d");c.scale(ratio,ratio);c.clearRect(0,0,w,h);var p={l:42,r:14,t:18,b:30},iw=w-p.l-p.r,ih=h-p.t-p.b,vals=[];series.forEach(function(s){rows.forEach(function(r){var v=Number(r[s.key]);if(Number.isFinite(v))vals.push(v)})});if(!rows.length||!vals.length){c.fillStyle="#5f7488";c.font="14px system-ui";c.fillText("No chart data is available yet.",16,35);return}var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);if(min===max){min-=1;max+=1}for(var i=0;i<5;i++){var y=p.t+ih*i/4;c.strokeStyle="#e8eef3";c.beginPath();c.moveTo(p.l,y);c.lineTo(w-p.r,y);c.stroke();c.fillStyle="#6f8294";c.font="11px system-ui";c.fillText((max-(max-min)*i/4).toFixed(0),4,y+4)}series.forEach(function(s){c.beginPath();c.lineWidth=2.5;c.strokeStyle=s.color;var started=false;rows.forEach(function(r,i){var v=Number(r[s.key]);if(!Number.isFinite(v))return;var x=p.l+(rows.length<2?0:i*iw/(rows.length-1)),y=p.t+ih-(v-min)/(max-min)*ih;if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)});c.stroke()});var step=Math.max(1,Math.floor(rows.length/5));c.fillStyle="#6f8294";c.font="10px system-ui";rows.forEach(function(r,i){if(i%step===0)c.fillText(zone?dateInZone(r.timestamp,zone,{hour:"2-digit"}):date(r.timestamp,{hour:"2-digit"}),p.l+i*iw/Math.max(1,rows.length-1)-8,h-7)});var x=p.l;series.forEach(function(s){c.fillStyle=s.color;c.fillRect(x,7,10,3);c.fillStyle="#526a7f";c.font="11px system-ui";c.fillText(s.label,x+15,12);x+=Math.max(100,s.label.length*7+30)})}
-  function render(d){var previousCity=snapshot&&snapshot.city;snapshot=d;$("chat-context").textContent=d.city_live?"Using the live forecast for "+(d.city||"this city")+".":"Using the latest dashboard forecast for "+(d.city||"this city")+". Search a city above for a fresh live forecast.";if(previousCity&&previousCity!==d.city)resetWeatherChat(d.city);var m=d.metrics||{},rows=d.forecast||[];$("freshness").textContent="Snapshot · "+dateInZone(d.generated_at,d.timezone,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});$("city-title").textContent=(d.city||"Weather")+" · 24-hour outlook";$("hero-summary").textContent=rows.length?rows.length+" forecast hours · "+(d.source||"Forecast feed"):"No 24-hour forecast rows are available."; $("hero-temp").textContent=m.temperature&&m.temperature.value!=null?num(m.temperature.value)+"°":"—°";$("hero-condition").textContent=m.aqi&&m.aqi.value!=null?"AQI "+Math.round(m.aqi.value):"Air quality unavailable";$("hero-range").textContent="High "+num(m.temperature&&m.temperature.high)+"°C · Low "+num(m.temperature&&m.temperature.low)+"°C";$("hero-source").textContent=d.source||"—";$("hero-model").textContent=d.model||"—";$("hero-updated").textContent=dateInZone(d.generated_at,d.timezone,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  function render(d){snapshot=d;var m=d.metrics||{},rows=d.forecast||[];$("freshness").textContent="Snapshot · "+dateInZone(d.generated_at,d.timezone,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});$("city-title").textContent=(d.city||"Weather")+" · 24-hour outlook";$("hero-summary").textContent=rows.length?rows.length+" forecast hours · "+(d.source||"Forecast feed"):"No 24-hour forecast rows are available."; $("hero-temp").textContent=m.temperature&&m.temperature.value!=null?num(m.temperature.value)+"°":"—°";$("hero-condition").textContent=m.aqi&&m.aqi.value!=null?"AQI "+Math.round(m.aqi.value):"Air quality unavailable";$("hero-range").textContent="High "+num(m.temperature&&m.temperature.high)+"°C · Low "+num(m.temperature&&m.temperature.low)+"°C";$("hero-source").textContent=d.source||"—";$("hero-model").textContent=d.model||"—";$("hero-updated").textContent=dateInZone(d.generated_at,d.timezone,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
     $("overview").innerHTML=[metric("Air quality","AQ",m.aqi&&m.aqi.value!=null?Math.round(m.aqi.value)+" AQI":"Unavailable",m.aqi&&m.aqi.value!=null?"Peak over next 24 hours":"No AQI value in this forecast"),metric("Temperature","°",m.temperature&&m.temperature.value!=null?num(m.temperature.value)+" °C":"—","High "+num(m.temperature&&m.temperature.high)+"° · Low "+num(m.temperature&&m.temperature.low)+"°"),metric("Rain","☂",m.rain&&m.rain.value!=null?num(m.rain.value)+" mm":"—",num(m.rain&&m.rain.probability,0)+"% maximum chance"),metric("Humidity","RH",m.humidity&&m.humidity.value!=null?num(m.humidity.value,0)+"%":"—","Forecast hourly level"),metric("UV index","UV",m.uv_index&&m.uv_index.value!=null?num(m.uv_index.value):"—","Peak forecast index"),metric("Wind","↗",m.wind&&m.wind.value!=null?num(m.wind.value)+" km/h":"—",m.wind&&m.wind.direction!=null?"From "+compass(m.wind.direction):"Direction unavailable")].join("");
     $("forecast-table").innerHTML=rows.length?rows.map(function(r){return "<tr><td>"+esc(dateInZone(r.timestamp,d.timezone))+"</td><td>"+num(r.temperature)+"°C</td><td>"+num(r.rain_probability,0)+"%</td><td>"+num(r.humidity,0)+"%</td><td>"+num(r.uv_index)+"</td><td>"+num(r.wind_speed)+" km/h "+compass(r.wind_direction)+"</td></tr>"}).join(""):'<tr><td colspan="6">No forecast table is available.</td></tr>';draw($("forecast-chart"),rows,[{key:"temperature",label:"Temperature °C",color:"#ea7b36"},{key:"rain_probability",label:"Rain %",color:"#3283be"}],d.timezone);
     $("report-text").textContent=d.report||"No generated weather report is available.";var alerts=d.alerts||[];$("alerts-list").innerHTML=alerts.length?alerts.map(function(a){return '<div class="alert '+(a.severity==="high"||a.severity==="critical"?"high":"")+'"><strong>'+esc(a.title||"Weather alert")+'</strong><div>'+esc(a.message||"Please check the latest local conditions.")+'</div></div>'}).join(""):'<div class="empty">'+(d.city_live?"City-specific reports and alerts are not available in this live forecast.":"No active alerts in the latest snapshot.")+'</div>';var audienceNames={general_public:"Everyone",sensitive_groups:"People sensitive to weather or air quality",outdoor_workers:"People working outdoors"},aud=d.audience_advisories||{};$("advisories").innerHTML=Object.keys(aud).length?Object.keys(aud).map(function(k){var advice=Array.isArray(aud[k])?aud[k].join(" "):aud[k];return '<div class="advisory"><strong>'+esc(audienceNames[k]||"Weather guidance")+'</strong><p>'+esc(advice)+'</p></div>'}).join(""):'<div class="empty">'+(d.city_live?"City-specific guidance is not available in the live forecast.":"Audience guidance will appear after an agent run.")+'</div>';
@@ -95,197 +63,6 @@
       $("drift-summary").innerHTML='<div class="mini-grid"><div class="mini"><span>Last check</span><strong>'+esc(dr.checked_at?date(dr.checked_at,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Not recorded")+'</strong></div><div class="mini"><span>Changes to review</span><strong>'+esc(dr.events_count==null?"—":dr.events_count)+'</strong></div><div class="mini"><span>Model review</span><strong>'+(dr.triggered_training?"Recommended":"Not needed")+'</strong></div><div class="mini"><span>Forecasts checked</span><strong>'+esc(dr.matched_forecast_actual_pairs||0)+'</strong></div></div>';
       var dd=dr.data_drift||{},md=dr.model_drift||{};$("drift-data").innerHTML=readableDrift(dd,"data");$("drift-model").innerHTML=readableDrift(md,"model");var ev=d.drift_events||[];$("drift-table").innerHTML=ev.length?ev.slice(-30).reverse().map(function(x){var kind=x.drift_type==="data"?"Recent readings changed":x.drift_type==="model"?"Forecast accuracy changed":"Weather update";return "<tr><td>"+esc(date(x.timestamp||x.time))+"</td><td>"+esc(names[x.metric]||String(x.metric||"Weather").replace(/_/g," "))+"</td><td>"+kind+"</td><td>"+(x.action==="request_training"?"Reviewing forecast model":"Monitoring")+"</td></tr>"}).join(""):'<tr><td colspan="4">No recent changes to report.</td></tr>';
     }
-  }
-  function weatherChatFacts(){
-    if(!snapshot)return null;
-    var rows=snapshot.forecast||[],metrics=snapshot.metrics||{};
-    function values(key){return rows.map(function(row){var value=Number(row[key]);return row[key]!=null&&Number.isFinite(value)?value:null}).filter(function(value){return value!=null})}
-    function first(key,fallback){var list=values(key);return list.length?list[0]:fallback==null?null:Number(fallback)}
-    function maximum(key,fallback){var list=values(key);return list.length?Math.max.apply(null,list):fallback==null?null:Number(fallback)}
-    function minimum(key,fallback){var list=values(key);return list.length?Math.min.apply(null,list):fallback==null?null:Number(fallback)}
-    function total(key,fallback){var list=values(key);return list.length?list.reduce(function(sum,value){return sum+value},0):fallback==null?null:Number(fallback)}
-    var rain=metrics.rain||{},temperature=metrics.temperature||{},air=metrics.aqi||{},wind=metrics.wind||{},humidity=metrics.humidity||{},uv=metrics.uv_index||{};
-    return {city:snapshot.city||"the selected city",temperature:first("temperature",temperature.value),high:maximum("temperature",temperature.high),low:minimum("temperature",temperature.low),rainChance:maximum("rain_probability",rain.probability),rainTotal:total("precipitation_mm",rain.value),aqi:maximum("aqi",air.value),wind:first("wind_speed",wind.value),windDirection:first("wind_direction",wind.direction),humidity:first("humidity",humidity.value),uv:maximum("uv_index",uv.value)};
-  }
-  function weatherChatLanguage(text){
-    if(/[\u0600-\u06ff]/.test(text))return "ur";
-    return /\b(mausam|barish|barsaat|garam|thandi|garmi|sardi|hawa|batao|kaisa|kaisi|kitna|kitni|kal|aaj|chhata|bahar|pehn|madad|mujhe)\b/i.test(text)?"roman":"en";
-  }
-  function weatherChatText(language,english,roman,urdu){return language==="ur"?urdu:language==="roman"?roman:english}
-  function weatherChatNumber(value,digits,suffix,language){return value==null?weatherChatText(language,"not available","maloom nahin","دستیاب نہیں"):num(value,digits)+suffix}
-  function weatherChatSummary(f,language){
-    return weatherChatText(language,
-      "For "+f.city+", the next forecast is "+weatherChatNumber(f.temperature,1,"°C",language)+" (high "+weatherChatNumber(f.high,1,"°C",language)+", low "+weatherChatNumber(f.low,1,"°C",language)+"). Rain chance peaks at "+weatherChatNumber(f.rainChance,0,"%",language)+". AQI: "+weatherChatNumber(f.aqi,0,"",language)+".",
-      f.city+" ke aglay forecast mein temperature "+weatherChatNumber(f.temperature,1,"°C",language)+" hai (high "+weatherChatNumber(f.high,1,"°C",language)+", low "+weatherChatNumber(f.low,1,"°C",language)+"). Barish ka imkaan "+weatherChatNumber(f.rainChance,0,"%",language)+" tak hai. AQI: "+weatherChatNumber(f.aqi,0,"",language)+".",
-      f.city+" کے اگلے forecast میں درجہ حرارت "+weatherChatNumber(f.temperature,1,"°C",language)+" ہے (زیادہ سے زیادہ "+weatherChatNumber(f.high,1,"°C",language)+"، کم سے کم "+weatherChatNumber(f.low,1,"°C",language)+")۔ بارش کا امکان "+weatherChatNumber(f.rainChance,0,"%",language)+" تک ہے۔ AQI: "+weatherChatNumber(f.aqi,0,"",language)+"۔");
-  }
-  function weatherChatAdvice(f,language){
-    var tips=[];
-    if(f.rainChance!=null&&f.rainChance>=40)tips.push(weatherChatText(language,"Rain is possible; carry an umbrella if you go out.","Barish ka imkaan hai; bahar jatay waqt chhata rakh lein.","بارش کا امکان ہے؛ باہر جاتے وقت چھتری ساتھ رکھیں۔"));
-    if(f.temperature!=null&&f.temperature>=33)tips.push(weatherChatText(language,"It may feel hot; drink water and take shade.","Garmi ho sakti hai; pani piyen aur dhoop se bachain.","گرمی ہو سکتی ہے؛ پانی پئیں اور دھوپ سے بچیں۔"));
-    if(f.temperature!=null&&f.temperature<=8)tips.push(weatherChatText(language,"It may feel cold; wear warm layers.","Thand ho sakti hai; garam kapray pehnen.","سردی ہو سکتی ہے؛ گرم کپڑے پہنیں۔"));
-    if(f.aqi!=null&&f.aqi>=101)tips.push(weatherChatText(language,"Air quality may affect sensitive people; consider limiting strenuous outdoor activity and check local guidance.","Hawa ki quality hassas afrad ko mutasir kar sakti hai; sakht outdoor activity kam rakhein aur local hidayat dekhein.","ہوا کا معیار حساس افراد کو متاثر کر سکتا ہے؛ سخت بیرونی سرگرمی محدود رکھیں اور مقامی ہدایات دیکھیں۔"));
-    return tips.length?tips.join(" "):weatherChatText(language,"No strong rain or temperature concern stands out in this forecast; check local conditions before heading out.","Is forecast mein barish ya temperature ka koi bara concern nazar nahin aa raha; bahar janay se pehle local halat dekh lein.","اس forecast میں بارش یا درجہ حرارت کا کوئی بڑا خدشہ نمایاں نہیں؛ باہر جانے سے پہلے مقامی حالات دیکھ لیں۔");
-  }
-  function weatherChatAnswer(question){
-    var language=weatherChatLanguage(question),text=question.toLowerCase(),f=weatherChatFacts();
-    if(!f)return {text:weatherChatText(language,"The forecast is still loading. Please try again in a moment.","Forecast load ho raha hai; thori dair baad dobara poochain.","موسم کی پیش گوئی لوڈ ہو رہی ہے؛ تھوڑی دیر بعد دوبارہ پوچھیں۔"),language:language};
-    var rain=/rain|precip|umbrella|barish|barsaat|chhata|بارش|برسات|چھتری/i.test(text);
-    var air=/aqi|air quality|smog|pollution|hawa.*quality|آلودگی|دھواں|اسموگ/i.test(text);
-    var wind=/wind|hawa|ہوا|ہوائیں/i.test(text);
-    var humidity=/humid|humidity|nammi|نمی/i.test(text);
-    var uv=/uv index|ultraviolet|sun index|یو وی|الٹرا وائلٹ/i.test(text);
-    var temperature=/temp|degree|hot|cold|warm|garam|thandi|garmi|sardi|حرارت|درجہ|گرمی|سردی|ٹھنڈ/i.test(text);
-    var advice=/wear|clothes|outside|outdoor|plan|guide|should i|what should|walk|go out|kya pehn|kya kar|bahar|کیا پہن|کیا کروں|باہر|مشورہ|رہنمائی/i.test(text);
-    var answer;
-    if(rain)answer=weatherChatText(language,
-      f.city+" has a maximum rain chance of "+weatherChatNumber(f.rainChance,0,"%",language)+" in this forecast, with about "+weatherChatNumber(f.rainTotal,1," mm",language)+" precipitation in total.",
-      f.city+" mein is forecast ke dauran barish ka imkaan "+weatherChatNumber(f.rainChance,0,"%",language)+" tak hai, aur total precipitation taqreeban "+weatherChatNumber(f.rainTotal,1," mm",language)+" hai.",
-      f.city+" میں اس forecast کے دوران بارش کا امکان "+weatherChatNumber(f.rainChance,0,"%",language)+" تک ہے، اور کل precipitation تقریباً "+weatherChatNumber(f.rainTotal,1," mm",language)+" ہے۔");
-    else if(air)answer=weatherChatText(language,
-      "The forecast AQI for "+f.city+" is "+weatherChatNumber(f.aqi,0,"",language)+". If it is elevated, sensitive people should check local air-quality guidance.",
-      f.city+" ka forecast AQI "+weatherChatNumber(f.aqi,0,"",language)+" hai. Agar yeh zyada ho to hassas afrad local air-quality hidayat dekhein.",
-      f.city+" کا forecast AQI "+weatherChatNumber(f.aqi,0,"",language)+" ہے۔ اگر یہ بلند ہو تو حساس افراد مقامی air-quality ہدایات دیکھیں۔");
-    else if(wind)answer=weatherChatText(language,
-      "Wind in "+f.city+" is forecast around "+weatherChatNumber(f.wind,1," km/h",language)+(f.windDirection!=null?" from "+compass(f.windDirection):"")+".",
-      f.city+" mein hawa ki raftaar taqreeban "+weatherChatNumber(f.wind,1," km/h",language)+(f.windDirection!=null?" "+compass(f.windDirection)+" simt se":"")+" forecast hai.",
-      f.city+" میں ہوا کی رفتار تقریباً "+weatherChatNumber(f.wind,1," km/h",language)+(f.windDirection!=null?" "+compass(f.windDirection)+" سمت سے":"")+" forecast ہے۔");
-    else if(humidity)answer=weatherChatText(language,
-      "Humidity in "+f.city+" is forecast around "+weatherChatNumber(f.humidity,0,"%",language)+".",
-      f.city+" mein humidity taqreeban "+weatherChatNumber(f.humidity,0,"%",language)+" forecast hai.",
-      f.city+" میں نمی تقریباً "+weatherChatNumber(f.humidity,0,"%",language)+" forecast ہے۔");
-    else if(uv)answer=weatherChatText(language,
-      "The forecast peak UV index for "+f.city+" is "+weatherChatNumber(f.uv,1,"",language)+". Follow local sun-safety guidance when outdoors.",
-      f.city+" ka peak UV index "+weatherChatNumber(f.uv,1,"",language)+" forecast hai. Bahar hon to dhoop se bachao ki local hidayat par amal karein.",
-      f.city+" کا زیادہ سے زیادہ UV index "+weatherChatNumber(f.uv,1,"",language)+" forecast ہے۔ باہر ہوں تو دھوپ سے بچاؤ کی مقامی ہدایات پر عمل کریں۔");
-    else if(temperature)answer=weatherChatText(language,
-      "The next forecast temperature in "+f.city+" is "+weatherChatNumber(f.temperature,1,"°C",language)+", with a high of "+weatherChatNumber(f.high,1,"°C",language)+" and a low of "+weatherChatNumber(f.low,1,"°C",language)+".",
-      f.city+" ka agla forecast temperature "+weatherChatNumber(f.temperature,1,"°C",language)+" hai; high "+weatherChatNumber(f.high,1,"°C",language)+" aur low "+weatherChatNumber(f.low,1,"°C",language)+" hai.",
-      f.city+" کا اگلا forecast temperature "+weatherChatNumber(f.temperature,1,"°C",language)+" ہے؛ زیادہ سے زیادہ "+weatherChatNumber(f.high,1,"°C",language)+" اور کم سے کم "+weatherChatNumber(f.low,1,"°C",language)+" ہے۔");
-    if(advice)return {text:weatherChatSummary(f,language)+" "+weatherChatAdvice(f,language),language:language};
-    if(answer)return {text:answer,language:language};
-    return {text:weatherChatSummary(f,language)+" "+weatherChatAdvice(f,language),language:language};
-  }
-  function resetWeatherChat(city){
-    var log=$("chat-log");
-    if(!log)return;
-    chatHistory=[];
-    chatRequestId+=1;
-    log.textContent="";
-    addWeatherChatMessage("Now showing "+city+". Ask in English or Urdu about temperature, rain, air quality, wind, or outdoor plans.","assistant","en");
-  }
-  function addWeatherChatMessage(text,role,language){
-    var log=$("chat-log"),bubble=document.createElement("div"),paragraph=document.createElement("p");
-    bubble.className="chat-message "+role;
-    paragraph.textContent=text;
-    bubble.appendChild(paragraph);
-    if(role==="assistant"){
-      var readButton=document.createElement("button");
-      readButton.type="button";readButton.className="chat-read";readButton.textContent="Read aloud";
-      readButton.addEventListener("click",function(){speakWeatherAnswer(paragraph.textContent,language)});
-      bubble.appendChild(readButton);
-    }
-    log.appendChild(bubble);
-    log.scrollTop=log.scrollHeight;
-    return paragraph;
-  }
-  function speakWeatherAnswer(text,language){
-    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$("chat-status").textContent="Spoken replies are not supported in this browser.";return}
-    var utterance=new SpeechSynthesisUtterance(text),speechLanguage=language==="ur"?"ur-PK":language==="roman"?"en-PK":"en-US";
-    utterance.lang=speechLanguage;
-    var voices=window.speechSynthesis.getVoices(),voice=voices.find(function(item){return item.lang.toLowerCase().indexOf(speechLanguage.slice(0,2).toLowerCase())===0});
-    if(voice)utterance.voice=voice;
-    utterance.onerror=function(){$("chat-status").textContent="The browser could not play this reply aloud."};
-    window.speechSynthesis.cancel();window.speechSynthesis.speak(utterance);
-  }
-  var chatForm=$("chat-form"),chatInput=$("chat-input"),chatStatus=$("chat-status"),chatVoice=$("chat-voice"),chatSend=chatForm.querySelector('button[type="submit"]'),voiceReply=false;
-  chatForm.addEventListener("submit",async function(event){
-    event.preventDefault();
-    var question=chatInput.value.trim();
-    if(!question)return;
-    if(chatBusy){chatStatus.textContent="Please wait for the current weather reply.";return}
-    addWeatherChatMessage(question,"user","");
-    chatInput.value="";
-    var shouldSpeak=voiceReply||$("chat-auto-speak").checked,requestId=++chatRequestId,facts=weatherChatFacts(),history=chatHistory.slice(-6);
-    voiceReply=false;
-    chatHistory.push({role:"user",content:question});
-    chatBusy=true;chatSend.disabled=true;
-    document.querySelectorAll(".chat-prompt").forEach(function(button){button.disabled=true});
-    chatStatus.textContent="Showing quick forecast guidance while the AI prepares a reply…";
-    try{
-      var replyLanguage=weatherChatLanguage(question),answer=weatherChatAnswer(question).text;
-      var answerParagraph=addWeatherChatMessage(answer,"assistant",replyLanguage);
-      try{
-        var response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question,forecast:facts,history:history})});
-        if(!response.ok)throw new Error("AI chat endpoint returned "+response.status);
-        if(!response.body||typeof response.body.getReader!=="function")throw new Error("AI chat streaming is unavailable");
-        var reader=response.body.getReader(),decoder=new TextDecoder(),buffer="",finished=false;
-        answer="";
-        function readChatEvent(line){
-          if(line.indexOf("data:")!==0)return false;
-          var data=line.slice(5).trim();
-          if(data==="[DONE]")return true;
-          if(!data)return false;
-          var event=JSON.parse(data);
-          if(event.error)throw new Error(event.error);
-          if(typeof event.delta==="string"&&event.delta){
-            answer+=event.delta;
-            answerParagraph.textContent=answer;
-            $("chat-log").scrollTop=$("chat-log").scrollHeight;
-          }
-          if(event.done)finished=true;
-          return false;
-        }
-        chatStatus.textContent="Generating an AI reply for "+(facts&&facts.city||"the selected")+" forecast…";
-        answer="";
-        while(!finished){
-          var chunk=await reader.read();
-          buffer+=decoder.decode(chunk.value||new Uint8Array(),{stream:!chunk.done});
-          var newline=buffer.indexOf("\n");
-          while(newline!==-1){
-            var line=buffer.slice(0,newline).replace(/\r$/,"");
-            buffer=buffer.slice(newline+1);
-            if(readChatEvent(line)){finished=true;break}
-            newline=buffer.indexOf("\n");
-          }
-          if(chunk.done){if(buffer.trim())readChatEvent(buffer.replace(/\r$/,""));finished=true}
-        }
-        answer=answer.trim();
-        if(!answer)throw new Error("AI chat endpoint returned no answer");
-        chatStatus.textContent="AI answer based on "+(facts&&facts.city||"the selected")+" forecast.";
-      }catch(error){
-        if(requestId!==chatRequestId)return;
-        answer=weatherChatAnswer(question).text;
-        answerParagraph.textContent=answer;
-        chatStatus.textContent="AI chat is unavailable; showing built-in forecast guidance.";
-      }
-      if(requestId!==chatRequestId)return;
-      chatHistory.push({role:"assistant",content:answer});
-      if(shouldSpeak)speakWeatherAnswer(answer,replyLanguage);
-    }finally{
-      chatBusy=false;chatSend.disabled=false;
-      document.querySelectorAll(".chat-prompt").forEach(function(button){button.disabled=false});
-    }
-  });
-  document.querySelectorAll(".chat-prompt").forEach(function(button){
-    button.addEventListener("click",function(){chatInput.value=button.getAttribute("data-question")||"";chatForm.requestSubmit();chatInput.focus()});
-  });
-  var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SpeechRecognition){
-    var recognition=new SpeechRecognition(),receivedVoice=false;
-    recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;
-    recognition.onstart=function(){receivedVoice=false;chatVoice.disabled=true;chatVoice.textContent="Listening…";chatStatus.textContent="Listening. Ask your weather question."};
-    recognition.onresult=function(event){var transcript=event.results&&event.results[0]&&event.results[0][0]?event.results[0][0].transcript:"";if(!transcript.trim())return;receivedVoice=true;chatInput.value=transcript;voiceReply=true;chatForm.requestSubmit()};
-    recognition.onerror=function(event){voiceReply=false;var messages={ "not-allowed":"Allow microphone access in your browser to ask by voice.","no-speech":"No speech was heard. Try again or type your question.","network":"Voice recognition needs an internet connection."};chatStatus.textContent=messages[event.error]||"Voice input is unavailable right now. You can type your question."};
-    recognition.onend=function(){chatVoice.disabled=false;chatVoice.textContent="Ask by voice";if(!receivedVoice&&chatStatus.textContent.indexOf("Listening")===0)chatStatus.textContent="No speech was heard. Try again or type your question."};
-    chatVoice.addEventListener("click",function(){
-      if(chatBusy){chatStatus.textContent="Please wait for the current weather reply.";return}
-      recognition.lang=$("voice-language").value;
-      try{recognition.start()}catch(error){chatStatus.textContent="Voice input could not start. Check microphone permission or type your question."}
-    });
-  }else{
-    chatVoice.disabled=true;
-    chatStatus.textContent="Voice input is not supported in this browser. You can still type questions.";
   }
   function activate(tab,updateAddress){document.querySelectorAll('[role="tab"]').forEach(function(t){var on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;$(t.getAttribute("aria-controls")).hidden=!on});if(updateAddress&&location.hash!=="#"+tab.id.slice(4))history.pushState(null,"","#"+tab.id.slice(4));if(snapshot)requestAnimationFrame(function(){if(tab.id==="tab-forecast")draw($("forecast-chart"),snapshot.forecast||[],[{key:"temperature",label:"Temperature °C",color:"#ea7b36"},{key:"rain_probability",label:"Rain %",color:"#3283be"}],snapshot.timezone);if(tab.id==="tab-analysis")draw($("history-chart"),snapshot.history||[],[{key:"temperature",label:"Temperature °C",color:"#ea7b36"}],snapshot.timezone)})}
   function activatePageFromAddress(){var tabId="tab-"+location.hash.slice(1),tab=$(tabId);activate(tab&&tab.getAttribute("role")==="tab"?tab:$("tab-forecast"),false)}
