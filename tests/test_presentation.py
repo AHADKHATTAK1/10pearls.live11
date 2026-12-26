@@ -1,0 +1,71 @@
+import unittest
+
+from src.presentation import (
+    call_table,
+    decision_table,
+    drift_event_table,
+    drift_table,
+    feature_label,
+    failure_table,
+    training_table,
+)
+from scripts.export_static import _public_drift
+
+
+class PresentationTests(unittest.TestCase):
+    def test_decisions_show_plain_language_without_nested_details(self):
+        table = decision_table([{
+            "timestamp": "2026-12-25T18:00:00Z",
+            "agent": "drift",
+            "action": "drift_checked",
+            "details": {"triggered_training": True, "score": {"aqi": 0.9}},
+        }], "Asia/Karachi")
+
+        self.assertEqual(table.iloc[0]["Activity"], "Forecast health")
+        self.assertEqual(table.iloc[0]["What happened"], "A model update may be needed.")
+        self.assertNotIn("score", " ".join(table.iloc[0].astype(str)))
+
+    def test_monitoring_tables_hide_raw_scores_and_internal_actions(self):
+        data = drift_table({"aqi": {"score": 0.8}}, "data", 0.5)
+        event = drift_event_table([{
+            "timestamp": "2026-12-25T18:00:00Z",
+            "metric": "wind_speed",
+            "drift_type": "model",
+            "score": 2.0,
+            "threshold": 1.25,
+            "action": "request_training",
+        }])
+
+        self.assertEqual(data.iloc[0]["Status"], "Needs attention")
+        self.assertNotIn("score", data.columns)
+        self.assertEqual(event.iloc[0]["Weather measure"], "Wind speed (km/h)")
+        self.assertEqual(event.iloc[0]["Next step"], "Reviewing forecast model")
+        self.assertNotIn("request_training", " ".join(event.iloc[0].astype(str)))
+
+    def test_calls_failures_and_training_use_readable_statuses(self):
+        call = call_table([{"timestamp": "2026-12-25T18:00:00Z", "status": "failed", "error": "HTTP 500"}], "UTC")
+        failure = failure_table([{"timestamp": "2026-12-25T18:00:00Z", "error": "HTTP 500"}], "UTC")
+        training = training_table([{"trained_at": "2026-12-25T18:00:00Z", "promoted": False, "rows": 120}], "UTC")
+
+        self.assertEqual(call.iloc[0]["Status"], "Unavailable")
+        self.assertNotIn("HTTP 500", failure.iloc[0]["Message"])
+        self.assertEqual(training.iloc[0]["Result"], "Current model kept")
+        self.assertEqual(training.iloc[0]["History reviewed"], "120 hourly records")
+
+    def test_feature_names_are_plain_language(self):
+        self.assertEqual(feature_label("temperature_lag_24h"), "Temperature (°C) · value 24 hours earlier")
+        self.assertEqual(feature_label("hour_sin"), "Time of day")
+
+    def test_public_drift_export_keeps_only_readable_status(self):
+        drift = _public_drift({
+            "data_drift": {"aqi": {"score": 0.9}},
+            "model_drift": {"temperature": {"ratio": 1.0}},
+        })
+
+        self.assertEqual(drift["data_drift"], {"aqi": {"flagged": True}})
+        self.assertEqual(drift["model_drift"], {"temperature": {"flagged": False}})
+        self.assertNotIn("score", str(drift))
+
+
+if __name__ == "__main__":
+    unittest.main()

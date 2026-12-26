@@ -19,7 +19,27 @@ from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS, add_features, gener
 from src.explain import compute_shap_explanation
 from src.hopsworks_store import is_configured as hopsworks_configured
 from src.models import load_best
+from src.presentation import call_table, decision_table, drift_event_table, drift_table, failure_table, feature_label, training_table
 from src.store import LocalStore
+
+QUICK_CITIES = [
+    "Islamabad, Pakistan",
+    "Karachi, Pakistan",
+    "Lahore, Pakistan",
+    "Rawalpindi, Pakistan",
+    "Peshawar, Pakistan",
+    "Quetta, Pakistan",
+    "Faisalabad, Pakistan",
+    "Multan, Pakistan",
+    "Gilgit, Pakistan",
+    "Skardu, Pakistan",
+    "Delhi, India",
+    "Dubai, UAE",
+    "London, United Kingdom",
+    "New York, USA",
+    "Tokyo, Japan",
+    "Sydney, Australia",
+]
 
 st.set_page_config(page_title=f"{SETTINGS.city} · Weather & Air Quality", page_icon="🌦️", layout="wide", initial_sidebar_state="collapsed")
 
@@ -105,7 +125,7 @@ try:
 except (OSError, json.JSONDecodeError):
     metadata = {}
 model_bundle, model_metadata = load_best()
-model_label = metadata.get("best_model", "Open-Meteo forecast / local baseline") if model_bundle else "Open-Meteo forecast / local baseline"
+model_label = "Selected forecasting models" if model_bundle else "Open-Meteo forecast / local baseline"
 imputation_report = store.read_json("imputation_report")
 reports = store.read_jsonl("weather_reports")
 alerts_log = store.read_jsonl("alerts")
@@ -125,19 +145,6 @@ latest_alert_record = alerts_log[-1] if alerts_log else {}
 active_alerts = latest_alert_record.get("alerts", [])
 report_text = reports[-1].get("report", "") if reports else "A news-style weather report will appear after the first agent run."
 
-def display_frame(records: Any) -> pd.DataFrame:
-    frame = records.copy() if isinstance(records, pd.DataFrame) else pd.DataFrame(records)
-    for column in frame.columns:
-        nested = frame[column].map(lambda value: isinstance(value, (dict, list, tuple)))
-        if nested.any():
-            frame[column] = frame[column].map(
-                lambda value: json.dumps(value, ensure_ascii=False, default=str)
-                if isinstance(value, (dict, list, tuple))
-                else ("" if value is None or pd.isna(value) else str(value))
-            )
-    return frame
-
-
 def metric_values(name: str) -> pd.Series:
     if name not in forecast_pivot:
         return pd.Series(dtype=float)
@@ -152,6 +159,60 @@ def maximum_or_none(values: pd.Series) -> float | None:
 def display(value: float | None, suffix: str = "", digits: int = 1) -> str:
     return "Unavailable" if value is None or not np.isfinite(value) else f"{value:.{digits}f}{suffix}"
 
+
+def fetch_city_forecast(city_name: str) -> tuple[dict[str, Any], pd.DataFrame]:
+    geocoding = requests.get(
+        "https://geocoding-api.open-meteo.com/v1/search",
+        params={"name": city_name, "count": 1, "language": "en", "format": "json"},
+        timeout=15,
+    )
+    geocoding.raise_for_status()
+    places = geocoding.json().get("results", [])
+    if not places:
+        raise ValueError("We couldn't find that city. Try a nearby larger city.")
+
+    place = places[0]
+    coordinates = {"latitude": place["latitude"], "longitude": place["longitude"]}
+    params = {
+        **coordinates,
+        "timezone": "UTC",
+        "forecast_days": 2,
+        "hourly": "temperature_2m,precipitation,precipitation_probability,relative_humidity_2m,uv_index,wind_speed_10m,wind_direction_10m",
+    }
+    weather_response = requests.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=20)
+    weather_response.raise_for_status()
+    hourly = weather_response.json().get("hourly", {})
+    city_rows = pd.DataFrame({
+        "timestamp": pd.to_datetime(hourly.get("time", []), utc=True),
+        "Temperature °C": hourly.get("temperature_2m", []),
+        "Rain chance %": hourly.get("precipitation_probability", []),
+        "Humidity %": hourly.get("relative_humidity_2m", []),
+        "UV index": hourly.get("uv_index", []),
+        "Wind km/h": hourly.get("wind_speed_10m", []),
+    })
+    try:
+        air_response = requests.get(
+            "https://air-quality-api.open-meteo.com/v1/air-quality",
+            params={**coordinates, "timezone": "UTC", "forecast_days": 2, "hourly": "us_aqi"},
+            timeout=20,
+        )
+        air_response.raise_for_status()
+        air_hourly = air_response.json().get("hourly", {})
+        air_by_time = dict(zip(pd.to_datetime(air_hourly.get("time", []), utc=True), air_hourly.get("us_aqi", [])))
+    except requests.RequestException:
+        air_by_time = {}
+    city_rows["US AQI"] = city_rows["timestamp"].map(air_by_time)
+    city_rows = city_rows.loc[city_rows["timestamp"] >= pd.Timestamp.now(tz="UTC")].head(24).copy()
+    city_timezone = place.get("timezone") or SETTINGS.timezone
+    city_rows["Time"] = city_rows["timestamp"].dt.tz_convert(city_timezone).dt.strftime("%a %H:%M")
+    city_rows = city_rows.drop(columns="timestamp")
+    return place, city_rows[["Time", "Temperature °C", "Rain chance %", "Humidity %", "UV index", "Wind km/h", "US AQI"]]
+
+
+def choose_city(city_name: str) -> None:
+    st.session_state["global_city_query"] = city_name
+
+
 created = "Not recorded"
 if "forecast_created_at" in forecasts:
     values = pd.to_datetime(forecasts["forecast_created_at"], utc=True, errors="coerce").dropna()
@@ -164,6 +225,41 @@ source_html = escape(source_label)
 model_html = escape(str(model_label))
 
 st.markdown(f'<div class="brand"><div class="brand-icon">☀</div><div><div class="brand-name">AgentWeather</div><div class="brand-sub">WEATHER INTELLIGENCE</div></div><div class="brand-meta">{city_html} · Live outlook · Hourly updates</div></div>', unsafe_allow_html=True)
+saved_city = st.query_params.get("default_city", SETTINGS.city)
+if "global_city_query" not in st.session_state:
+    st.session_state["global_city_query"] = saved_city
+with st.form("global_city_search"):
+    search_col, button_col, save_col = st.columns([5, 1, 1])
+    with search_col:
+        searched_city = st.text_input("Search any city", key="global_city_query", placeholder="Type any city name — for example, Karachi or London")
+    with button_col:
+        find_city = st.form_submit_button("Find city", type="primary", width="stretch")
+    with save_col:
+        save_city_default = st.form_submit_button("Set as default", width="stretch")
+if save_city_default:
+    if searched_city.strip():
+        st.query_params["default_city"] = searched_city.strip()
+        st.success(f"{searched_city.strip()} is saved as your default city in this link.")
+    else:
+        st.warning("Enter a city name before saving it as your default.")
+if find_city:
+    if not searched_city.strip():
+        st.warning("Enter a city name to see its forecast.")
+    else:
+        try:
+            place, city_forecast = fetch_city_forecast(searched_city.strip())
+            st.markdown(f"#### Live forecast · {place['name']}, {place.get('admin1', place.get('country', ''))}")
+            if city_forecast.empty:
+                st.info("No upcoming forecast hours are available for this city.")
+            else:
+                c1, c2, c3 = st.columns(3)
+                c1.metric("Temperature", f"{city_forecast.iloc[0]['Temperature °C']:.1f} °C")
+                c2.metric("Rain chance", f"{city_forecast['Rain chance %'].max():.0f}%")
+                aqi_values = pd.to_numeric(city_forecast["US AQI"], errors="coerce").dropna()
+                c3.metric("Air quality · US AQI", f"{aqi_values.max():.0f}" if not aqi_values.empty else "Unavailable")
+                st.dataframe(city_forecast, width="stretch", hide_index=True, height=300)
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            st.error(str(exc) if isinstance(exc, ValueError) else "The city forecast is temporarily unavailable. Please try again.")
 st.markdown(f'<section class="hero"><div class="hero-kicker">24-hour weather & air-quality outlook</div><div class="hero-title">{city_html}, Pakistan</div><div class="hero-note">Clear forecasts, practical alerts, and data health—together in one view.</div><div class="hero-meta"><span>Forecast created · {created}</span><span>Feed · {source_html}</span><span>Model · {model_html}</span></div></section>', unsafe_allow_html=True)
 
 with st.sidebar:
@@ -208,7 +304,7 @@ wind_dir = int(round(first_or_none(direction))) % 360 if not direction.empty els
 compass = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 kpis[5].metric("Wind", wind_card, f"From {compass[round(wind_dir / 45) % 8]}" if wind_dir is not None else "Direction unavailable")
 
-tabs = st.tabs(["Forecast", "Pakistan & World", "Bulletin & Alerts", "Data Analysis", "Model Drivers", "Operations Log", "Drift & Health"])
+tabs = st.tabs(["Forecast", "City Guide", "Bulletin & Alerts", "Data Analysis", "Forecast Insights", "Operations Log", "Drift & Health"])
 
 with tabs[0]:
     high_alerts = [item for item in active_alerts if item.get("severity") in {"critical", "high", "medium"}]
@@ -244,39 +340,28 @@ with tabs[0]:
     with st.expander("Model validation leaderboard"):
         validation = metadata.get("metrics", {})
         if validation:
-            summary = [{"Family": family, "Status": values.get("status", "available"), "RMSE": values.get("rmse"), "MAE": values.get("mae"), "R²": values.get("r2"), "nRMSE": values.get("nrmse")} for family, values in validation.items()]
+            family_names = {"ridge": "Trend model", "random_forest": "Pattern model", "sarimax": "Seasonal model", "lstm": "Learning model"}
+            summary = [{
+                "Forecast approach": family_names.get(family, "Forecast model"),
+                "Availability": "Ready for comparison" if values.get("status") == "available" else "Optional model unavailable",
+                "Weather measures checked": len([score for score in values.get("per_metric", {}).values() if "rmse" in score]),
+            } for family, values in validation.items()]
             st.dataframe(pd.DataFrame(summary), width="stretch", hide_index=True)
         else:
-            st.caption("Run scripts/train.py to populate model-family validation scores.")
+            st.caption("Model checks will appear after the first scheduled forecast update.")
 
 with tabs[1]:
-    st.markdown('<div class="section-title">Explore a city</div><div class="section-note">Live weather and AQI from Open-Meteo. Search worldwide by city name.</div>', unsafe_allow_html=True)
-    with st.form("city_search"):
-        city = st.text_input("City", placeholder="Lahore, London, Tokyo")
-        submitted = st.form_submit_button("Search city", type="primary")
-    if submitted and city.strip():
-        try:
-            geo = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name":city.strip(),"count":1,"language":"en","format":"json"}, timeout=15)
-            geo.raise_for_status()
-            places = geo.json().get("results", [])
-            if not places:
-                st.warning("No matching city found. Try a nearby larger city.")
-            else:
-                place = places[0]
-                params = {"latitude":place["latitude"],"longitude":place["longitude"],"timezone":"auto","forecast_days":2,"hourly":"temperature_2m,precipitation,precipitation_probability,relative_humidity_2m,uv_index,wind_speed_10m,wind_direction_10m"}
-                weather_response = requests.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=20)
-                air_response = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", params={"latitude":place["latitude"],"longitude":place["longitude"],"timezone":"auto","forecast_days":2,"hourly":"us_aqi"}, timeout=20)
-                weather_response.raise_for_status()
-                hourly = weather_response.json().get("hourly", {})
-                air_hourly = air_response.json().get("hourly", {}) if air_response.ok else {}
-                city_rows = pd.DataFrame({"timestamp":pd.to_datetime(hourly.get("time", []), utc=True),"Temperature °C":hourly.get("temperature_2m", []),"Rain chance %":hourly.get("precipitation_probability", []),"Humidity %":hourly.get("relative_humidity_2m", []),"UV":hourly.get("uv_index", []),"Wind km/h":hourly.get("wind_speed_10m", [])})
-                air_by_time = dict(zip(pd.to_datetime(air_hourly.get("time", []), utc=True), air_hourly.get("us_aqi", [])))
-                city_rows["US AQI"] = city_rows["timestamp"].map(air_by_time)
-                city_rows = city_rows.loc[city_rows["timestamp"] >= now_hour].head(24)
-                st.success(f"Live forecast · {place['name']}, {place.get('admin1', place.get('country', ''))}")
-                st.dataframe(city_rows, width="stretch", hide_index=True)
-        except Exception as exc:
-            st.error(f"City forecast failed: {type(exc).__name__}: {exc}")
+    st.markdown('<div class="section-title">Explore cities</div><div class="section-note">Your live city search is always available at the top of the dashboard.</div>', unsafe_allow_html=True)
+    st.info("Type any city name in the search bar above. Your saved city is remembered in the page link.")
+    city_columns = st.columns(4)
+    for index, city_name in enumerate(QUICK_CITIES):
+        city_columns[index % len(city_columns)].button(
+            city_name,
+            key=f"city_guide_{index}",
+            width="stretch",
+            on_click=choose_city,
+            args=(city_name,),
+        )
 
 with tabs[2]:
     st.markdown('<div class="section-title">Weather desk report</div>', unsafe_allow_html=True)
@@ -285,10 +370,11 @@ with tabs[2]:
     st.markdown('<div class="section-title">Active hazard rules</div>', unsafe_allow_html=True)
     if active_alerts:
         for alert in active_alerts:
-            threshold_text = alert.get("rule") or f"threshold {alert.get('threshold', '—')}"
-            st.markdown(f'<div class="alert-box"><strong>{alert.get("title", "Weather alert")}</strong> · {threshold_text} · Peak {alert.get("value", "—")}<br>{alert.get("message", "")}</div>', unsafe_allow_html=True)
+            title = escape(str(alert.get("title", "Weather alert")))
+            message = escape(str(alert.get("message", "")))
+            st.markdown(f'<div class="alert-box"><strong>{title}</strong><br>{message}</div>', unsafe_allow_html=True)
     else:
-        st.markdown('<div class="alert-box good-box">No configured hazard thresholds were crossed in the latest forecast batch.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="alert-box good-box">No weather alert conditions were reached in the latest forecast.</div>', unsafe_allow_html=True)
     advisories = latest_alert_record.get("audience_advisories", {})
     if advisories:
         c1,c2,c3=st.columns(3)
@@ -328,7 +414,7 @@ with tabs[3]:
             st.dataframe(pd.DataFrame(rows),width="stretch",hide_index=True)
 
 with tabs[4]:
-    st.markdown('<div class="section-title">Model drivers</div><div class="section-note">Model-agnostic permutation impact (not SHAP values); explanations are available for Ridge and Random Forest estimators.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">What influences the forecast?</div><div class="section-note">These are weather patterns that affected the latest estimate, not guarantees of future conditions.</div>', unsafe_allow_html=True)
     if model_bundle:
         metric=st.selectbox("Explain forecast metric",METRIC_COLUMNS,format_func=lambda name:METRIC_LABELS.get(name,name),key="explain_metric")
         with st.spinner("Calculating feature impact..."):
@@ -336,14 +422,20 @@ with tabs[4]:
         if explanation:
             st.caption(explanation.get("method","Permutation impact"))
             x1,x2,x3=st.columns(3)
-            x1.metric("Baseline average",f"{explanation['base_value']:.2f}")
-            x2.metric("Latest model output",f"{explanation['predicted_value']:.2f}")
-            x3.metric("Top driver",str(explanation["top_feature"]).replace("_"," ").title())
-            imp=explanation["global_importance"].sort_values("mean_abs_shap",ascending=True)
-            fig=px.bar(imp,x="mean_abs_shap",y="feature",orientation="h",title="Global permutation impact",labels={"mean_abs_shap":"Mean absolute impact","feature":"Feature"},color_discrete_sequence=["#3189b8"])
+            unit = {"temperature": " °C", "aqi": " AQI", "precipitation_mm": " mm", "rain_probability": "%", "humidity": "%", "uv_index": "", "wind_speed": " km/h", "wind_direction": "°"}.get(metric, "")
+            x1.metric("Typical recent estimate",f"{explanation['base_value']:.2f}{unit}")
+            x2.metric("Latest estimate",f"{explanation['predicted_value']:.2f}{unit}")
+            x3.metric("Strongest influence",feature_label(str(explanation["top_feature"])))
+            imp=explanation["global_importance"].copy()
+            imp["Weather pattern"] = imp["feature"].map(feature_label)
+            imp=imp.sort_values("mean_abs_shap",ascending=True)
+            fig=px.bar(imp,x="mean_abs_shap",y="Weather pattern",orientation="h",title="Weather patterns that matter most",labels={"mean_abs_shap":"Relative influence","Weather pattern":"Weather pattern"},color_discrete_sequence=["#3189b8"])
             fig.update_layout(height=460,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig,width="stretch")
-            st.dataframe(explanation["local_explanation"],width="stretch",hide_index=True)
+            local = explanation["local_explanation"][["feature", "shap_value"]].copy()
+            local["feature"] = local["feature"].map(feature_label)
+            local = local.rename(columns={"feature": "Weather pattern", "shap_value": f"Effect on estimate ({unit.strip() or 'index'})"})
+            st.dataframe(local,width="stretch",hide_index=True)
         else:
             st.info(status)
     else:
@@ -354,42 +446,42 @@ with tabs[5]:
     llm_success=sum(1 for call in agent_calls if call.get("status")=="success")
     latencies=[float(call.get("latency_ms",0)) for call in agent_calls if str(call.get("latency_ms","")).replace(".","",1).isdigit()]
     c1,c2,c3,c4=st.columns(4)
-    c1.metric("LLM calls",len(agent_calls))
-    c2.metric("Successful calls",llm_success)
-    c3.metric("Average latency",f"{np.mean(latencies):.0f} ms" if latencies else "—")
-    c4.metric("Failed calls",len(failed_calls))
-    st.markdown("**Agent decision log**")
-    st.dataframe(display_frame(decisions[-100:]),width="stretch",hide_index=True)
+    c1.metric("Reports requested",len(agent_calls))
+    c2.metric("Reports completed",llm_success)
+    c3.metric("Average response time",f"{np.mean(latencies):.0f} ms" if latencies else "—")
+    c4.metric("Reports unavailable",len(failed_calls))
+    st.markdown("**Recent weather activity**")
+    st.dataframe(decision_table(decisions, SETTINGS.timezone),width="stretch",hide_index=True)
     c1,c2=st.columns(2)
     with c1:
-        st.markdown("**LLM call log**")
-        st.dataframe(display_frame(agent_calls[-50:]),width="stretch",hide_index=True)
+        st.markdown("**Report service activity**")
+        st.dataframe(call_table(agent_calls, SETTINGS.timezone),width="stretch",hide_index=True)
     with c2:
-        st.markdown("**Failed calls**")
-        st.dataframe(display_frame(failed_calls[-50:]),width="stretch",hide_index=True)
+        st.markdown("**Recent service issues**")
+        st.dataframe(failure_table(failed_calls, SETTINGS.timezone),width="stretch",hide_index=True)
 
 with tabs[6]:
     st.markdown('<div class="section-title">Drift & system health</div>', unsafe_allow_html=True)
     if drift_summary:
         d1,d2,d3,d4=st.columns(4)
         d1.metric("Last checked",str(drift_summary.get("checked_at","Not recorded"))[:16].replace("T"," "))
-        d2.metric("Drift events",drift_summary.get("events_count",0))
-        d3.metric("Training requested","Yes" if drift_summary.get("triggered_training") else "No")
-        d4.metric("Matched forecast/actuals",drift_summary.get("matched_forecast_actual_pairs",0))
+        d2.metric("Changes to review",drift_summary.get("events_count",0))
+        d3.metric("Model update","Recommended" if drift_summary.get("triggered_training") else "Not needed")
+        d4.metric("Forecasts compared",drift_summary.get("matched_forecast_actual_pairs",0))
         data_drift=drift_summary.get("data_drift",{})
         model_drift=drift_summary.get("model_drift",{})
         c1,c2=st.columns(2)
         with c1:
-            st.markdown("**Data drift · live vs historical baseline**")
-            st.dataframe(pd.DataFrame([{"Metric":METRIC_LABELS.get(metric,metric),**values} for metric,values in data_drift.items()]),width="stretch",hide_index=True)
+            st.markdown("**Recent weather patterns**")
+            st.dataframe(drift_table(data_drift, "data", SETTINGS.drift_data_threshold),width="stretch",hide_index=True)
         with c2:
-            st.markdown("**Model drift · recent RMSE vs validation RMSE**")
-            st.dataframe(pd.DataFrame([{"Metric":METRIC_LABELS.get(metric,metric),**values} for metric,values in model_drift.items()]),width="stretch",hide_index=True)
+            st.markdown("**Forecast accuracy**")
+            st.dataframe(drift_table(model_drift, "model", SETTINGS.drift_model_ratio_threshold),width="stretch",hide_index=True)
     else:
         st.info("Drift statistics will appear after the next agent run.")
-    st.markdown("**Drift event log**")
-    st.dataframe(display_frame(drift_events[-50:]),width="stretch",hide_index=True)
-    st.markdown("**Training history**")
-    st.dataframe(display_frame(training_runs[-30:]),width="stretch",hide_index=True)
+    st.markdown("**Recent changes**")
+    st.dataframe(drift_event_table(drift_events),width="stretch",hide_index=True)
+    st.markdown("**Forecast updates**")
+    st.dataframe(training_table(training_runs, SETTINGS.timezone),width="stretch",hide_index=True)
 
 st.caption("Forecast guidance only—not an official emergency warning. Follow local authorities for urgent weather and air-quality advice.")

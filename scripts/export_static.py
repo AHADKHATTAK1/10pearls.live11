@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import sys
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -41,6 +42,27 @@ def _json_safe(value: object) -> object:
     if isinstance(value, (list, tuple)):
         return [_json_safe(v) for v in value]
     return value
+
+
+def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
+    data_drift = summary.get("data_drift") or {}
+    model_drift = summary.get("model_drift") or {}
+    data_threshold = SETTINGS.drift_data_threshold
+    model_threshold = SETTINGS.drift_model_ratio_threshold
+    return {
+        "checked_at": summary.get("checked_at"),
+        "events_count": summary.get("events_count", 0),
+        "triggered_training": summary.get("triggered_training", False),
+        "matched_forecast_actual_pairs": summary.get("matched_forecast_actual_pairs", 0),
+        "data_drift": {
+            metric: {"flagged": float(values.get("score", 0) or 0) >= data_threshold}
+            for metric, values in data_drift.items()
+        },
+        "model_drift": {
+            metric: {"flagged": float(values.get("ratio", 0) or 0) >= model_threshold}
+            for metric, values in model_drift.items()
+        },
+    }
 
 
 def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFrame, str]:
@@ -144,7 +166,7 @@ def build_snapshot() -> dict[str, object]:
         "city": SETTINGS.city,
         "timezone": SETTINGS.timezone,
         "source": forecast_source,
-        "model": "Local trend baseline" if not metadata.get("artifact_path") else metadata.get("best_model"),
+        "model": "Weather service forecast" if not metadata.get("artifact_path") else "Selected forecasting models",
         "metrics": metric_cards,
         "forecast": forecast.to_dict(orient="records"),
         "alerts": latest_alert.get("alerts", []),
@@ -152,13 +174,23 @@ def build_snapshot() -> dict[str, object]:
         "report": report.get("report", "The weather report will appear after the first agent run."),
         "history": history,
         "eda": {"labels": METRIC_LABELS, "stats": stats},
-        "agent_calls": agent_calls[-80:],
-        "agent_decisions": store.read_jsonl("agent_decisions")[-80:],
-        "failed_calls": failed_calls[-40:],
-        "drift": drift_summary,
-        "drift_events": drift_events[-50:],
-        "training_runs": store.read_jsonl("training_runs")[-30:],
-        "model_metrics": metadata.get("metrics", {}),
+        "agent_calls": [
+            {key: call.get(key) for key in ("timestamp", "agent", "status", "latency_ms")}
+            for call in agent_calls[-80:]
+        ],
+        "failed_calls": [
+            {key: call.get(key) for key in ("timestamp", "agent")}
+            for call in failed_calls[-40:]
+        ],
+        "drift": _public_drift(drift_summary),
+        "drift_events": [
+            {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action")}
+            for event in drift_events[-50:]
+        ],
+        "model_metrics": {
+            family: {"status": details.get("status", "available")}
+            for family, details in metadata.get("metrics", {}).items()
+        },
         "model_artifact_available": bool(metadata.get("artifact_path")),
     })
 
