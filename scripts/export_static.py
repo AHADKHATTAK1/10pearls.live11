@@ -158,6 +158,11 @@ def build_snapshot() -> dict[str, object]:
     drift_summary = store.read_json("latest_drift_summary")
     metadata_path = MODELS_DIR / "model_metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
+    model_metrics = {
+        family: {"status": details.get("status", "available")}
+        for family, details in metadata.get("metrics", {}).items()
+    }
+    model_metrics.setdefault("attention", {"status": "pending_validation"})
     report = reports[-1] if reports else {}
     latest_alert = alerts_log[-1] if alerts_log else {}
 
@@ -187,10 +192,7 @@ def build_snapshot() -> dict[str, object]:
             {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action")}
             for event in drift_events[-50:]
         ],
-        "model_metrics": {
-            family: {"status": details.get("status", "available")}
-            for family, details in metadata.get("metrics", {}).items()
-        },
+        "model_metrics": model_metrics,
         "model_artifact_available": bool(metadata.get("artifact_path")),
     })
 

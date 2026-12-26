@@ -22,7 +22,7 @@ AgentWeather collects and aligns weather and air-quality observations, engineers
 
 ## Model selection and validation
 
-Ridge, Random Forest, SARIMAX and LSTM candidates were evaluated against a 24-hour persistence baseline. The selected estimator is per metric. Promotion requires beating the naive baseline and the incumbent validation score. RMSE and MAE use each metric's native units; wind-direction errors are circular. R² and NRMSE are best interpreted per metric, not as a cross-unit aggregate.
+The reported experiment evaluated Ridge, Random Forest, SARIMAX and LSTM against a 24-hour persistence baseline. The selected estimator is per metric. Promotion requires beating the naive baseline and the incumbent validation score. RMSE and MAE use each metric's native units; wind-direction errors are circular. R² and NRMSE are best interpreted per metric, not as a cross-unit aggregate. A compact attention-based Transformer candidate has since been added to the training pipeline; its score will be recorded on the next training run, and it will only be promoted if it beats both comparison baselines.
 
 | Metric | Selected family | RMSE | MAE | R² |
 |---|---|---:|---:|---:|

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:17:47.110320+00:00",
+  "generated_at": "2026-12-26T17:47:38.946559+00:00",
   "city": "Islamabad",
   "timezone": "Asia/Karachi",
   "source": "Forecast Ledger",
@@ -4472,6 +4472,9 @@
     },
     "lstm": {
       "status": "skipped: PyTorch is not installed"
+    },
+    "attention": {
+      "status": "pending_validation"
     }
   },
   "model_artifact_available": true

@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+import numpy as np
 import pandas as pd
 
 from src import agents
@@ -53,6 +54,30 @@ class AgentGraphFallbackTests(unittest.TestCase):
                 agents.run_agent_graph(pd.DataFrame())
 
         forecast.assert_not_called()
+
+    def test_attention_model_family_is_used_for_future_predictions(self):
+        class FakeAttention:
+            def predict_sequences(self, sequences):
+                self.sequence_shape = sequences.shape
+                return np.arange(len(sequences), dtype=float)
+
+        estimator = FakeAttention()
+        observed = pd.DataFrame({
+            "temperature": np.arange(48, dtype=float),
+            "hour_sin": np.zeros(48),
+        })
+        bundle = {
+            "feature_cols": ["temperature", "hour_sin"],
+            "models": {"temperature": {"family": "attention", "estimator": estimator}},
+        }
+
+        with patch.object(agents, "load_best", return_value=(bundle, {})):
+            prediction, family = agents._future_model_predictions("temperature", observed, bundle)
+
+        self.assertEqual(family, "attention")
+        self.assertEqual(len(prediction), 24)
+        self.assertEqual(estimator.sequence_shape, (24, 24, 2))
+        self.assertEqual(prediction, list(map(float, range(24))))
 
 
 if __name__ == "__main__":

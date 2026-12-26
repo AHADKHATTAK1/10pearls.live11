@@ -104,6 +104,11 @@ def _fit_family(family: str, matrix: np.ndarray, series: np.ndarray, targets: np
 
         sequences = _sequence_batch(matrix, targets, origins)
         return fit_lstm(sequences, targets[origins], epochs=10)
+    if family == "attention":
+        from src.attention_model import fit_attention
+
+        sequences = _sequence_batch(matrix, targets, origins)
+        return fit_attention(sequences, targets[origins])
     raise ValueError(f"Unknown model family: {family}")
 
 
@@ -114,6 +119,8 @@ def _predict(family: str, model: Any, matrix: np.ndarray, targets: np.ndarray, o
         steps = 24 + len(origins)
         return np.asarray(model.forecast(steps=steps), dtype=float)[24 : 24 + len(origins)]
     if family == "lstm":
+        return np.asarray(model.predict_sequences(_sequence_batch(matrix, targets, origins)), dtype=float).reshape(-1)
+    if family == "attention":
         return np.asarray(model.predict_sequences(_sequence_batch(matrix, targets, origins)), dtype=float).reshape(-1)
     if family == "naive_baseline":
         return np.asarray(targets[origins], dtype=float)
@@ -151,7 +158,7 @@ def train() -> dict[str, Any]:
     matrix = matrix_frame.to_numpy(dtype=float)
     previous_bundle = _load_previous()
     previous_models = previous_bundle.get("models", {})
-    candidates = ("ridge", "random_forest", "sarimax", "lstm")
+    candidates = ("ridge", "random_forest", "sarimax", "lstm", "attention")
     family_results: dict[str, dict[str, Any]] = {name: {"per_metric": {}, "status": "available"} for name in candidates}
     selected_models: dict[str, dict[str, Any]] = {}
     per_metric: dict[str, dict[str, Any]] = {}

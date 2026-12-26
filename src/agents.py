@@ -99,14 +99,14 @@ def _future_model_predictions(
                 prediction = np.asarray(estimator.forecast(steps=HORIZON), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
                     return [_bounded(metric, float(item)) for item in prediction], str(family)
-            if family == "lstm" and estimator is not None:
+            if family in {"lstm", "attention"} and estimator is not None:
                 matrix = observed.reindex(columns=feature_cols).apply(pd.to_numeric, errors="coerce")
                 matrix = matrix.replace([np.inf, -np.inf], np.nan).fillna(matrix.median()).fillna(0.0).to_numpy(dtype=float)
                 if len(matrix) >= 2 * HORIZON - 1:
                     sequences = np.stack([matrix[i - HORIZON + 1:i + 1] for i in range(len(matrix) - HORIZON, len(matrix))])
                     prediction = np.asarray(estimator.predict_sequences(sequences), dtype=float).reshape(-1)
                     if len(prediction) == HORIZON:
-                        return [_bounded(metric, float(item)) for item in prediction], "lstm"
+                        return [_bounded(metric, float(item)) for item in prediction], str(family)
         except Exception:
             pass
     if values.empty:
