@@ -39,3 +39,17 @@
 {"timestamp": "2026-12-26T02:18:04.906660+00:00", "metric": "humidity", "drift_type": "data", "score": 0.7315340871877262, "threshold": 0.5, "action": "request_training"}
 {"timestamp": "2026-12-26T02:18:04.906664+00:00", "metric": "wind_speed", "drift_type": "data", "score": 1.5792729258504496, "threshold": 0.5, "action": "request_training"}
 {"timestamp": "2026-12-26T02:18:04.906668+00:00", "metric": "wind_direction", "drift_type": "data", "score": 0.7108989632762001, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883050+00:00", "metric": "temperature", "drift_type": "data", "score": 1.2038964215848726, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883074+00:00", "metric": "precipitation_mm", "drift_type": "data", "score": 0.530120069090992, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883080+00:00", "metric": "rain_probability", "drift_type": "data", "score": 2.607258274692425, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883084+00:00", "metric": "humidity", "drift_type": "data", "score": 1.177068627970929, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883089+00:00", "metric": "uv_index", "drift_type": "data", "score": 0.659025485296742, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883093+00:00", "metric": "wind_speed", "drift_type": "data", "score": 1.460373796735552, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:12.883097+00:00", "metric": "wind_direction", "drift_type": "data", "score": 0.9425170119794765, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088032+00:00", "metric": "temperature", "drift_type": "data", "score": 1.2011683649126386, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088058+00:00", "metric": "precipitation_mm", "drift_type": "data", "score": 0.5292568245947624, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088063+00:00", "metric": "rain_probability", "drift_type": "data", "score": 2.582678312953609, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088068+00:00", "metric": "humidity", "drift_type": "data", "score": 1.1730292740659853, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088072+00:00", "metric": "uv_index", "drift_type": "data", "score": 0.6579223587395826, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088076+00:00", "metric": "wind_speed", "drift_type": "data", "score": 1.4558201063259602, "threshold": 0.5, "action": "request_training"}
+{"timestamp": "2026-12-26T09:48:27.088080+00:00", "metric": "wind_direction", "drift_type": "data", "score": 0.9402240480721938, "threshold": 0.5, "action": "request_training"}
