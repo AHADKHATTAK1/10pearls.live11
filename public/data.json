@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:41:27.715522+00:00",
+  "generated_at": "2026-12-27T23:27:04.019023+00:00",
   "city": "Islamabad",
   "timezone": "Asia/Karachi",
   "source": "Forecast Ledger",
@@ -18,7 +18,7 @@
       "high": 8.7
     },
     "rain": {
-      "value": 1.19,
+      "value": 0.24,
       "unit": "mm",
       "probability": 0.0,
       "label": "Precipitation"
@@ -42,50 +42,6 @@
   },
   "forecast": [
     {
-      "timestamp": "2026-12-27T19:00:00+00:00",
-      "humidity": 91.95833333333331,
-      "precipitation_mm": 0.2375,
-      "rain_probability": 0.0,
-      "temperature": 8.695833333333335,
-      "uv_index": 0.09375,
-      "wind_direction": 73.20833333333337,
-      "wind_speed": 4.5875,
-      "aqi": null
-    },
-    {
-      "timestamp": "2026-12-27T20:00:00+00:00",
-      "humidity": 91.95833333333331,
-      "precipitation_mm": 0.2375,
-      "rain_probability": 0.0,
-      "temperature": 8.695833333333335,
-      "uv_index": 0.09375,
-      "wind_direction": 73.20833333333337,
-      "wind_speed": 4.5875,
-      "aqi": null
-    },
-    {
-      "timestamp": "2026-12-27T21:00:00+00:00",
-      "humidity": 91.95833333333331,
-      "precipitation_mm": 0.2375,
-      "rain_probability": 0.0,
-      "temperature": 8.695833333333335,
-      "uv_index": 0.09375,
-      "wind_direction": 73.20833333333337,
-      "wind_speed": 4.5875,
-      "aqi": null
-    },
-    {
-      "timestamp": "2026-12-27T22:00:00+00:00",
-      "humidity": 91.95833333333331,
-      "precipitation_mm": 0.2375,
-      "rain_probability": 0.0,
-      "temperature": 8.695833333333335,
-      "uv_index": 0.09375,
-      "wind_direction": 73.20833333333337,
-      "wind_speed": 4.5875,
-      "aqi": null
-    },
-    {
       "timestamp": "2026-12-27T23:00:00+00:00",
       "humidity": 91.95833333333331,
       "precipitation_mm": 0.2375,
@@ -103,8 +59,8 @@
       "severity": "advisory",
       "title": "Very high humidity",
       "threshold": 90,
-      "value": 96.04908410432479,
-      "message": "Humidity reaches 96%; take rest breaks and stay hydrated during outdoor work.",
+      "value": 94.72245532372094,
+      "message": "Humidity reaches 95%; take rest breaks and stay hydrated during outdoor work.",
       "audience": "general public"
     }
   ],
@@ -112,10 +68,10 @@
     "general_public": [],
     "sensitive_groups": [],
     "outdoor_workers": [
-      "Humidity reaches 96%; take rest breaks and stay hydrated during outdoor work."
+      "Humidity reaches 95%; take rest breaks and stay hydrated during outdoor work."
     ]
   },
-  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 9.0 °C in the first hour. Forecast US AQI peaks near 146. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 43%. Humidity starts near 90%. UV index may peak near 3.1. Winds may reach 9.3 km/h. Advisory: Humidity reaches 96%; take rest breaks and stay hydrated during outdoor work.",
+  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 8.3 °C in the first hour. Forecast US AQI peaks near 147. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 20%. Humidity starts near 95%. UV index may peak near 3.1. Winds may reach 9.3 km/h. Advisory: Humidity reaches 95%; take rest breaks and stay hydrated during outdoor work.",
   "history": [
     {
       "timestamp": "2026-12-14T00:00:00+00:00",
@@ -3827,15 +3783,15 @@
     },
     "stats": {
       "aqi": {
-        "count": 724,
-        "mean": 141.71,
+        "count": 720,
+        "mean": 141.57,
         "median": 146.0,
-        "std": 25.43,
+        "std": 25.42,
         "min": 84.0,
         "max": 195.0
       },
       "temperature": {
-        "count": 724,
+        "count": 720,
         "mean": 11.81,
         "median": 11.6,
         "std": 3.43,
@@ -3843,7 +3799,7 @@
         "max": 21.2
       },
       "precipitation_mm": {
-        "count": 724,
+        "count": 720,
         "mean": 0.07,
         "median": 0.0,
         "std": 0.38,
@@ -3851,42 +3807,42 @@
         "max": 5.5
       },
       "rain_probability": {
-        "count": 724,
-        "mean": 14.2,
+        "count": 720,
+        "mean": 14.28,
         "median": 0.0,
-        "std": 26.51,
+        "std": 26.57,
         "min": 0.0,
         "max": 100.0
       },
       "humidity": {
-        "count": 724,
-        "mean": 71.05,
+        "count": 720,
+        "mean": 71.03,
         "median": 72.0,
-        "std": 13.3,
+        "std": 13.33,
         "min": 38.0,
         "max": 98.0
       },
       "uv_index": {
-        "count": 724,
+        "count": 720,
         "mean": 0.73,
-        "median": 0.07,
+        "median": 0.08,
         "std": 1.04,
         "min": 0.0,
         "max": 3.75
       },
       "wind_speed": {
-        "count": 724,
-        "mean": 5.32,
+        "count": 720,
+        "mean": 5.33,
         "median": 4.7,
-        "std": 3.13,
+        "std": 3.14,
         "min": 0.2,
         "max": 19.6
       },
       "wind_direction": {
-        "count": 724,
-        "mean": 251.8,
+        "count": 720,
+        "mean": 251.38,
         "median": 305.0,
-        "std": 106.98,
+        "std": 107.12,
         "min": 1.0,
         "max": 360.0
       }
@@ -3944,13 +3900,13 @@
   ],
   "failed_calls": [],
   "drift": {
-    "checked_at": "2026-12-27T19:41:27.108898+00:00",
+    "checked_at": "2026-12-27T23:27:02.520202+00:00",
     "events_count": 8,
     "triggered_training": true,
-    "matched_forecast_actual_pairs": 140,
+    "matched_forecast_actual_pairs": 168,
     "data_drift": {
       "aqi": {
-        "flagged": false
+        "flagged": true
       },
       "temperature": {
         "flagged": true
@@ -3991,7 +3947,7 @@
         "flagged": true
       },
       "wind_speed": {
-        "flagged": true
+        "flagged": false
       },
       "wind_direction": {
         "flagged": true
@@ -3999,118 +3955,6 @@
     }
   },
   "drift_events": [
-    {
-      "timestamp": "2026-12-27T07:06:56.988546+00:00",
-      "time": null,
-      "metric": "wind_direction",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:06:56.988551+00:00",
-      "time": null,
-      "metric": "temperature",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:06:56.988556+00:00",
-      "time": null,
-      "metric": "rain_probability",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:06:56.988560+00:00",
-      "time": null,
-      "metric": "uv_index",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:06:56.988564+00:00",
-      "time": null,
-      "metric": "wind_direction",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859349+00:00",
-      "time": null,
-      "metric": "aqi",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859372+00:00",
-      "time": null,
-      "metric": "temperature",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859377+00:00",
-      "time": null,
-      "metric": "precipitation_mm",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859381+00:00",
-      "time": null,
-      "metric": "rain_probability",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859385+00:00",
-      "time": null,
-      "metric": "humidity",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859388+00:00",
-      "time": null,
-      "metric": "uv_index",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859392+00:00",
-      "time": null,
-      "metric": "wind_direction",
-      "drift_type": "data",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859396+00:00",
-      "time": null,
-      "metric": "temperature",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859400+00:00",
-      "time": null,
-      "metric": "rain_probability",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859404+00:00",
-      "time": null,
-      "metric": "uv_index",
-      "drift_type": "model",
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T07:07:10.859407+00:00",
-      "time": null,
-      "metric": "wind_direction",
-      "drift_type": "model",
-      "action": "request_training"
-    },
     {
       "timestamp": "2026-12-27T14:34:42.715009+00:00",
       "time": null,
@@ -4348,6 +4192,118 @@
       "metric": "wind_direction",
       "drift_type": "model",
       "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922618+00:00",
+      "time": null,
+      "metric": "aqi",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922653+00:00",
+      "time": null,
+      "metric": "temperature",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922661+00:00",
+      "time": null,
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922667+00:00",
+      "time": null,
+      "metric": "humidity",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922674+00:00",
+      "time": null,
+      "metric": "temperature",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922679+00:00",
+      "time": null,
+      "metric": "rain_probability",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922684+00:00",
+      "time": null,
+      "metric": "uv_index",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:25:58.922689+00:00",
+      "time": null,
+      "metric": "wind_direction",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517130+00:00",
+      "time": null,
+      "metric": "aqi",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517171+00:00",
+      "time": null,
+      "metric": "temperature",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517179+00:00",
+      "time": null,
+      "metric": "rain_probability",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517185+00:00",
+      "time": null,
+      "metric": "humidity",
+      "drift_type": "data",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517192+00:00",
+      "time": null,
+      "metric": "temperature",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517198+00:00",
+      "time": null,
+      "metric": "rain_probability",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517203+00:00",
+      "time": null,
+      "metric": "uv_index",
+      "drift_type": "model",
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517208+00:00",
+      "time": null,
+      "metric": "wind_direction",
+      "drift_type": "model",
+      "action": "request_training"
     }
   ],
   "model_metrics": {
@@ -4361,10 +4317,10 @@
       "status": "available"
     },
     "lstm": {
-      "status": "skipped: PyTorch is not installed"
+      "status": "available"
     },
     "attention": {
-      "status": "skipped: PyTorch is not installed"
+      "status": "available"
     }
   },
   "model_artifact_available": true

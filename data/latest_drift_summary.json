@@ -1,172 +1,172 @@
 {
-  "checked_at": "2026-12-27T19:41:27.108898+00:00",
+  "checked_at": "2026-12-27T23:27:02.520202+00:00",
   "events_count": 8,
   "triggered_training": true,
-  "matched_forecast_actual_pairs": 140,
+  "matched_forecast_actual_pairs": 168,
   "data_drift": {
     "aqi": {
-      "z_shift": 0.20583391382262023,
-      "ks_stat": 0.32499999999999996,
-      "train_mean": 123.92025572005383,
-      "live_mean": 129.75,
-      "score": 0.32499999999999996
+      "z_shift": 0.5911828402133059,
+      "ks_stat": 0.18055555555555547,
+      "train_mean": 123.95967741935483,
+      "live_mean": 140.70833333333334,
+      "score": 0.5911828402133059
     },
     "temperature": {
-      "z_shift": -1.578352709024945,
-      "ks_stat": 0.4208333333333333,
-      "train_mean": 20.277826379542393,
-      "live_mean": 9.7125,
-      "score": 1.578352709024945
+      "z_shift": -1.6443094678506522,
+      "ks_stat": 0.41527777777777775,
+      "train_mean": 20.25850134408602,
+      "live_mean": 9.225,
+      "score": 1.6443094678506522
     },
     "precipitation_mm": {
-      "z_shift": 0.16345896047809277,
-      "ks_stat": 0.36388888888888893,
-      "train_mean": 0.07836473755047106,
-      "live_mean": 0.15416666666666667,
-      "score": 0.36388888888888893
+      "z_shift": 0.17271221286407923,
+      "ks_stat": 0.40555555555555556,
+      "train_mean": 0.07829301075268817,
+      "live_mean": 0.15833333333333335,
+      "score": 0.40555555555555556
     },
     "rain_probability": {
-      "z_shift": 1.2543755825592868,
-      "ks_stat": 0.7625,
-      "train_mean": 13.625890482890819,
-      "live_mean": 45.041666666666664,
-      "score": 1.2543755825592868
+      "z_shift": 1.13895401520441,
+      "ks_stat": 0.6944444444444445,
+      "train_mean": 13.617320737618117,
+      "live_mean": 42.125,
+      "score": 1.13895401520441
     },
     "humidity": {
-      "z_shift": 1.207253508859587,
-      "ks_stat": 0.5541666666666667,
-      "train_mean": 66.98183041722746,
-      "live_mean": 84.75,
-      "score": 1.207253508859587
+      "z_shift": 1.2011466652022942,
+      "ks_stat": 0.5486111111111112,
+      "train_mean": 67.0127688172043,
+      "live_mean": 84.70833333333333,
+      "score": 1.2011466652022942
     },
     "uv_index": {
-      "z_shift": -0.33147298308256107,
-      "ks_stat": 0.12083333333333335,
-      "train_mean": 1.3884996348120187,
+      "z_shift": -0.33057466216990977,
+      "ks_stat": 0.11805555555555558,
+      "train_mean": 1.3866333718620023,
       "live_mean": 0.7687500000000002,
-      "score": 0.33147298308256107
+      "score": 0.33057466216990977
     },
     "wind_speed": {
-      "z_shift": 0.2808320687298522,
-      "ks_stat": 0.1527777777777778,
-      "train_mean": 5.080585464333782,
-      "live_mean": 5.891666666666667,
-      "score": 0.2808320687298522
+      "z_shift": 0.3285053674723032,
+      "ks_stat": 0.1902777777777778,
+      "train_mean": 5.080981182795699,
+      "live_mean": 6.029166666666666,
+      "score": 0.3285053674723032
     },
     "wind_direction": {
-      "z_shift": -0.11591016246128227,
-      "ks_stat": 0.2597222222222222,
-      "train_mean": 211.3364737550471,
-      "live_mean": 197.20833333333334,
-      "score": 0.2597222222222222
+      "z_shift": 0.08121822480170482,
+      "ks_stat": 0.17777777777777776,
+      "train_mean": 211.4771505376344,
+      "live_mean": 221.375,
+      "score": 0.17777777777777776
     }
   },
   "model_drift": {
     "temperature": {
-      "recent_rmse": 2.6262847385189927,
-      "validation_rmse": 1.6336109461769062,
-      "ratio": 1.6076561831721397,
-      "pairs": 20
+      "recent_rmse": 2.6567066600921105,
+      "validation_rmse": 1.6331256810314052,
+      "ratio": 1.6267619148663806,
+      "pairs": 24
     },
     "precipitation_mm": {
-      "recent_rmse": 0.31942330847951594,
-      "validation_rmse": 0.43333333333333335,
-      "ratio": 0.737130711875806,
-      "pairs": 20
+      "recent_rmse": 0.3047369083871091,
+      "validation_rmse": 0.4329831437023564,
+      "ratio": 0.7038077874842005,
+      "pairs": 24
     },
     "rain_probability": {
-      "recent_rmse": 55.02553700076195,
-      "validation_rmse": 31.78351244674239,
-      "ratio": 1.7312604166378636,
-      "pairs": 20
+      "recent_rmse": 50.34927773581781,
+      "validation_rmse": 30.250333566983002,
+      "ratio": 1.6644205798369105,
+      "pairs": 24
     },
     "humidity": {
-      "recent_rmse": 13.586949927534619,
-      "validation_rmse": 12.010939816999354,
-      "ratio": 1.1312145539439555,
-      "pairs": 20
+      "recent_rmse": 12.445622464084238,
+      "validation_rmse": 12.024282475230198,
+      "ratio": 1.035040759373542,
+      "pairs": 24
     },
     "uv_index": {
-      "recent_rmse": 1.4789169390131414,
-      "validation_rmse": 0.6380138634427578,
-      "ratio": 2.318001259459825,
-      "pairs": 20
+      "recent_rmse": 1.3506026818301031,
+      "validation_rmse": 0.6377361564914579,
+      "ratio": 2.1178079180276077,
+      "pairs": 24
     },
     "wind_speed": {
-      "recent_rmse": 4.04511579630986,
-      "validation_rmse": 3.215826257568709,
-      "ratio": 1.2578775942230556,
-      "pairs": 20
+      "recent_rmse": 3.720928205832916,
+      "validation_rmse": 3.257146872266398,
+      "ratio": 1.1423888303949303,
+      "pairs": 24
     },
     "wind_direction": {
-      "recent_rmse": 100.80600008321814,
-      "validation_rmse": 63.13584682443261,
-      "ratio": 1.5966523798047443,
-      "pairs": 20
+      "recent_rmse": 103.75495302768817,
+      "validation_rmse": 62.900332281563,
+      "ratio": 1.649513591808167,
+      "pairs": 24
     }
   },
   "events": [
     {
-      "timestamp": "2026-12-27T19:41:27.106530+00:00",
+      "timestamp": "2026-12-27T23:27:02.517130+00:00",
+      "metric": "aqi",
+      "drift_type": "data",
+      "score": 0.5911828402133059,
+      "threshold": 0.5,
+      "action": "request_training"
+    },
+    {
+      "timestamp": "2026-12-27T23:27:02.517171+00:00",
       "metric": "temperature",
       "drift_type": "data",
-      "score": 1.578352709024945,
+      "score": 1.6443094678506522,
       "threshold": 0.5,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106556+00:00",
+      "timestamp": "2026-12-27T23:27:02.517179+00:00",
       "metric": "rain_probability",
       "drift_type": "data",
-      "score": 1.2543755825592868,
+      "score": 1.13895401520441,
       "threshold": 0.5,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106561+00:00",
+      "timestamp": "2026-12-27T23:27:02.517185+00:00",
       "metric": "humidity",
       "drift_type": "data",
-      "score": 1.207253508859587,
+      "score": 1.2011466652022942,
       "threshold": 0.5,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106567+00:00",
+      "timestamp": "2026-12-27T23:27:02.517192+00:00",
       "metric": "temperature",
       "drift_type": "model",
-      "score": 1.6076561831721397,
+      "score": 1.6267619148663806,
       "threshold": 1.25,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106571+00:00",
+      "timestamp": "2026-12-27T23:27:02.517198+00:00",
       "metric": "rain_probability",
       "drift_type": "model",
-      "score": 1.7312604166378636,
+      "score": 1.6644205798369105,
       "threshold": 1.25,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106575+00:00",
+      "timestamp": "2026-12-27T23:27:02.517203+00:00",
       "metric": "uv_index",
       "drift_type": "model",
-      "score": 2.318001259459825,
+      "score": 2.1178079180276077,
       "threshold": 1.25,
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-27T19:41:27.106578+00:00",
-      "metric": "wind_speed",
-      "drift_type": "model",
-      "score": 1.2578775942230556,
-      "threshold": 1.25,
-      "action": "request_training"
-    },
-    {
-      "timestamp": "2026-12-27T19:41:27.106582+00:00",
+      "timestamp": "2026-12-27T23:27:02.517208+00:00",
       "metric": "wind_direction",
       "drift_type": "model",
-      "score": 1.5966523798047443,
+      "score": 1.649513591808167,
       "threshold": 1.25,
       "action": "request_training"
     }
