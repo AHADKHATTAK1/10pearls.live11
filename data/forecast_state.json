@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-27T23:27:02.522464+00:00",
+  "updated_at": "2026-12-27T23:46:23.691899+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2026-12-27T23:27:02.266955+00:00",
+  "forecast_created_at": "2026-12-27T23:46:23.469551+00:00",
   "alert_count": 1,
-  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 8.3 \u00b0C in the first hour. Forecast US AQI peaks near 147. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 20%. Humidity starts near 95%. UV index may peak near 3.1. Winds may reach 9.3 km/h. Advisory: Humidity reaches 95%; take rest breaks and stay hydrated during outdoor work.",
+  "report": "The 24-hour outlook for Islamabad points to changing local conditions. Temperatures are forecast near 8.3 \u00b0C in the first hour. Forecast US AQI peaks near 147. Rainfall may reach 0.6 mm in an hour, with precipitation probability up to 59%. Humidity starts near 95%. UV index may peak near 3.1. Winds may reach 9.3 km/h. Advisory: Humidity reaches 95%; take rest breaks and stay hydrated during outdoor work.",
   "drift": {
-    "checked_at": "2026-12-27T23:27:02.520202+00:00",
+    "checked_at": "2026-12-27T23:46:23.690074+00:00",
     "events_count": 8,
     "triggered_training": true,
     "matched_forecast_actual_pairs": 168,
     "data_drift": {
       "aqi": {
-        "z_shift": 0.5911828402133059,
+        "z_shift": 0.624547228001456,
         "ks_stat": 0.18055555555555547,
-        "train_mean": 123.95967741935483,
-        "live_mean": 140.70833333333334,
-        "score": 0.5911828402133059
+        "train_mean": 123.9674059139785,
+        "live_mean": 141.66666666666666,
+        "score": 0.624547228001456
       },
       "temperature": {
         "z_shift": -1.6443094678506522,
@@ -32,11 +32,11 @@
         "score": 0.40555555555555556
       },
       "rain_probability": {
-        "z_shift": 1.13895401520441,
-        "ks_stat": 0.6944444444444445,
-        "train_mean": 13.617320737618117,
-        "live_mean": 42.125,
-        "score": 1.13895401520441
+        "z_shift": 1.075005096582968,
+        "ks_stat": 0.7361111111111112,
+        "train_mean": 13.60421589890844,
+        "live_mean": 40.5,
+        "score": 1.075005096582968
       },
       "humidity": {
         "z_shift": 1.2011466652022942,
@@ -81,9 +81,9 @@
         "pairs": 24
       },
       "rain_probability": {
-        "recent_rmse": 50.34927773581781,
-        "validation_rmse": 30.250333566983002,
-        "ratio": 1.6644205798369105,
+        "recent_rmse": 49.25198576556941,
+        "validation_rmse": 31.412228717905684,
+        "ratio": 1.5679239511424625,
         "pairs": 24
       },
       "humidity": {
@@ -113,15 +113,15 @@
     },
     "events": [
       {
-        "timestamp": "2026-12-27T23:27:02.517130+00:00",
+        "timestamp": "2026-12-27T23:46:23.687398+00:00",
         "metric": "aqi",
         "drift_type": "data",
-        "score": 0.5911828402133059,
+        "score": 0.624547228001456,
         "threshold": 0.5,
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517171+00:00",
+        "timestamp": "2026-12-27T23:46:23.687421+00:00",
         "metric": "temperature",
         "drift_type": "data",
         "score": 1.6443094678506522,
@@ -129,15 +129,15 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517179+00:00",
+        "timestamp": "2026-12-27T23:46:23.687428+00:00",
         "metric": "rain_probability",
         "drift_type": "data",
-        "score": 1.13895401520441,
+        "score": 1.075005096582968,
         "threshold": 0.5,
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517185+00:00",
+        "timestamp": "2026-12-27T23:46:23.687433+00:00",
         "metric": "humidity",
         "drift_type": "data",
         "score": 1.2011466652022942,
@@ -145,7 +145,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517192+00:00",
+        "timestamp": "2026-12-27T23:46:23.687440+00:00",
         "metric": "temperature",
         "drift_type": "model",
         "score": 1.6267619148663806,
@@ -153,15 +153,15 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517198+00:00",
+        "timestamp": "2026-12-27T23:46:23.687445+00:00",
         "metric": "rain_probability",
         "drift_type": "model",
-        "score": 1.6644205798369105,
+        "score": 1.5679239511424625,
         "threshold": 1.25,
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517203+00:00",
+        "timestamp": "2026-12-27T23:46:23.687449+00:00",
         "metric": "uv_index",
         "drift_type": "model",
         "score": 2.1178079180276077,
@@ -169,7 +169,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-27T23:27:02.517208+00:00",
+        "timestamp": "2026-12-27T23:46:23.687453+00:00",
         "metric": "wind_direction",
         "drift_type": "model",
         "score": 1.649513591808167,
@@ -178,5 +178,5 @@
       }
     ]
   },
-  "previous_run_at": "2026-12-27T23:25:58.927871+00:00"
+  "previous_run_at": "2026-12-27T23:46:07.007702+00:00"
 }
