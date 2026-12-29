@@ -1,4 +1,4 @@
-"""Model-agnostic permutation explanations for promoted tabular estimators."""
+"""SHAP explanations for active tabular estimators."""
 from __future__ import annotations
 
 from typing import Any
@@ -8,10 +8,7 @@ import pandas as pd
 
 
 def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any], features: pd.DataFrame, target_metric: str):
-    """Return global permutation impact and local feature ablations.
-
-    The results are explicitly labelled as permutation impact, not SHAP values.
-    """
+    """Return sampled global and latest-row SHAP values for active tabular estimators."""
     if not model:
         return None, "No promoted model bundle is available. Run scripts/train.py."
     entry = model.get("models", {}).get(target_metric, {})
@@ -24,11 +21,11 @@ def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any],
         return None, "No compatible feature rows are available."
 
     frame = features.copy()
-    frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, format="mixed", errors="coerce")
     frame = frame.dropna(subset=["timestamp"]).sort_values("timestamp")
     frame = frame.loc[frame["timestamp"] <= pd.Timestamp.now(tz="UTC").floor("h")]
     if frame.empty:
-        return None, "No observed feature rows are available for explanation."
+        return None, "No source-verified historical feature rows are available for explanation."
     numeric = frame.reindex(columns=feature_cols).apply(pd.to_numeric, errors="coerce")
     numeric = numeric.replace([np.inf, -np.inf], np.nan)
     medians = numeric.median().fillna(0.0)
@@ -36,45 +33,41 @@ def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any],
     background = numeric.tail(min(168, len(numeric))).reset_index(drop=True)
     latest = numeric.iloc[[-1]].copy()
     try:
-        baseline = np.asarray(estimator.predict(background.to_numpy(dtype=float)), dtype=float).reshape(-1)
+        import shap
+
+        background_values = background.to_numpy(dtype=float)
+        explain_values = background.tail(min(24, len(background))).to_numpy(dtype=float)
+        explainer = shap.Explainer(
+            estimator.predict,
+            background_values,
+            algorithm="permutation",
+        )
+        max_evals = max(2 * len(feature_cols) + 1, 1)
+        global_shap = explainer(explain_values, max_evals=max_evals)
+        local_shap = explainer(latest.to_numpy(dtype=float), max_evals=max_evals)
+        global_values = np.asarray(global_shap.values, dtype=float)
+        local_values = np.asarray(local_shap.values, dtype=float).reshape(-1)
+        baseline_values = np.asarray(global_shap.base_values, dtype=float).reshape(-1)
         predicted = float(np.asarray(estimator.predict(latest.to_numpy(dtype=float)), dtype=float).reshape(-1)[0])
+    except ImportError:
+        return None, "SHAP is not installed in this environment. Install requirements.txt to enable explanations."
     except Exception as exc:
-        return None, f"Estimator prediction failed: {type(exc).__name__}: {exc}"
+        return None, f"SHAP explanation failed: {type(exc).__name__}: {exc}"
 
-    rng = np.random.default_rng(42)
-    global_rows: list[dict[str, Any]] = []
-    local_rows: list[dict[str, Any]] = []
-    for feature in feature_cols:
-        permuted = background.copy()
-        permuted[feature] = rng.permutation(permuted[feature].to_numpy())
-        try:
-            shuffled = np.asarray(estimator.predict(permuted.to_numpy(dtype=float)), dtype=float).reshape(-1)
-            impact = float(np.mean(np.abs(shuffled - baseline)))
-        except Exception:
-            impact = 0.0
-        global_rows.append({"feature": feature, "mean_abs_shap": impact, "permutation_impact": impact})
-        counterfactual = latest.copy()
-        counterfactual.loc[:, feature] = medians.get(feature, 0.0)
-        try:
-            ablated = float(np.asarray(estimator.predict(counterfactual.to_numpy(dtype=float)), dtype=float).reshape(-1)[0])
-            contribution = predicted - ablated
-        except Exception:
-            contribution = 0.0
-        local_rows.append({"feature": feature, "shap_value": contribution, "permutation_impact": contribution})
-
-    global_df = pd.DataFrame(global_rows).sort_values("mean_abs_shap", ascending=False).head(15).reset_index(drop=True)
-    local_df = pd.DataFrame(local_rows).sort_values("shap_value", key=lambda values: values.abs(), ascending=False).head(15).reset_index(drop=True)
+    global_df = pd.DataFrame({
+        "feature": feature_cols,
+        "mean_abs_shap": np.mean(np.abs(global_values), axis=0),
+    }).sort_values("mean_abs_shap", ascending=False).head(15).reset_index(drop=True)
+    local_df = pd.DataFrame({
+        "feature": feature_cols,
+        "shap_value": local_values,
+    }).sort_values("shap_value", key=lambda values: values.abs(), ascending=False).head(15).reset_index(drop=True)
     top_feature = str(global_df.iloc[0]["feature"]) if not global_df.empty else feature_cols[0]
-    dependence = pd.DataFrame({
-        "feature_value": background[top_feature].to_numpy(dtype=float),
-        "shap_value": baseline - float(np.mean(baseline)),
-    })
     return {
-        "method": "permutation impact (model-agnostic; not SHAP values)",
-        "base_value": float(np.mean(baseline)),
+        "method": "SHAP permutation explainer",
+        "base_value": float(np.mean(baseline_values)),
         "predicted_value": predicted,
         "top_feature": top_feature,
         "global_importance": global_df,
         "local_explanation": local_df,
-        "dependence": dependence,
     }, "ok"

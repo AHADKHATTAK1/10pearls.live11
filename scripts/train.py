@@ -20,7 +20,7 @@ from statsmodels.tsa.statespace.sarimax import SARIMAX
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR
-from src.data_pipeline import METRIC_COLUMNS
+from src.data_pipeline import METRIC_COLUMNS, TRAINING_SOURCES_BY_METRIC, source_verified_history
 from src.hopsworks_store import is_configured, register_model
 from src.sarimax_artifact import CompactSARIMAXArtifact
 from src.store import LocalStore
@@ -131,6 +131,10 @@ def _load_previous() -> dict[str, Any]:
     if not ARTIFACT_PATH.exists():
         return {}
     try:
+        metadata_path = MODELS_DIR / "model_metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if not metadata.get("training_sources"):
+            return {}
         value = joblib.load(ARTIFACT_PATH)
         return value if isinstance(value, dict) else {}
     except Exception:
@@ -139,13 +143,10 @@ def _load_previous() -> dict[str, Any]:
 
 def train() -> dict[str, Any]:
     store = LocalStore()
-    frame = store.read("weather_features")
+    frame = source_verified_history(store.read("weather_features"))
     if frame.empty:
         raise SystemExit("No features found. Run scripts/backfill.py first.")
-    frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
-    frame = frame.dropna(subset=["timestamp"]).sort_values("timestamp")
-    now = pd.Timestamp.now(tz="UTC").floor("h")
-    frame = frame.loc[frame["timestamp"] <= now].drop_duplicates("timestamp", keep="last").reset_index(drop=True)
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, format="mixed", errors="coerce")
     if len(frame) < 24 * 3:
         raise SystemExit("At least 72 observed hourly rows are needed for 24-hour training.")
 
@@ -163,14 +164,19 @@ def train() -> dict[str, Any]:
     selected_models: dict[str, dict[str, Any]] = {}
     per_metric: dict[str, dict[str, Any]] = {}
     baseline_scores: dict[str, dict[str, float | None]] = {}
+    prediction_intervals: dict[str, dict[str, Any]] = {}
+    training_sources: dict[str, list[str]] = {}
 
     for metric in METRIC_COLUMNS:
-        if metric not in frame:
+        source_column = f"{metric}_source"
+        if metric not in frame or source_column not in frame:
             continue
+        metric_sources = frame[source_column].fillna("").astype(str)
+        allowed_sources = TRAINING_SOURCES_BY_METRIC.get(metric, set())
+        source_mask = metric_sources.isin(allowed_sources)
+        training_sources[metric] = sorted(metric_sources.loc[source_mask].unique().tolist())
         series = (
-            pd.to_numeric(frame[metric], errors="coerce")
-            .interpolate(limit=6, limit_direction="forward")
-            .ffill()
+            pd.to_numeric(frame[metric], errors="coerce").where(source_mask)
             .to_numpy(dtype=float)
         )
         target_series = pd.Series(series).shift(-HORIZON).to_numpy(dtype=float)
@@ -229,21 +235,58 @@ def train() -> dict[str, Any]:
                 final_estimator = _fit_family(family, matrix, series, target_series, final_origins, len(series))
                 selected_models[metric] = {"family": family, "estimator": final_estimator}
                 per_metric[metric] = {**winner_scores, "family": family, "promoted": True, "reason": "Candidate beat the 24-hour naive baseline and current model."}
-        elif old_scores:
+        elif old_scores and old_family != "naive_baseline":
             selected_models[metric] = old_entry
             per_metric[metric] = {**old_scores, "family": old_family, "promoted": False, "reason": "Existing model retained; candidate did not beat its validation score."}
+        elif winner:
+            family, _, winner_scores = winner
+            final_estimator = _fit_family(family, matrix, series, target_series, valid_origins, len(series))
+            selected_models[metric] = {"family": family, "estimator": final_estimator}
+            per_metric[metric] = {
+                **winner_scores,
+                "family": family,
+                "promoted": False,
+                "reason": "Best trained candidate selected; it did not beat the 24-hour naive baseline.",
+            }
         else:
             selected_models[metric] = {"family": "naive_baseline", "estimator": None}
-            per_metric[metric] = {**baseline_scores[metric], "family": "naive_baseline", "promoted": False, "reason": "No candidate beat the 24-hour naive baseline."}
+            per_metric[metric] = {**baseline_scores[metric], "family": "naive_baseline", "promoted": False, "reason": "No trained candidate was available; using the 24-hour naive baseline."}
+
+        selected_family = selected_models[metric].get("family", "naive_baseline")
+        if selected_family == "naive_baseline":
+            interval_prediction = baseline
+        else:
+            selected_candidate = next((item for item in scored if item[0] == selected_family), None)
+            if selected_candidate is None:
+                interval_prediction = baseline
+                selected_family = "naive_baseline"
+            else:
+                interval_prediction = _predict(
+                    selected_family, selected_candidate[1], matrix, target_series, validation_origins
+                )
+        residuals = -_circular_errors(
+            metric, truth, np.asarray(interval_prediction, dtype=float)
+        )
+        finite_residuals = residuals[np.isfinite(residuals)]
+        if len(finite_residuals):
+            prediction_intervals[metric] = {
+                "lower_error": float(np.quantile(finite_residuals, 0.05)),
+                "upper_error": float(np.quantile(finite_residuals, 0.95)),
+                "coverage": 0.90,
+                "validation_rows": int(len(finite_residuals)),
+                "family": selected_family,
+            }
 
     if not selected_models:
-        raise SystemExit("No metric had enough valid rows to train.")
+        raise SystemExit("No metric had enough source-verified historical rows to train. Run scripts/backfill.py first.")
     overall = {
         "rmse": float(np.mean([value["rmse"] for value in per_metric.values()])),
         "mae": float(np.mean([value["mae"] for value in per_metric.values()])),
         "r2": float(np.nanmean([value["r2"] for value in per_metric.values() if value["r2"] is not None])) if any(value["r2"] is not None for value in per_metric.values()) else None,
         "nrmse": float(np.mean([value["nrmse"] for value in per_metric.values()])),
         "per_metric": per_metric,
+        "prediction_intervals": prediction_intervals,
+        "training_sources": training_sources,
         "naive_baseline": baseline_scores,
     }
     family_summary: dict[str, Any] = {}
@@ -283,6 +326,8 @@ def train() -> dict[str, Any]:
         "validation_summary": overall,
         "metrics": family_summary,
         "per_metric": per_metric,
+        "prediction_intervals": prediction_intervals,
+        "training_sources": training_sources,
         "data_baseline": {
             metric: {
                 "mean": float(pd.to_numeric(frame[metric], errors="coerce").mean()),

@@ -34,6 +34,8 @@ jobs:
           cache-dependency-path: requirements-train.txt
       - name: Install training dependencies
         run: python -m pip install -r requirements-train.txt
+      - name: Refresh source-separated historical observations
+        run: python scripts/backfill.py
       - name: Train and validate candidate models
         run: python scripts/train.py
       - name: Forecast with the promoted model

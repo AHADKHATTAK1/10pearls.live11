@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import json
+import logging
 import math
 import os
 import time
@@ -17,11 +18,12 @@ import pandas as pd
 import requests
 
 from .config import SETTINGS
-from .data_pipeline import METRIC_COLUMNS
+from .data_pipeline import METRIC_COLUMNS, add_features, source_verified_history
 from .models import load_best
 from .store import LocalStore
 
 HORIZON = 24
+LOGGER = logging.getLogger(__name__)
 
 
 class AgentState(TypedDict, total=False):
@@ -52,12 +54,7 @@ def _log_decision(store: LocalStore, agent: str, action: str, details: dict[str,
 
 
 def _normalise_features(frame: pd.DataFrame) -> pd.DataFrame:
-    result = frame.copy()
-    if "timestamp" not in result:
-        return pd.DataFrame()
-    result["timestamp"] = pd.to_datetime(result["timestamp"], utc=True, errors="coerce")
-    result = result.dropna(subset=["timestamp"]).sort_values("timestamp").drop_duplicates("timestamp", keep="last")
-    return result.reset_index(drop=True)
+    return source_verified_history(frame)
 
 
 def _bounded(metric: str, value: float) -> float:
@@ -84,9 +81,10 @@ def _future_model_predictions(
     bundle: dict[str, Any] | None,
 ) -> tuple[list[float], str]:
     values = pd.to_numeric(observed.get(metric, pd.Series(dtype=float)), errors="coerce").dropna()
+    family = "unavailable"
     if bundle and len(observed) >= 24:
         entry = bundle.get("models", {}).get(metric, {})
-        family, estimator = entry.get("family"), entry.get("estimator")
+        family, estimator = entry.get("family", "unavailable"), entry.get("estimator")
         feature_cols = bundle.get("feature_cols", [])
         try:
             if family in {"ridge", "random_forest"} and estimator is not None:
@@ -108,14 +106,15 @@ def _future_model_predictions(
                     if len(prediction) == HORIZON:
                         return [_bounded(metric, float(item)) for item in prediction], str(family)
         except Exception:
-            pass
+            LOGGER.exception("Inference failed for %s model %s; using the labeled 24-hour persistence fallback.", metric, family)
     if values.empty:
         return [float("nan")] * HORIZON, "unavailable"
     # A same-hour persistence baseline keeps the fallback transparent and stable.
     history = values.tail(HORIZON).to_numpy(dtype=float)
     if len(history) < HORIZON:
         history = np.pad(history, (HORIZON - len(history), 0), mode="edge")
-    return [_bounded(metric, float(item)) for item in history], "naive_24h"
+    fallback = f"naive_24h_fallback_after_{family}" if family != "unavailable" else "naive_24h"
+    return [_bounded(metric, float(item)) for item in history], fallback
 
 
 def _forecast_node(state: AgentState) -> dict[str, Any]:
@@ -125,35 +124,52 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
         all_features = _normalise_features(store.read("weather_features"))
     now = _now().floor("h")
     observed = all_features.loc[all_features["timestamp"] <= now].copy()
-    provider_future = all_features.loc[(all_features["timestamp"] > now) & (all_features["timestamp"] <= now + pd.Timedelta(hours=HORIZON))].copy()
-    bundle, _ = load_best()
+    inference_source = "source-verified historical inputs"
+    raw_history = source_verified_history(store.read("raw_observations"), as_of=now)
+    provider = store.read("provider_forecast_features")
+    if not raw_history.empty and not provider.empty and "timestamp" in provider:
+        provider["timestamp"] = pd.to_datetime(provider["timestamp"], utc=True, format="mixed", errors="coerce")
+        current = provider.dropna(subset=["timestamp"])
+        current = current.loc[
+            (current["timestamp"] <= now)
+            & (current["timestamp"] >= now - pd.Timedelta(hours=1))
+        ].sort_values("timestamp")
+        if not current.empty:
+            inference_history = pd.concat([raw_history, current.tail(1)], ignore_index=True)
+            observed = add_features(inference_history)
+            observed = observed.loc[observed["timestamp"] <= now].copy()
+            inference_source = "latest provider current-hour inputs (inference only)"
+    bundle, metadata = load_best()
     model_predictions: dict[str, list[float]] = {}
     model_names: dict[str, str] = {}
     for metric in METRIC_COLUMNS:
         model_predictions[metric], model_names[metric] = _future_model_predictions(metric, observed, bundle)
 
     next_hours = pd.date_range(now + pd.Timedelta(hours=1), periods=HORIZON, freq="h", tz="UTC")
-    provider_future = provider_future.set_index("timestamp") if not provider_future.empty else pd.DataFrame()
+    intervals = metadata.get("prediction_intervals", {})
     created_at = _now().isoformat()
     rows: list[dict[str, Any]] = []
     for index, timestamp in enumerate(next_hours):
         for metric in METRIC_COLUMNS:
             prediction = model_predictions[metric][index]
             family = model_names[metric]
-            if (not math.isfinite(prediction) or family == "naive_24h") and not provider_future.empty and timestamp in provider_future.index:
-                raw_value = pd.to_numeric(pd.Series([provider_future.loc[timestamp].get(metric)]), errors="coerce").iloc[0]
-                if pd.notna(raw_value):
-                    prediction, family = _bounded(metric, float(raw_value)), "open_meteo_forecast"
             if not math.isfinite(prediction):
                 values = pd.to_numeric(observed.get(metric, pd.Series(dtype=float)), errors="coerce").dropna()
                 prediction = _bounded(metric, float(values.iloc[-1])) if not values.empty else float("nan")
-                family = "last_observation_fallback"
+                family = "last_verified_history_fallback"
+            interval = intervals.get(metric, {})
+            lower = prediction + float(interval.get("lower_error", 0.0)) if math.isfinite(prediction) else float("nan")
+            upper = prediction + float(interval.get("upper_error", 0.0)) if math.isfinite(prediction) else float("nan")
             rows.append({
                 "timestamp": timestamp.isoformat(),
                 "forecast_created_at": created_at,
                 "metric": metric,
                 "forecast": prediction,
+                "lower": _bounded(metric, lower),
+                "upper": _bounded(metric, upper),
+                "interval_coverage": interval.get("coverage", 0.90),
                 "model": family,
+                "input_source": inference_source,
             })
 
     forecast_frame = pd.DataFrame(rows)
@@ -163,7 +179,8 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
         "created_at": created_at,
         "rows": len(forecast),
         "models": model_names,
-        "observations": len(observed),
+        "history_rows": len(observed),
+        "input_source": inference_source,
     })
     return {"forecast": forecast, "engine": "langgraph"}
 
@@ -263,7 +280,7 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
             json={
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": "Write a concise, factual weather news bulletin. Do not invent observations; label forecasts as forecasts. Mention alerts and practical advice."},
+                    {"role": "system", "content": "Write a concise, news-style forecast with a clear morning, afternoon, and overnight outlook. Lead with what residents should expect, then add practical advice. Do not invent observations; label all values as forecasts."},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.35,
@@ -286,26 +303,57 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
 def _deterministic_report(forecast: pd.DataFrame, alerts: list[dict[str, Any]]) -> str:
     forecast = forecast.copy()
     forecast["forecast"] = pd.to_numeric(forecast["forecast"], errors="coerce")
-    def value(metric: str, which: str = "first") -> float | None:
-        values = forecast.loc[forecast["metric"] == metric, "forecast"].dropna()
-        if values.empty:
-            return None
-        return float(values.iloc[0] if which == "first" else values.max())
-    temp, aqi = value("temperature"), value("aqi", "max")
-    rain, pop = value("precipitation_mm", "max"), value("rain_probability", "max")
-    humidity, uv = value("humidity"), value("uv_index", "max")
-    wind = value("wind_speed", "max")
-    parts = [f"The 24-hour outlook for {SETTINGS.city} points to changing local conditions."]
-    if temp is not None: parts.append(f"Temperatures are forecast near {temp:.1f} °C in the first hour.")
-    if aqi is not None: parts.append(f"Forecast US AQI peaks near {aqi:.0f}.")
-    if rain is not None or pop is not None: parts.append(f"Rainfall may reach {rain or 0:.1f} mm in an hour, with precipitation probability up to {pop or 0:.0f}%.")
-    if humidity is not None: parts.append(f"Humidity starts near {humidity:.0f}%.")
-    if uv is not None: parts.append(f"UV index may peak near {uv:.1f}.")
-    if wind is not None: parts.append(f"Winds may reach {wind:.1f} km/h.")
+    forecast["timestamp"] = pd.to_datetime(forecast["timestamp"], utc=True, format="mixed", errors="coerce")
+    local = forecast.dropna(subset=["timestamp"]).copy()
+    local["local_hour"] = local["timestamp"].dt.tz_convert(SETTINGS.timezone).dt.hour
+    periods = [
+        ("morning", 6, 12),
+        ("afternoon", 12, 18),
+        ("evening and overnight", 18, 30),
+    ]
+    outlook: list[str] = []
+    for label, start, end in periods:
+        hours = local.loc[local["local_hour"].between(start % 24, (end - 1) % 24)] if end <= 24 else local.loc[
+            (local["local_hour"] >= start) | (local["local_hour"] < end - 24)
+        ]
+        temperature = pd.to_numeric(hours.loc[hours["metric"] == "temperature", "forecast"], errors="coerce").dropna()
+        rain = pd.to_numeric(hours.loc[hours["metric"] == "rain_probability", "forecast"], errors="coerce").dropna()
+        if temperature.empty and rain.empty:
+            continue
+        parts = []
+        if not temperature.empty:
+            low, high = float(temperature.min()), float(temperature.max())
+            if round(low) == round(high):
+                parts.append(f"temperatures near {low:.0f} °C")
+            else:
+                parts.append(f"temperatures from {low:.0f} to {high:.0f} °C")
+        if not rain.empty:
+            peak_rain = float(rain.max())
+            parts.append("showers are possible" if peak_rain >= 40 else "rain chances remain low")
+        outlook.append(f"{label.capitalize()}: " + " and ".join(parts) + ".")
+    def peak(metric: str) -> float | None:
+        values = pd.to_numeric(forecast.loc[forecast["metric"] == metric, "forecast"], errors="coerce").dropna()
+        return float(values.max()) if not values.empty else None
+    aqi, uv, wind = peak("aqi"), peak("uv_index"), peak("wind_speed")
+    rain_peak = peak("rain_probability")
+    if rain_peak is None:
+        opening = f"Here is the 24-hour weather outlook for {SETTINGS.city}."
+    elif rain_peak < 40:
+        opening = f"{SETTINGS.city} is likely to stay mostly dry over the next 24 hours."
+    else:
+        opening = f"Showers may affect {SETTINGS.city} over the next 24 hours."
+    parts = [opening]
+    parts.extend(outlook)
+    if aqi is not None:
+        parts.append(f"Air quality may reach a US AQI of {aqi:.0f}.")
+    if uv is not None and uv >= 3:
+        parts.append(f"UV exposure peaks near {uv:.0f}, so shade and sun protection are sensible around midday.")
+    if wind is not None and wind >= 25:
+        parts.append(f"Winds could reach {wind:.0f} km/h.")
     if alerts:
         parts.append("Advisory: " + "; ".join(item["message"] for item in alerts[:3]))
     else:
-        parts.append("No configured hazard thresholds were crossed in this forecast window.")
+        parts.append("No configured hazard thresholds are currently crossed.")
     return " ".join(parts)
 
 
@@ -320,6 +368,7 @@ def _report_node(state: AgentState) -> dict[str, Any]:
     prompt = json.dumps({
         "city": SETTINGS.city,
         "forecast_metrics_min_max_average": compact,
+        "daypart_briefing": _deterministic_report(forecast, state.get("alerts", [])),
         "alerts": state.get("alerts", []),
         "audience_advisories": state.get("audience_advisories", {}),
         "instruction": "Create a short news-style weather report for the next 24 hours, with clear source uncertainty and useful advice.",
@@ -374,12 +423,12 @@ def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any
     if ledger.empty or not {"timestamp", "metric", "forecast"}.issubset(ledger.columns):
         return {}, 0
     actual = frame.copy()
-    actual["timestamp"] = pd.to_datetime(actual["timestamp"], utc=True, errors="coerce").dt.floor("h")
+    actual["timestamp"] = pd.to_datetime(actual["timestamp"], utc=True, format="mixed", errors="coerce").dt.floor("h")
     actual = actual.dropna(subset=["timestamp"]).drop_duplicates("timestamp", keep="last").set_index("timestamp")
-    ledger["timestamp"] = pd.to_datetime(ledger["timestamp"], utc=True, errors="coerce").dt.floor("h")
+    ledger["timestamp"] = pd.to_datetime(ledger["timestamp"], utc=True, format="mixed", errors="coerce").dt.floor("h")
     ledger["forecast"] = pd.to_numeric(ledger["forecast"], errors="coerce")
     if "forecast_created_at" in ledger:
-        ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, errors="coerce")
+        ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, format="mixed", errors="coerce")
     now = _now().floor("h")
     ledger = ledger.dropna(subset=["timestamp", "forecast"])
     ledger = ledger.loc[ledger["timestamp"] <= now]
@@ -453,6 +502,7 @@ def _drift_node(state: AgentState) -> dict[str, Any]:
         "checked_at": _now().isoformat(),
         "events_count": len(events),
         "triggered_training": bool(events),
+        "matched_forecast_target_pairs": matched_pairs,
         "matched_forecast_actual_pairs": matched_pairs,
         "data_drift": data_drift,
         "model_drift": model_drift,

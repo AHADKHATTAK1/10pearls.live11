@@ -1,24 +1,27 @@
 # AgentWeather Project Report
 
-**Submission snapshot:** 25 December 2026<br>
+**Historical validation snapshot:** 25 December 2026<br>
 **City:** Islamabad, Pakistan<br>
 **Forecast horizon:** 24 hours<br>
 **Validation data:** 2,925 hourly rows
 
+> The metrics and run counts below describe the dated experiment, not the current dashboard snapshot. Current model scores, intervals, and activity are generated from the source-verified pipeline and published dashboard data.
+
 ## Project summary
 
-AgentWeather collects and aligns weather and air-quality observations, engineers time-based and rolling features, evaluates statistical, classical-ML and deep-learning forecasters, and runs a four-node LangGraph workflow. It writes a forecast ledger, rule-based alerts, a weather bulletin and drift events. The Streamlit application runs locally; the Vercel build is a static dashboard backed by an exported JSON snapshot.
+AgentWeather collects and aligns historical weather and air-quality archive values, engineers time-based and rolling features, evaluates statistical, classical-ML and deep-learning forecasters, and runs a four-node LangGraph workflow. It writes a forecast ledger, rule-based alerts, a weather bulletin and drift events. The Streamlit application runs locally; the Vercel build is a static dashboard backed by an exported JSON snapshot.
 
 ## Data sources and preparation
 
 - **Live/future weather:** Open-Meteo Forecast API.
-- **Historical weather:** Open-Meteo Historical Forecast API. This provides historical UV and precipitation-probability values needed for target construction.
-- **Air quality:** Open-Meteo Air Quality API (`us_aqi`), requested separately and joined to weather by UTC hour.
+- **Historical weather inputs:** Open-Meteo Historical Weather reanalysis estimates for temperature, precipitation, humidity, and wind; they are not station observations.
+- **Forecast-only targets:** UV and rain probability come from the separately tagged Historical Forecast archive; validation against these targets measures archived forecast products, not observations.
+- **Air quality:** Open-Meteo Air Quality archive (`us_aqi`), requested separately and joined to weather by UTC hour.
 - **Optional sources:** OpenWeather (3-hour forecast) and AQICN (current station reading) are supported, but their keys were not configured for this local run.
-- **Observed coverage:** The local backfill contains 2,952 unique hourly timestamps. AQI, temperature, precipitation, humidity and wind each have 2,952 non-null values; rain probability and UV each have 1,586 historical values.
+- **Historical coverage:** The historical backfill contains 2,904 unique hourly timestamps, ending six days before the training run to respect reanalysis availability. Weather and AQI archive values are identified by source; UV and rain-probability coverage is separately source-tagged.
 - **Fusion:** UTC-hour alignment; optional feeds fill missing values only. AQICN can replace the nearest live AQI hour.
-- **Imputation:** Forward-only interpolation for gaps up to six hours, then forward-fill. Leading gaps are left missing. Training does not backfill from future observations.
-- **Leakage control:** The 80/20 time split purges the 24-hour target horizon between training and validation origins. The newest 24 hours are forecast-only.
+- **Imputation:** Forward-only interpolation for gaps up to six hours, then forward-fill. Leading gaps are left missing. Training does not backfill from future values.
+- **Leakage control:** Live provider forecast rows are stored separately and excluded from historical target archives/training. Source-aware training masks reject unverified rows and timestamps after the current UTC hour. The 80/20 time split purges the 24-hour target horizon between training and validation origins.
 
 ## Model selection and validation
 
@@ -54,10 +57,11 @@ Data drift compares the latest 24 hours with the historical baseline using z-shi
 
 1. Weather and AQI were separated into independent API requests and aligned by UTC timestamp.
 2. Historical archive rows lacked usable UV/rain-probability targets; backfill now uses the Historical Forecast API, which returned 1,586 rows for each field in this run.
-3. Backward filling and validation-horizon overlap were removed to reduce future-data leakage.
+3. Backward filling and validation-horizon overlap were removed; live forecast rows are kept out of observed history and training.
 4. Full SARIMAX result objects created a very large duplicate artifact; compact serialization reduced the active bundle to about 5.5 MB, and the duplicate registry staging artifact is excluded from Git.
 5. Drift-triggered training now runs in-process and completed successfully in the final run.
-6. Streamlit dataframe display normalizes nested log fields, model explanations are labelled as permutation impact (not SHAP), and the dashboard uses current Streamlit sizing arguments.
+6. Streamlit dataframe display normalizes nested log fields, the dashboard uses current Streamlit sizing arguments, and model explanations use SHAP permutation values when the declared SHAP dependency is installed.
+7. The city explorer was narrowed to the configured station so history, models, reports, alerts, and drift all refer to the same location.
 
 ## Deployment and integration status
 

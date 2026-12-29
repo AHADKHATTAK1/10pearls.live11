@@ -49,7 +49,7 @@ def sync_frame(name: str, frame: pd.DataFrame, primary_key: list[str] | None = N
     try:
         data = frame.copy()
         if event_time in data:
-            data[event_time] = pd.to_datetime(data[event_time], utc=True, errors="coerce")
+            data[event_time] = pd.to_datetime(data[event_time], utc=True, format="mixed", errors="coerce")
         keys = primary_key or ([event_time] if event_time in data else [])
         if not keys:
             raise ValueError(f"Feature group {name} requires a primary key.")

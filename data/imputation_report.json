@@ -1,13 +1,13 @@
 {
   "active_sources": [
-    "open_meteo_weather",
+    "open_meteo_forecast",
     "open_meteo_air_quality"
   ],
   "sources_used": [
-    "open_meteo_weather",
+    "open_meteo_forecast",
     "open_meteo_air_quality"
   ],
-  "fusion_strategy": "Open-Meteo weather + separate Open-Meteo AQI; optional OpenWeather fills only missing aligned values; AQICN may update the nearest live hour.",
+  "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
   "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; no backward fill. Leading gaps remain missing for model-time imputation.",
   "missing_before": {
     "aqi": {

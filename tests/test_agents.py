@@ -79,6 +79,24 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertEqual(estimator.sequence_shape, (24, 24, 2))
         self.assertEqual(prediction, list(map(float, range(24))))
 
+    def test_deterministic_weather_report_has_daypart_outlook(self):
+        times = pd.date_range("2026-12-25T00:00:00Z", periods=24, freq="h")
+        forecast = pd.DataFrame([
+            {
+                "timestamp": timestamp,
+                "metric": metric,
+                "forecast": value,
+            }
+            for timestamp in times
+            for metric, value in (("temperature", 18.0), ("rain_probability", 25.0))
+        ])
+
+        report = agents._deterministic_report(forecast, [])
+
+        self.assertIn("Morning:", report)
+        self.assertIn("Afternoon:", report)
+        self.assertIn("Evening and overnight:", report)
+
 
 if __name__ == "__main__":
     unittest.main()

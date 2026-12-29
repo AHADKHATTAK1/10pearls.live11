@@ -59,12 +59,13 @@ Run the Python regression and attention-model tests with:
 python -m unittest discover -s tests
 ```
 
-## Data sources and fusion
+## Data sources and provenance
 
-- **Weather:** Open-Meteo Forecast API for live/future hours and Historical Forecast API for backfill; the optional OpenWeather 3-hour feed fills only missing aligned values.
-- **AQI:** Open-Meteo Air Quality API (`us_aqi`) is requested separately from weather and joined by UTC hour. Optional AQICN contributes a current station reading; it does not provide the full forecast horizon.
-- **Missing values:** documented in `data/imputation_report.json`. Feature engineering uses forward-only interpolation for gaps up to six hours, then forward-fill. Leading gaps are left missing for model-time imputation; no backward fill is used.
-- **History:** `scripts/backfill.py` uses the Historical Forecast API (including historical UV and precipitation probability) plus the separate AQI endpoint, and retains the existing local dataset if the request fails.
+- **Historical weather inputs:** Open-Meteo Historical Weather reanalysis supplies estimated temperature, precipitation, humidity, and wind. Historical AQI is fetched separately from the Open-Meteo Air Quality archive and joined by UTC hour; these archive values are not represented as station observations.
+- **Forecast-only targets:** UV index and rain probability are sourced from the Historical Forecast archive and tagged per metric. These are archived forecast products, not observations. Validation scores for those metrics therefore measure forecast-archive targets; the dashboard identifies the source.
+- **Live forecasts:** the provider's future feed is written to `data/provider_forecast_features.csv`, never appended to `raw_observations.csv` or used as a training target. Training only accepts explicitly tagged historical sources and timestamps no later than the current UTC hour.
+- **Missing values:** documented in `data/imputation_report.json`. Feature engineering uses forward-only interpolation for gaps up to six hours, then forward-fill. Leading gaps are left missing; no backward fill is used. Unverified legacy rows and provider forecasts are masked from history, EDA, drift, and training.
+- **Backfill:** `scripts/backfill.py` refreshes the configured historical window, replaces overlapping legacy rows with provenance-tagged data, and excludes the six-day period not yet available from reanalysis.
 
 API keys are optional for Open-Meteo. Create keys at [OpenWeather](https://openweathermap.org/appid), [AQICN](https://aqicn.org/data-platform/token/), and [Groq](https://console.groq.com/keys). Hopsworks project and API-key setup are documented [here](https://docs.hopsworks.ai/4.2/user_guides/projects/api_key/create_api_key/).
 
@@ -72,7 +73,7 @@ Put local credentials in `.env` (never commit that file). For GitHub Actions, ad
 
 ## Training and promotion
 
-`scripts/train.py` builds 24-hour targets and performs a time-ordered 80/20 validation split. It compares Ridge, Random Forest, SARIMAX, an LSTM, and (when PyTorch is installed) a compact attention-based Transformer against a 24-hour persistence baseline. RMSE, MAE, R² and normalized RMSE are recorded by metric and family. A new per-metric estimator is promoted only if it beats the naive baseline and the previously promoted estimator on validation. Artifacts and metadata are written under `models/`.
+`scripts/train.py` builds 24-hour targets and performs a time-ordered 80/20 validation split. It compares Ridge, Random Forest, SARIMAX, an LSTM, and (when PyTorch is installed) a compact attention-based Transformer against a 24-hour persistence baseline. RMSE, MAE, R², normalized RMSE, training source, and empirical 90% validation-residual intervals are recorded by metric and family. A new per-metric estimator is promoted only if it beats the naive baseline and the previously promoted estimator on validation. Artifacts and metadata are written under `models/`.
 
 ## Agent graph and logs
 
@@ -87,13 +88,13 @@ Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forec
 
 ## Dashboards
 
-The Streamlit app includes the forecast, worldwide city explorer, report and alerts, EDA, model drivers, agent activity, and drift/health panels. Searching for a city updates the hero, metrics, chart, and hourly schedule together; city-specific history, reports, and trained-model explanations are not presented as if they belonged to that city when unavailable. Model-driver attribution uses model-agnostic permutation impact for fitted Ridge/Random Forest estimators; it is explicitly not labelled as SHAP values.
+The Streamlit app and static site provide a complete model-backed view for the single configured station (Islamabad by default). Incomplete live-only city pages were removed. Both dashboards show per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and current agent decisions. Streamlit includes SHAP permutation explanations for supported fitted models. The “Run live inference now” control regenerates predictions, alerts, the weather report, and drift checks.
 
 The Vercel static site contains `public/index.html`, styles/scripts, and the exported `public/data.json`. The root `vercel.json` selects `public` as the output directory. After the GitHub repository is connected to Vercel, pushes—including hourly snapshot commits—can trigger a Vercel deployment. No public dashboard URL exists until that external deployment is completed.
 
 ## Automation
 
-- `.github/workflows/hourly.yml`: hourly ingestion, agent run, JSON export, and generated-data commit.
+- `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, JSON export, and generated-data commit.
 - `.github/workflows/daily-training.yml`: daily validation/training, forecast refresh, report generation, export, and generated-data commit.
 - Drift-triggered training can also run inside the hourly agent workflow.
 

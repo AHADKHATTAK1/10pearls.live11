@@ -14,21 +14,67 @@ from .config import SETTINGS
 
 METRIC_COLUMNS = ["aqi", "temperature", "precipitation_mm", "rain_probability", "humidity", "uv_index", "wind_speed", "wind_direction"]
 METRIC_LABELS = {"aqi": "AQI", "temperature": "Temperature (°C)", "precipitation_mm": "Precipitation (mm)", "rain_probability": "Rain probability (%)", "humidity": "Humidity (%)", "uv_index": "UV Index", "wind_speed": "Wind speed (km/h)", "wind_direction": "Wind direction (°)"}
+TRAINING_SOURCES_BY_METRIC = {
+    "aqi": {"open_meteo_air_quality_archive", "aqicn_observation"},
+    "temperature": {"open_meteo_reanalysis"},
+    "precipitation_mm": {"open_meteo_reanalysis"},
+    "rain_probability": {"open_meteo_historical_forecast"},
+    "humidity": {"open_meteo_reanalysis"},
+    "uv_index": {"open_meteo_historical_forecast"},
+    "wind_speed": {"open_meteo_reanalysis"},
+    "wind_direction": {"open_meteo_reanalysis"},
+}
+
+
+def source_verified_history(frame: pd.DataFrame, as_of: pd.Timestamp | None = None) -> pd.DataFrame:
+    """Keep only past rows with source-verified values for each training metric."""
+    if frame.empty or "timestamp" not in frame:
+        return frame.iloc[0:0].copy()
+    result = frame.copy()
+    result["timestamp"] = pd.to_datetime(result["timestamp"], utc=True, format="mixed", errors="coerce")
+    cutoff = as_of or _utc_now().floor("h")
+    result = result.dropna(subset=["timestamp"])
+    result = result.loc[result["timestamp"] <= cutoff]
+    for metric in METRIC_COLUMNS:
+        source_column = f"{metric}_source"
+        if source_column not in result:
+            valid_source = pd.Series(False, index=result.index)
+        else:
+            valid_source = result[source_column].fillna("").astype(str).isin(
+                TRAINING_SOURCES_BY_METRIC.get(metric, set())
+            )
+        derived_columns = [column for column in result if column.startswith(f"{metric}_")]
+        if metric == "wind_direction":
+            derived_columns.extend(["wind_dir_sin", "wind_dir_cos"])
+        for column in [metric, *derived_columns]:
+            if column in result:
+                result.loc[~valid_source, column] = np.nan
+    return result.sort_values("timestamp").drop_duplicates("timestamp", keep="last").reset_index(drop=True)
+
 
 def _frame_from_open_meteo(payload: dict[str, Any]) -> pd.DataFrame:
     h = payload.get("hourly", {})
     ts = pd.to_datetime(h.get("time", []), utc=True)
+    count = len(ts)
     values = {
         "timestamp": ts,
-        "temperature": h.get("temperature_2m", []),
-        "precipitation_mm": h.get("precipitation", []),
-        "rain_probability": h.get("precipitation_probability", []),
-        "humidity": h.get("relative_humidity_2m", []),
-        "uv_index": h.get("uv_index", []),
-        "wind_speed": h.get("wind_speed_10m", []),
-        "wind_direction": h.get("wind_direction_10m", []),
+        "temperature": h.get("temperature_2m", [np.nan] * count),
+        "precipitation_mm": h.get("precipitation", [np.nan] * count),
+        "rain_probability": h.get("precipitation_probability", [np.nan] * count),
+        "humidity": h.get("relative_humidity_2m", [np.nan] * count),
+        "uv_index": h.get("uv_index", [np.nan] * count),
+        "wind_speed": h.get("wind_speed_10m", [np.nan] * count),
+        "wind_direction": h.get("wind_direction_10m", [np.nan] * count),
         "aqi": np.nan,
-        "source": "open_meteo_weather",
+        "temperature_source": "open_meteo_reanalysis",
+        "precipitation_mm_source": "open_meteo_reanalysis",
+        "rain_probability_source": "open_meteo_historical_forecast",
+        "humidity_source": "open_meteo_reanalysis",
+        "uv_index_source": "open_meteo_historical_forecast",
+        "wind_speed_source": "open_meteo_reanalysis",
+        "wind_direction_source": "open_meteo_reanalysis",
+        "aqi_source": "open_meteo_air_quality_archive",
+        "source": "open_meteo_reanalysis",
     }
     return pd.DataFrame(values)
 
@@ -50,31 +96,62 @@ def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, fore
     return pd.DataFrame({
         "timestamp": pd.to_datetime(hourly.get("time", []), utc=True),
         "aqi": hourly.get("us_aqi", []),
+        "aqi_source": "open_meteo_air_quality_forecast" if forecast else "open_meteo_air_quality_archive",
     })
 
 
 def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast: bool = False) -> pd.DataFrame:
     params: dict[str, Any] = {"latitude": SETTINGS.lat, "longitude": SETTINGS.lon, "timezone": "UTC"}
-    params["hourly"] = "temperature_2m,precipitation,precipitation_probability,relative_humidity_2m,uv_index,wind_speed_10m,wind_direction_10m"
     if forecast:
+        params["hourly"] = "temperature_2m,precipitation,precipitation_probability,relative_humidity_2m,uv_index,wind_speed_10m,wind_direction_10m"
         params["forecast_days"] = 2
+        url = "https://api.open-meteo.com/v1/forecast"
+        source = "open_meteo_forecast"
     else:
         params.update(start_date=start, end_date=end)
-        # Historical Forecast archives retain forecast-only variables such as
-        # precipitation probability and UV, which the reanalysis archive omits.
-        url = "https://historical-forecast-api.open-meteo.com/v1/forecast"
-    if forecast:
-        url = "https://api.open-meteo.com/v1/forecast"
+        # Reanalysis is observation-based; forecast-only fields come from a
+        # separately tagged historical forecast archive.
+        params["hourly"] = "temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m,wind_direction_10m"
+        url = "https://archive-api.open-meteo.com/v1/archive"
+        source = "open_meteo_reanalysis"
     response = requests.get(url, params=params, timeout=25)
     response.raise_for_status()
     weather = _frame_from_open_meteo(response.json())
+    weather["source"] = source
+    for metric in METRIC_COLUMNS:
+        if f"{metric}_source" in weather:
+            weather[f"{metric}_source"] = source
+    if not forecast:
+        historical_params = {
+            "latitude": SETTINGS.lat,
+            "longitude": SETTINGS.lon,
+            "timezone": "UTC",
+            "start_date": start,
+            "end_date": end,
+            "hourly": "precipitation_probability,uv_index",
+        }
+        historical_response = requests.get(
+            "https://historical-forecast-api.open-meteo.com/v1/forecast",
+            params=historical_params,
+            timeout=25,
+        )
+        historical_response.raise_for_status()
+        historical = _frame_from_open_meteo(historical_response.json())
+        weather = weather.drop(columns=["rain_probability", "uv_index"], errors="ignore").merge(
+            historical[["timestamp", "rain_probability", "uv_index"]],
+            on="timestamp",
+            how="left",
+        )
+        weather["rain_probability_source"] = "open_meteo_historical_forecast"
+        weather["uv_index_source"] = "open_meteo_historical_forecast"
     try:
         air = _fetch_open_meteo_aqi(start, end, forecast)
-        weather = weather.drop(columns=["aqi"], errors="ignore").merge(air, on="timestamp", how="left")
-        weather["source"] = "open_meteo_weather+open_meteo_aqi"
+        weather = weather.drop(columns=["aqi", "aqi_source"], errors="ignore").merge(air, on="timestamp", how="left")
     except requests.RequestException:
         # Weather remains usable when the separate air-quality service is down.
         pass
+    if forecast:
+        weather["source"] = "open_meteo_forecast"
     return weather
 
 
@@ -126,7 +203,12 @@ def fetch_aqicn() -> pd.DataFrame:
     data = payload["data"]
     measured = data.get("time", {}).get("s")
     timestamp = pd.to_datetime(measured, unit="s", utc=True) if measured else _utc_now()
-    return pd.DataFrame([{"timestamp": timestamp.floor("h"), "aqi": data.get("aqi"), "source": "aqicn_observation"}])
+    return pd.DataFrame([{
+        "timestamp": timestamp.floor("h"),
+        "aqi": data.get("aqi"),
+        "aqi_source": "aqicn_observation",
+        "source": "aqicn_observation",
+    }])
 
 
 def _utc_now() -> pd.Timestamp:
@@ -192,7 +274,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
     sources: list[str] = []
     try:
         raw = fetch_open_meteo(forecast=True)
-        sources.extend(["open_meteo_weather", "open_meteo_air_quality"] if raw["aqi"].notna().any() else ["open_meteo_weather"])
+        sources.extend(["open_meteo_forecast", "open_meteo_air_quality"] if raw["aqi"].notna().any() else ["open_meteo_forecast"])
     except Exception as exc:
         raw = generate_demo_history(3).tail(48)
         sources = ["demo_fallback"]
@@ -213,6 +295,8 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
             nearest = (pd.to_datetime(raw["timestamp"], utc=True) - stamp).abs().idxmin()
             if abs(pd.to_datetime(raw.loc[nearest, "timestamp"], utc=True) - stamp) <= pd.Timedelta(hours=2):
                 raw.loc[nearest, "aqi"] = pd.to_numeric(pd.Series([aqicn.iloc[0]["aqi"]]), errors="coerce").iloc[0]
+                if "aqi_source" in raw:
+                    raw.loc[nearest, "aqi_source"] = "aqicn_observation"
                 sources.append("aqicn_live_observation")
     except Exception as exc:
         errors["aqicn"] = f"{type(exc).__name__}: {exc}"
@@ -222,7 +306,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
     report = {
         "active_sources": sources,
         "sources_used": sources,
-        "fusion_strategy": "Open-Meteo weather + separate Open-Meteo AQI; optional OpenWeather fills only missing aligned values; AQICN may update the nearest live hour.",
+        "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
         "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; no backward fill. Leading gaps remain missing for model-time imputation.",
         "missing_before": before,
         "missing_after": {c: int(features[c].isna().sum()) for c in METRIC_COLUMNS},

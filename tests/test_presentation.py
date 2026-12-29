@@ -25,7 +25,7 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(table.iloc[0]["What happened"], "A model update may be needed.")
         self.assertNotIn("score", " ".join(table.iloc[0].astype(str)))
 
-    def test_monitoring_tables_hide_raw_scores_and_internal_actions(self):
+    def test_monitoring_tables_expose_scores_and_thresholds_without_internal_actions(self):
         data = drift_table({"aqi": {"score": 0.8}}, "data", 0.5)
         event = drift_event_table([{
             "timestamp": "2026-12-25T18:00:00Z",
@@ -37,8 +37,11 @@ class PresentationTests(unittest.TestCase):
         }])
 
         self.assertEqual(data.iloc[0]["Status"], "Needs attention")
-        self.assertNotIn("score", data.columns)
+        self.assertEqual(data.iloc[0]["Score"], 0.8)
+        self.assertEqual(data.iloc[0]["Threshold"], 0.5)
         self.assertEqual(event.iloc[0]["Weather measure"], "Wind speed (km/h)")
+        self.assertEqual(event.iloc[0]["Score"], 2.0)
+        self.assertEqual(event.iloc[0]["Threshold"], 1.25)
         self.assertEqual(event.iloc[0]["Next step"], "Reviewing forecast model")
         self.assertNotIn("request_training", " ".join(event.iloc[0].astype(str)))
 
@@ -56,15 +59,14 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(feature_label("temperature_lag_24h"), "Temperature (°C) · value 24 hours earlier")
         self.assertEqual(feature_label("hour_sin"), "Time of day")
 
-    def test_public_drift_export_keeps_only_readable_status(self):
+    def test_public_drift_export_includes_scores_thresholds_and_status(self):
         drift = _public_drift({
             "data_drift": {"aqi": {"score": 0.9}},
             "model_drift": {"temperature": {"ratio": 1.0}},
         })
 
-        self.assertEqual(drift["data_drift"], {"aqi": {"flagged": True}})
-        self.assertEqual(drift["model_drift"], {"temperature": {"flagged": False}})
-        self.assertNotIn("score", str(drift))
+        self.assertEqual(drift["data_drift"], {"aqi": {"score": 0.9, "threshold": 0.5, "flagged": True}})
+        self.assertEqual(drift["model_drift"], {"temperature": {"score": 1.0, "threshold": 1.25, "flagged": False}})
 
 
 if __name__ == "__main__":

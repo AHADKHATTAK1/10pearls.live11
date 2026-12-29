@@ -37,7 +37,7 @@ jobs:
       - name: Ingest and engineer features
         run: python scripts/run_feature_pipeline.py
       - name: Run forecast and agents
-        run: python scripts/run_agents.py
+        run: python scripts/run_agents.py --force-report
       - name: Export Vercel dashboard snapshot
         run: python scripts/export_static.py
       - name: Persist generated data for Vercel

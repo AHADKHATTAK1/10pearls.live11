@@ -103,13 +103,16 @@ def drift_table(
         if kind == "data":
             note = "Recent readings differ from the usual pattern." if flagged else "Recent readings look consistent."
         else:
-            note = "Forecast accuracy may have changed." if flagged else "Forecast accuracy is within its usual range."
+            note = "Forecast error is above its usual level." if flagged else "Forecast error is within its usual range."
+        score = float(details.get("score" if kind == "data" else "ratio", 0) or 0)
         rows.append({
             "Weather measure": METRIC_LABELS.get(metric, metric.replace("_", " ").title()),
             "Status": "Needs attention" if flagged else "Looking normal",
+            "Score": round(score, 3),
+            "Threshold": round(float(threshold), 3),
             "Summary": note,
         })
-    return pd.DataFrame(rows, columns=["Weather measure", "Status", "Summary"])
+    return pd.DataFrame(rows, columns=["Weather measure", "Status", "Score", "Threshold", "Summary"])
 
 
 def drift_event_table(records: list[dict[str, Any]]) -> pd.DataFrame:
@@ -129,9 +132,11 @@ def drift_event_table(records: list[dict[str, Any]]) -> pd.DataFrame:
                 if event_type == "model"
                 else "Forecast health signal"
             ),
+            "Score": round(float(record.get("score", 0) or 0), 3),
+            "Threshold": round(float(record.get("threshold", 0) or 0), 3),
             "Next step": "Reviewing forecast model" if record.get("action") == "request_training" else "Monitoring",
         })
-    return pd.DataFrame(rows, columns=["Time", "Weather measure", "What changed", "Next step"])
+    return pd.DataFrame(rows, columns=["Time", "Weather measure", "What changed", "Score", "Threshold", "Next step"])
 
 
 def training_table(records: list[dict[str, Any]], timezone: str) -> pd.DataFrame:

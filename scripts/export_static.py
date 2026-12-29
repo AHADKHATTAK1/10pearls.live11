@@ -12,7 +12,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR, ROOT, SETTINGS
-from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS
+from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS, source_verified_history
 from src.store import LocalStore
 
 
@@ -53,13 +53,21 @@ def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
         "checked_at": summary.get("checked_at"),
         "events_count": summary.get("events_count", 0),
         "triggered_training": summary.get("triggered_training", False),
-        "matched_forecast_actual_pairs": summary.get("matched_forecast_actual_pairs", 0),
+        "matched_forecast_target_pairs": summary.get("matched_forecast_target_pairs", summary.get("matched_forecast_actual_pairs", 0)),
         "data_drift": {
-            metric: {"flagged": float(values.get("score", 0) or 0) >= data_threshold}
+            metric: {
+                "score": _number(values.get("score")),
+                "threshold": data_threshold,
+                "flagged": float(values.get("score", 0) or 0) >= data_threshold,
+            }
             for metric, values in data_drift.items()
         },
         "model_drift": {
-            metric: {"flagged": float(values.get("ratio", 0) or 0) >= model_threshold}
+            metric: {
+                "score": _number(values.get("ratio")),
+                "threshold": model_threshold,
+                "flagged": float(values.get("ratio", 0) or 0) >= model_threshold,
+            }
             for metric, values in model_drift.items()
         },
     }
@@ -69,34 +77,42 @@ def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFr
     now = pd.Timestamp.now(tz="UTC").floor("h")
     ledger = store.read("forecast_ledger_rows")
     if not ledger.empty and {"timestamp", "metric", "forecast"}.issubset(ledger.columns):
-        ledger["timestamp"] = pd.to_datetime(ledger["timestamp"], utc=True, errors="coerce")
+        ledger["timestamp"] = pd.to_datetime(ledger["timestamp"], utc=True, format="mixed", errors="coerce")
         ledger["forecast"] = pd.to_numeric(ledger["forecast"], errors="coerce")
         ledger = ledger.dropna(subset=["timestamp", "forecast"])
         if "forecast_created_at" in ledger:
-            ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, errors="coerce")
+            ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, format="mixed", errors="coerce")
             newest = ledger["forecast_created_at"].max()
             if pd.notna(newest):
                 ledger = ledger.loc[ledger["forecast_created_at"] >= newest - pd.Timedelta(seconds=60)]
-        ledger = ledger.loc[(ledger["timestamp"] >= now) & (ledger["timestamp"] <= now + pd.Timedelta(hours=23))]
+        ledger = ledger.loc[(ledger["timestamp"] >= now) & (ledger["timestamp"] <= now + pd.Timedelta(hours=24))]
         if not ledger.empty:
-            return ledger.pivot_table(index="timestamp", columns="metric", values="forecast", aggfunc="last").reset_index().sort_values("timestamp"), "Forecast Ledger"
-
-    if not features.empty and "timestamp" in features:
-        features["timestamp"] = pd.to_datetime(features["timestamp"], utc=True, errors="coerce")
-        future = features.loc[(features["timestamp"] > now) & (features["timestamp"] <= now + pd.Timedelta(hours=24))]
-        if not future.empty:
-            cols = ["timestamp", *[m for m in METRIC_COLUMNS if m in future]]
-            return future[cols].drop_duplicates("timestamp", keep="last").sort_values("timestamp"), "Open-Meteo feature forecast"
+            forecast = ledger.pivot_table(index="timestamp", columns="metric", values="forecast", aggfunc="last")
+            for value_column in ("lower", "upper", "model", "input_source"):
+                if value_column in ledger:
+                    suffix = {
+                        "lower": "interval_low",
+                        "upper": "interval_high",
+                        "model": "model",
+                        "input_source": "input_source",
+                    }[value_column]
+                    values = ledger.pivot_table(index="timestamp", columns="metric", values=value_column, aggfunc="last")
+                    values.columns = [f"{metric}_{suffix}" for metric in values.columns]
+                    forecast = forecast.join(values, how="left")
+            return forecast.reset_index().sort_values("timestamp"), "Forecast Ledger"
     return pd.DataFrame(columns=["timestamp", *METRIC_COLUMNS]), "No current forecast snapshot"
 
 
 def build_snapshot() -> dict[str, object]:
     store = LocalStore()
-    features = store.read("weather_features")
-    if not features.empty and "timestamp" in features:
-        features["timestamp"] = pd.to_datetime(features["timestamp"], utc=True, errors="coerce")
-        features = features.dropna(subset=["timestamp"]).sort_values("timestamp")
+    features = source_verified_history(store.read("weather_features"))
     forecast, forecast_source = _wide_forecast(store, features)
+    input_source_columns = [column for column in forecast if column.endswith("_input_source")]
+    forecast_input_source = (
+        str(forecast[input_source_columns].stack().dropna().iloc[-1])
+        if input_source_columns and not forecast[input_source_columns].stack().dropna().empty
+        else "source-verified historical inputs"
+    )
     for metric in METRIC_COLUMNS:
         if metric not in forecast:
             forecast[metric] = np.nan
@@ -122,7 +138,11 @@ def build_snapshot() -> dict[str, object]:
 
     history: list[dict[str, object]] = []
     if not features.empty:
-        recent = features.loc[features["timestamp"] >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=14)]
+        now = pd.Timestamp.now(tz="UTC")
+        recent = features.loc[
+            (features["timestamp"] >= now - pd.Timedelta(days=14))
+            & (features["timestamp"] <= now)
+        ]
         for _, row in recent.tail(336).iterrows():
             history.append({
                 "timestamp": row["timestamp"],
@@ -131,7 +151,11 @@ def build_snapshot() -> dict[str, object]:
 
     stats: dict[str, object] = {}
     if not features.empty:
-        sample = features.loc[features["timestamp"] >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=30)]
+        now = pd.Timestamp.now(tz="UTC")
+        sample = features.loc[
+            (features["timestamp"] >= now - pd.Timedelta(days=30))
+            & (features["timestamp"] <= now)
+        ]
         for metric in METRIC_COLUMNS:
             values = pd.to_numeric(sample.get(metric, pd.Series(dtype=float)), errors="coerce").dropna()
             if not values.empty:
@@ -146,6 +170,7 @@ def build_snapshot() -> dict[str, object]:
 
     alerts_log = store.read_jsonl("alerts")
     reports = store.read_jsonl("weather_reports")
+    agent_decisions = store.read_jsonl("agent_decisions")
     agent_calls = [
         call for call in store.read_jsonl("agent_calls")
         if call.get("provider") or call.get("prompt")
@@ -159,7 +184,10 @@ def build_snapshot() -> dict[str, object]:
     metadata_path = MODELS_DIR / "model_metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.exists() else {}
     model_metrics = {
-        family: {"status": details.get("status", "available")}
+        family: {
+            "status": details.get("status", "available"),
+            "per_metric": details.get("per_metric", {}),
+        }
         for family, details in metadata.get("metrics", {}).items()
     }
     model_metrics.setdefault("attention", {"status": "pending_validation"})
@@ -171,7 +199,8 @@ def build_snapshot() -> dict[str, object]:
         "city": SETTINGS.city,
         "timezone": SETTINGS.timezone,
         "source": forecast_source,
-        "model": "Weather service forecast" if not metadata.get("artifact_path") else "Selected forecasting models",
+        "forecast_input_source": forecast_input_source,
+        "model": "Naive persistence fallback" if not metadata.get("artifact_path") else "Per-metric trained models / naive baseline",
         "metrics": metric_cards,
         "forecast": forecast.to_dict(orient="records"),
         "alerts": latest_alert.get("alerts", []),
@@ -183,16 +212,27 @@ def build_snapshot() -> dict[str, object]:
             {key: call.get(key) for key in ("timestamp", "agent", "status", "latency_ms")}
             for call in agent_calls[-80:]
         ],
+        "agent_decisions": [
+            {key: decision.get(key) for key in ("timestamp", "agent", "action", "details")}
+            for decision in agent_decisions[-80:]
+        ],
         "failed_calls": [
             {key: call.get(key) for key in ("timestamp", "agent")}
             for call in failed_calls[-40:]
         ],
         "drift": _public_drift(drift_summary),
         "drift_events": [
-            {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action")}
+            {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action", "score", "threshold")}
             for event in drift_events[-50:]
         ],
         "model_metrics": model_metrics,
+        "naive_baseline": metadata.get("validation_summary", {}).get("naive_baseline", {}),
+        "selected_models": {
+            metric: details.get("family")
+            for metric, details in metadata.get("per_metric", {}).items()
+        },
+        "training_sources": metadata.get("training_sources", {}),
+        "prediction_intervals": metadata.get("prediction_intervals", {}),
         "model_artifact_available": bool(metadata.get("artifact_path")),
     })
 
