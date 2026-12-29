@@ -44,7 +44,7 @@ store.write_json("imputation_report", {
     "active_sources": sorted(set(raw["source"].dropna().astype(str))),
     "sources_used": sorted(set(raw["source"].dropna().astype(str))),
     "fusion_strategy": "Training uses historical reanalysis estimates for weather, archived AQI values, and separately tagged historical forecast products only for UV/rain probability. Live forecast rows are excluded.",
-    "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; leading gaps remain missing.",
+    "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing.",
     "missing_after": missing,
 })
 print(f"backfill: {len(raw)} unique historical hourly timestamps, {start} through {end}")

@@ -98,5 +98,20 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertIn("Evening and overnight:", report)
 
 
+class ProviderForecastProvenanceTests(unittest.TestCase):
+    def test_demo_fallback_is_not_used_as_a_current_provider_input(self):
+        now = pd.Timestamp.now(tz="UTC").floor("h")
+        provider = pd.DataFrame({
+            "timestamp": [now, now],
+            "temperature": [99.0, 10.0],
+            "source": ["demo_fallback", "open_meteo_forecast"],
+        })
+
+        result = agents._current_provider_inputs(provider, now)
+
+        self.assertEqual(result["source"].tolist(), ["open_meteo_forecast"])
+        self.assertEqual(result["temperature"].tolist(), [10.0])
+
+
 if __name__ == "__main__":
     unittest.main()

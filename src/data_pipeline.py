@@ -252,8 +252,8 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
     for c in METRIC_COLUMNS:
         if c not in df: df[c] = np.nan
         df[c] = pd.to_numeric(df[c], errors="coerce")
-        # Forward-only filling avoids leaking later observations into earlier rows.
-        df[c] = df[c].interpolate(limit=6, limit_direction="forward").ffill()
+        # Forward-fill only; linear interpolation would use later observations.
+        df[c] = df[c].ffill()
     local = df["timestamp"].dt.tz_convert(SETTINGS.timezone)
     df["hour"], df["day"], df["month"], df["day_of_week"] = local.dt.hour, local.dt.day, local.dt.month, local.dt.dayofweek
     df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
@@ -307,7 +307,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
         "active_sources": sources,
         "sources_used": sources,
         "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
-        "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; no backward fill. Leading gaps remain missing for model-time imputation.",
+        "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing for model-time imputation.",
         "missing_before": before,
         "missing_after": {c: int(features[c].isna().sum()) for c in METRIC_COLUMNS},
         "max_gap_hours": {c: 0 for c in METRIC_COLUMNS},

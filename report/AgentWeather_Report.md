@@ -20,7 +20,7 @@ AgentWeather collects and aligns historical weather and air-quality archive valu
 - **Optional sources:** OpenWeather (3-hour forecast) and AQICN (current station reading) are supported, but their keys were not configured for this local run.
 - **Historical coverage:** The historical backfill contains 2,904 unique hourly timestamps, ending six days before the training run to respect reanalysis availability. Weather and AQI archive values are identified by source; UV and rain-probability coverage is separately source-tagged.
 - **Fusion:** UTC-hour alignment; optional feeds fill missing values only. AQICN can replace the nearest live AQI hour.
-- **Imputation:** Forward-only interpolation for gaps up to six hours, then forward-fill. Leading gaps are left missing. Training does not backfill from future values.
+- **Imputation:** Forward-fill only. Leading gaps are left missing, and later observations are never used to impute earlier values.
 - **Leakage control:** Live provider forecast rows are stored separately and excluded from historical target archives/training. Source-aware training masks reject unverified rows and timestamps after the current UTC hour. The 80/20 time split purges the 24-hour target horizon between training and validation origins.
 
 ## Model selection and validation

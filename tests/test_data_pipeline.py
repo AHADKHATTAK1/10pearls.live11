@@ -3,10 +3,21 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from src.data_pipeline import fetch_open_meteo, source_verified_history
+from src.data_pipeline import add_features, fetch_open_meteo, source_verified_history
 
 
 class DataPipelineProvenanceTests(unittest.TestCase):
+    def test_feature_imputation_does_not_use_later_values(self):
+        timestamps = pd.date_range("2026-12-10T00:00:00Z", periods=3, freq="h")
+        frame = pd.DataFrame({
+            "timestamp": timestamps,
+            "temperature": [10.0, float("nan"), 30.0],
+        })
+
+        result = add_features(frame)
+
+        self.assertEqual(result.loc[1, "temperature"], 10.0)
+
     def test_historical_weather_and_forecast_only_targets_keep_separate_sources(self):
         payloads = [
             {

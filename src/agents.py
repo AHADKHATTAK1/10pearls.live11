@@ -57,6 +57,20 @@ def _normalise_features(frame: pd.DataFrame) -> pd.DataFrame:
     return source_verified_history(frame)
 
 
+def _current_provider_inputs(provider: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
+    if provider.empty or not {"timestamp", "source"}.issubset(provider.columns):
+        return provider.iloc[0:0].copy()
+    current = provider.copy()
+    current["timestamp"] = pd.to_datetime(current["timestamp"], utc=True, format="mixed", errors="coerce")
+    current = current.dropna(subset=["timestamp"])
+    current = current.loc[
+        (current["timestamp"] <= now)
+        & (current["timestamp"] >= now - pd.Timedelta(hours=1))
+        & current["source"].fillna("").astype(str).isin({"open_meteo_forecast", "openweather_forecast"})
+    ]
+    return current.sort_values("timestamp")
+
+
 def _bounded(metric: str, value: float) -> float:
     if not math.isfinite(value):
         return value
@@ -127,13 +141,8 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
     inference_source = "source-verified historical inputs"
     raw_history = source_verified_history(store.read("raw_observations"), as_of=now)
     provider = store.read("provider_forecast_features")
-    if not raw_history.empty and not provider.empty and "timestamp" in provider:
-        provider["timestamp"] = pd.to_datetime(provider["timestamp"], utc=True, format="mixed", errors="coerce")
-        current = provider.dropna(subset=["timestamp"])
-        current = current.loc[
-            (current["timestamp"] <= now)
-            & (current["timestamp"] >= now - pd.Timedelta(hours=1))
-        ].sort_values("timestamp")
+    if not raw_history.empty:
+        current = _current_provider_inputs(provider, now)
         if not current.empty:
             inference_history = pd.concat([raw_history, current.tail(1)], ignore_index=True)
             observed = add_features(inference_history)
