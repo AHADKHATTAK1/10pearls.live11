@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T17:56:45.874156+00:00",
+  "updated_at": "2026-12-29T23:30:27.277763+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2026-12-29T17:56:45.429529+00:00",
+  "forecast_created_at": "2026-12-29T23:30:26.918537+00:00",
   "alert_count": 0,
-  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 13 to 17 \u00b0C and rain chances remain low. Afternoon: temperatures from 10 to 12 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 8 to 16 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 148. UV exposure peaks near 3, so shade and sun protection are sensible around midday. No configured hazard thresholds are currently crossed.",
+  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 9 to 16 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 17 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 6 to 12 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 148. UV exposure peaks near 3, so shade and sun protection are sensible around midday. No configured hazard thresholds are currently crossed.",
   "drift": {
-    "checked_at": "2026-12-29T17:56:45.774401+00:00",
+    "checked_at": "2026-12-29T23:30:27.275669+00:00",
     "events_count": 3,
     "triggered_training": true,
     "matched_forecast_target_pairs": 0,
@@ -71,7 +71,7 @@
     "model_drift": {},
     "events": [
       {
-        "timestamp": "2026-12-29T17:56:45.773210+00:00",
+        "timestamp": "2026-12-29T23:30:27.274135+00:00",
         "metric": "aqi",
         "drift_type": "data",
         "score": 0.7026638286671071,
@@ -79,7 +79,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-29T17:56:45.773240+00:00",
+        "timestamp": "2026-12-29T23:30:27.274168+00:00",
         "metric": "temperature",
         "drift_type": "data",
         "score": 1.2185776870618046,
@@ -87,7 +87,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-29T17:56:45.773248+00:00",
+        "timestamp": "2026-12-29T23:30:27.274193+00:00",
         "metric": "wind_direction",
         "drift_type": "data",
         "score": 0.6816415686359094,
@@ -96,5 +96,5 @@
       }
     ]
   },
-  "previous_run_at": "2026-12-29T17:56:30.740401+00:00"
+  "previous_run_at": "2026-12-29T23:30:08.279080+00:00"
 }

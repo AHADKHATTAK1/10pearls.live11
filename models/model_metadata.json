@@ -1,7 +1,7 @@
 {
   "best_model": "per_metric_champion",
   "artifact_path": "best_model.joblib",
-  "trained_at": "2026-12-29T17:56:44.464670+00:00",
+  "trained_at": "2026-12-29T23:30:25.818785+00:00",
   "feature_cols": [
     "temperature",
     "precipitation_mm",
@@ -74,25 +74,25 @@
   "rows": 2904,
   "horizon_hours": 24,
   "validation_summary": {
-    "rmse": 15.923292300905235,
-    "mae": 11.805693311418782,
-    "r2": 0.2150887432705605,
-    "nrmse": 0.23215499810449908,
+    "rmse": 15.923292300936494,
+    "mae": 11.805693311449385,
+    "r2": 0.2150887432693246,
+    "nrmse": 0.23215499810459314,
     "per_metric": {
       "aqi": {
         "rmse": 20.98933690477614,
-        "mae": 16.722186422907953,
-        "r2": 0.2912674045064707,
+        "mae": 16.72218642290795,
+        "r2": 0.2912674045064708,
         "nrmse": 0.2528835771659776,
         "family": "random_forest",
         "promoted": false,
         "reason": "Existing model retained; candidate did not improve validation nRMSE."
       },
       "temperature": {
-        "rmse": 1.6554888143797328,
-        "mae": 1.30907328568818,
-        "r2": 0.7495583346550567,
-        "nrmse": 0.0935304414903804,
+        "rmse": 1.6554888143797524,
+        "mae": 1.3090732856881995,
+        "r2": 0.7495583346550507,
+        "nrmse": 0.09353044149038149,
         "family": "ridge",
         "promoted": false,
         "reason": "Existing model retained; candidate did not beat its validation score."
@@ -112,17 +112,17 @@
         "r2": -0.21242617660213958,
         "nrmse": 0.32727368505120447,
         "family": "sarimax",
-        "promoted": true,
-        "reason": "Candidate beat the 24-hour naive baseline and current model."
+        "promoted": false,
+        "reason": "Existing model retained; candidate did not improve validation nRMSE."
       },
       "humidity": {
-        "rmse": 11.59660433253964,
-        "mae": 8.45444008852427,
-        "r2": 0.21164826573581785,
-        "nrmse": 0.22738439867724783,
+        "rmse": 11.596604332539794,
+        "mae": 8.454440088524393,
+        "r2": 0.21164826573579687,
+        "nrmse": 0.22738439867725085,
         "family": "ridge",
-        "promoted": true,
-        "reason": "Candidate beat the 24-hour naive baseline and current model."
+        "promoted": false,
+        "reason": "Existing model retained; candidate did not improve validation nRMSE."
       },
       "uv_index": {
         "rmse": 0.43739194767601697,
@@ -135,7 +135,7 @@
       },
       "wind_speed": {
         "rmse": 2.7090679397822583,
-        "mae": 2.1881131747498954,
+        "mae": 2.188113174749895,
         "r2": 0.10031109773938673,
         "nrmse": 0.30438965615530994,
         "family": "random_forest",
@@ -143,10 +143,10 @@
         "reason": "Existing model retained; candidate did not improve validation nRMSE."
       },
       "wind_direction": {
-        "rmse": 63.09642419835982,
-        "mae": 54.45335127559478,
-        "r2": -0.2447733688789222,
-        "nrmse": 0.18893973408701847,
+        "rmse": 63.096424198609725,
+        "mae": 54.45335127583945,
+        "r2": -0.24477336888878254,
+        "nrmse": 0.18893973408776682,
         "family": "sarimax",
         "promoted": false,
         "reason": "Existing model retained; candidate did not improve validation nRMSE."
@@ -154,21 +154,21 @@
     },
     "prediction_intervals": {
       "aqi": {
-        "lower_error": -33.63132389911909,
+        "lower_error": -33.63132389911906,
         "upper_error": 29.039022982804234,
         "coverage": 0.9,
         "validation_rows": 572,
         "family": "random_forest"
       },
       "temperature": {
-        "lower_error": -2.8344083154125537,
-        "upper_error": 2.439741296933002,
+        "lower_error": -2.834408315412561,
+        "upper_error": 2.4397412969329935,
         "coverage": 0.9,
         "validation_rows": 572,
         "family": "ridge"
       },
       "precipitation_mm": {
-        "lower_error": -3.776091905089228e-276,
+        "lower_error": -2.3382066e-316,
         "upper_error": 0.2,
         "coverage": 0.9,
         "validation_rows": 572,
@@ -182,14 +182,14 @@
         "family": "sarimax"
       },
       "humidity": {
-        "lower_error": -14.38857369256169,
-        "upper_error": 19.612111255520585,
+        "lower_error": -14.388573692560989,
+        "upper_error": 19.612111255522187,
         "coverage": 0.9,
         "validation_rows": 572,
         "family": "ridge"
       },
       "uv_index": {
-        "lower_error": -0.6501573008040934,
+        "lower_error": -0.6501573008040933,
         "upper_error": 0.35121666666666596,
         "coverage": 0.9,
         "validation_rows": 572,
@@ -197,14 +197,14 @@
       },
       "wind_speed": {
         "lower_error": -3.919613866788866,
-        "upper_error": 4.5997570416307525,
+        "upper_error": 4.599757041630752,
         "coverage": 0.9,
         "validation_rows": 572,
         "family": "random_forest"
       },
       "wind_direction": {
         "lower_error": -91.35,
-        "upper_error": 100.99787434078908,
+        "upper_error": 100.99787434078539,
         "coverage": 0.9,
         "validation_rows": 572,
         "family": "sarimax"
@@ -290,90 +290,90 @@
   "metrics": {
     "ridge": {
       "status": "available",
-      "rmse": 23.70399278018431,
-      "mae": 20.133547504405,
-      "r2": -0.3576127122523308,
-      "nrmse": 0.2830410599480653,
+      "rmse": 23.70399278018428,
+      "mae": 20.133547504404934,
+      "r2": -0.3576127122523027,
+      "nrmse": 0.2830410599480607,
       "per_metric": {
         "aqi": {
-          "rmse": 23.941911917562244,
-          "mae": 17.842603432191186,
-          "r2": 0.07784775641157338,
-          "nrmse": 0.28845677009111137
+          "rmse": 23.9419119175622,
+          "mae": 17.84260343219118,
+          "r2": 0.07784775641157682,
+          "nrmse": 0.28845677009111087
         },
         "temperature": {
-          "rmse": 1.6554888143797328,
-          "mae": 1.30907328568818,
-          "r2": 0.7495583346550567,
-          "nrmse": 0.0935304414903804
+          "rmse": 1.6554888143797524,
+          "mae": 1.3090732856881995,
+          "r2": 0.7495583346550507,
+          "nrmse": 0.09353044149038149
         },
         "precipitation_mm": {
-          "rmse": 0.47430267444412916,
-          "mae": 0.26963253848091595,
-          "r2": -0.4934386488459872,
-          "nrmse": 0.47430267444412916
+          "rmse": 0.4743026744440979,
+          "mae": 0.26963253848086605,
+          "r2": -0.49343864884579025,
+          "nrmse": 0.4743026744440979
         },
         "rain_probability": {
-          "rmse": 33.801305375103205,
-          "mae": 24.832268347901234,
-          "r2": -0.9711970416344797,
-          "nrmse": 0.41730006635929884
+          "rmse": 33.80130537510151,
+          "mae": 24.83226834789925,
+          "r2": -0.9711970416342819,
+          "nrmse": 0.41730006635927785
         },
         "humidity": {
-          "rmse": 11.59660433253964,
-          "mae": 8.45444008852427,
-          "r2": 0.21164826573581785,
-          "nrmse": 0.22738439867724783
+          "rmse": 11.596604332539794,
+          "mae": 8.454440088524393,
+          "r2": 0.21164826573579687,
+          "nrmse": 0.22738439867725085
         },
         "uv_index": {
-          "rmse": 0.4745086018576601,
-          "mae": 0.212590759205551,
-          "r2": 0.8231049528639299,
-          "nrmse": 0.07592137629722562
+          "rmse": 0.47450860185765975,
+          "mae": 0.2125907592055534,
+          "r2": 0.8231049528639302,
+          "nrmse": 0.07592137629722556
         },
         "wind_speed": {
-          "rmse": 3.0633289924994522,
-          "mae": 2.420375315411251,
-          "r2": -0.1503761060242932,
-          "nrmse": 0.3441942688201632
+          "rmse": 3.0633289924995246,
+          "mae": 2.4203753154113157,
+          "r2": -0.1503761060243476,
+          "nrmse": 0.3441942688201713
         },
         "wind_direction": {
-          "rmse": 114.62449153308843,
-          "mae": 105.72739626783743,
-          "r2": -3.1080492111802647,
-          "nrmse": 0.3432384834049661
+          "rmse": 114.6244915330897,
+          "mae": 105.7273962678387,
+          "r2": -3.108049211180356,
+          "nrmse": 0.34323848340496993
         }
       }
     },
     "random_forest": {
       "status": "available",
       "rmse": 22.33178999467991,
-      "mae": 19.286294803562356,
-      "r2": -0.5066574098860442,
+      "mae": 19.286294803562352,
+      "r2": -0.5066574098860444,
       "nrmse": 0.30779571267471617,
       "per_metric": {
         "aqi": {
           "rmse": 20.98933690477614,
-          "mae": 16.722186422907953,
-          "r2": 0.2912674045064707,
+          "mae": 16.72218642290795,
+          "r2": 0.2912674045064708,
           "nrmse": 0.2528835771659776
         },
         "temperature": {
           "rmse": 2.463156889532634,
           "mae": 1.9122202914593027,
-          "r2": 0.4455808388858301,
+          "r2": 0.4455808388858302,
           "nrmse": 0.1391614061882844
         },
         "precipitation_mm": {
           "rmse": 0.7037146975949399,
           "mae": 0.4583459053544037,
-          "r2": -2.2875281681358284,
+          "r2": -2.287528168135829,
           "nrmse": 0.7037146975949399
         },
         "rain_probability": {
           "rmse": 36.9746297981713,
           "mae": 31.798740712047945,
-          "r2": -1.3586894372721772,
+          "r2": -1.3586894372721767,
           "nrmse": 0.45647691108853455
         },
         "humidity": {
@@ -390,36 +390,36 @@
         },
         "wind_speed": {
           "rmse": 2.7090679397822583,
-          "mae": 2.1881131747498954,
+          "mae": 2.188113174749895,
           "r2": 0.10031109773938673,
           "nrmse": 0.30438965615530994
         },
         "wind_direction": {
           "rmse": 102.74427378362317,
           "mae": 92.35106107232332,
-          "r2": -2.3006239504489487,
+          "r2": -2.3006239504489496,
           "nrmse": 0.30766364361019066
         }
       }
     },
     "sarimax": {
       "status": "available",
-      "rmse": 31.691240898752074,
-      "mae": 26.72733310707986,
-      "r2": -5.058247550398326,
-      "nrmse": 0.5481795556230646,
+      "rmse": 31.69124091498522,
+      "mae": 26.727333121911947,
+      "r2": -5.058247528173776,
+      "nrmse": 0.5481795549875563,
       "per_metric": {
         "aqi": {
-          "rmse": 88.89591351316255,
-          "mae": 79.17762448050594,
-          "r2": -11.713015140909159,
-          "nrmse": 1.0710351025682237
+          "rmse": 88.89591386401634,
+          "mae": 79.17762486059361,
+          "r2": -11.713015241260436,
+          "nrmse": 1.0710351067953776
         },
         "temperature": {
-          "rmse": 8.843734206164731,
-          "mae": 8.110469503098049,
-          "r2": -6.1470273627929215,
-          "nrmse": 0.49964600034828993
+          "rmse": 8.843734071275243,
+          "mae": 8.110469341626311,
+          "r2": -6.147027144772156,
+          "nrmse": 0.4996459927274149
         },
         "precipitation_mm": {
           "rmse": 0.39285578058069137,
@@ -434,28 +434,28 @@
           "nrmse": 0.32727368505120447
         },
         "humidity": {
-          "rmse": 59.41270644174331,
-          "mae": 55.55901255555664,
-          "r2": -19.692693299547535,
-          "nrmse": 1.1649550282694767
+          "rmse": 59.41270635537466,
+          "mae": 55.55901245530663,
+          "r2": -19.69269323938532,
+          "nrmse": 1.1649550265759736
         },
         "uv_index": {
-          "rmse": 0.5032602699307123,
-          "mae": 0.23516003573371802,
-          "r2": 0.8010184606289255,
-          "nrmse": 0.08052164318891396
+          "rmse": 0.5032602699350196,
+          "mae": 0.235160035736363,
+          "r2": 0.8010184606255194,
+          "nrmse": 0.08052164318960314
         },
         "wind_speed": {
-          "rmse": 5.875864290927223,
-          "mae": 5.126053999156762,
-          "r2": -3.2324913927079555,
-          "nrmse": 0.6602094708906991
+          "rmse": 5.875864290942524,
+          "mae": 5.1260539992002006,
+          "r2": -3.232491392729999,
+          "nrmse": 0.6602094708924184
         },
         "wind_direction": {
-          "rmse": 63.09642419835982,
-          "mae": 54.45335127559478,
-          "r2": -0.2447733688789222,
-          "nrmse": 0.18893973408701847
+          "rmse": 63.096424198609725,
+          "mae": 54.45335127583945,
+          "r2": -0.24477336888878254,
+          "nrmse": 0.18893973408776682
         }
       }
     },
@@ -479,18 +479,18 @@
   "per_metric": {
     "aqi": {
       "rmse": 20.98933690477614,
-      "mae": 16.722186422907953,
-      "r2": 0.2912674045064707,
+      "mae": 16.72218642290795,
+      "r2": 0.2912674045064708,
       "nrmse": 0.2528835771659776,
       "family": "random_forest",
       "promoted": false,
       "reason": "Existing model retained; candidate did not improve validation nRMSE."
     },
     "temperature": {
-      "rmse": 1.6554888143797328,
-      "mae": 1.30907328568818,
-      "r2": 0.7495583346550567,
-      "nrmse": 0.0935304414903804,
+      "rmse": 1.6554888143797524,
+      "mae": 1.3090732856881995,
+      "r2": 0.7495583346550507,
+      "nrmse": 0.09353044149038149,
       "family": "ridge",
       "promoted": false,
       "reason": "Existing model retained; candidate did not beat its validation score."
@@ -510,17 +510,17 @@
       "r2": -0.21242617660213958,
       "nrmse": 0.32727368505120447,
       "family": "sarimax",
-      "promoted": true,
-      "reason": "Candidate beat the 24-hour naive baseline and current model."
+      "promoted": false,
+      "reason": "Existing model retained; candidate did not improve validation nRMSE."
     },
     "humidity": {
-      "rmse": 11.59660433253964,
-      "mae": 8.45444008852427,
-      "r2": 0.21164826573581785,
-      "nrmse": 0.22738439867724783,
+      "rmse": 11.596604332539794,
+      "mae": 8.454440088524393,
+      "r2": 0.21164826573579687,
+      "nrmse": 0.22738439867725085,
       "family": "ridge",
-      "promoted": true,
-      "reason": "Candidate beat the 24-hour naive baseline and current model."
+      "promoted": false,
+      "reason": "Existing model retained; candidate did not improve validation nRMSE."
     },
     "uv_index": {
       "rmse": 0.43739194767601697,
@@ -533,7 +533,7 @@
     },
     "wind_speed": {
       "rmse": 2.7090679397822583,
-      "mae": 2.1881131747498954,
+      "mae": 2.188113174749895,
       "r2": 0.10031109773938673,
       "nrmse": 0.30438965615530994,
       "family": "random_forest",
@@ -541,10 +541,10 @@
       "reason": "Existing model retained; candidate did not improve validation nRMSE."
     },
     "wind_direction": {
-      "rmse": 63.09642419835982,
-      "mae": 54.45335127559478,
-      "r2": -0.2447733688789222,
-      "nrmse": 0.18893973408701847,
+      "rmse": 63.096424198609725,
+      "mae": 54.45335127583945,
+      "r2": -0.24477336888878254,
+      "nrmse": 0.18893973408776682,
       "family": "sarimax",
       "promoted": false,
       "reason": "Existing model retained; candidate did not improve validation nRMSE."
@@ -552,21 +552,21 @@
   },
   "prediction_intervals": {
     "aqi": {
-      "lower_error": -33.63132389911909,
+      "lower_error": -33.63132389911906,
       "upper_error": 29.039022982804234,
       "coverage": 0.9,
       "validation_rows": 572,
       "family": "random_forest"
     },
     "temperature": {
-      "lower_error": -2.8344083154125537,
-      "upper_error": 2.439741296933002,
+      "lower_error": -2.834408315412561,
+      "upper_error": 2.4397412969329935,
       "coverage": 0.9,
       "validation_rows": 572,
       "family": "ridge"
     },
     "precipitation_mm": {
-      "lower_error": -3.776091905089228e-276,
+      "lower_error": -2.3382066e-316,
       "upper_error": 0.2,
       "coverage": 0.9,
       "validation_rows": 572,
@@ -580,14 +580,14 @@
       "family": "sarimax"
     },
     "humidity": {
-      "lower_error": -14.38857369256169,
-      "upper_error": 19.612111255520585,
+      "lower_error": -14.388573692560989,
+      "upper_error": 19.612111255522187,
       "coverage": 0.9,
       "validation_rows": 572,
       "family": "ridge"
     },
     "uv_index": {
-      "lower_error": -0.6501573008040934,
+      "lower_error": -0.6501573008040933,
       "upper_error": 0.35121666666666596,
       "coverage": 0.9,
       "validation_rows": 572,
@@ -595,14 +595,14 @@
     },
     "wind_speed": {
       "lower_error": -3.919613866788866,
-      "upper_error": 4.5997570416307525,
+      "upper_error": 4.599757041630752,
       "coverage": 0.9,
       "validation_rows": 572,
       "family": "random_forest"
     },
     "wind_direction": {
       "lower_error": -91.35,
-      "upper_error": 100.99787434078908,
+      "upper_error": 100.99787434078539,
       "coverage": 0.9,
       "validation_rows": 572,
       "family": "sarimax"
