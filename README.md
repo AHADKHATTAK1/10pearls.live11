@@ -88,17 +88,20 @@ Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forec
 
 ## Dashboards
 
-The Streamlit app and static site provide a complete model-backed view for the single configured station (Islamabad by default). Incomplete live-only city pages were removed. Both dashboards show per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and current agent decisions. Streamlit includes SHAP permutation explanations for supported fitted models. The “Run live inference now” control regenerates predictions, alerts, the weather report, and drift checks.
+The Streamlit app provides the model-backed view for the single configured station (Islamabad by default). The Vercel static dashboard also supports live provider forecasts for cities worldwide; those views do not have Islamabad's trained models, historical analytics, agent alerts, or drift monitoring. The Islamabad view shows per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and current agent decisions. Streamlit includes SHAP permutation explanations for supported fitted models. The “Run live inference now” control regenerates predictions, alerts, the weather report, and drift checks.
 
-The Vercel static site contains `public/index.html`, styles/scripts, and the exported `public/data.json`. The root `vercel.json` selects `public` as the output directory. After the GitHub repository is connected to Vercel, pushes—including hourly snapshot commits—can trigger a Vercel deployment. No public dashboard URL exists until that external deployment is completed.
+The Vercel static site contains `public/index.html`, styles/scripts, and the exported Islamabad `public/data.json` snapshot. City search uses Open-Meteo's public geocoding, weather, and air-quality APIs from the browser. The root `vercel.json` selects `public` as the output directory. The Vercel site is `https://10pearlslive11.vercel.app`; pushes—including hourly snapshot commits—can trigger redeployments when the repository is connected. Vercel does not host the persistent Streamlit server.
 
 ## Automation
 
 - `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, JSON export, and generated-data commit.
 - `.github/workflows/daily-training.yml`: daily validation/training, forecast refresh, report generation, export, and generated-data commit.
+- `.github/workflows/tests.yml`: Python compilation and unit tests on pushes to `main` and pull requests.
 - Drift-triggered training can also run inside the hourly agent workflow.
 
 GitHub Actions needs repository `contents: write` permission. Vercel’s Output Directory should remain `public`.
+
+The local forecast ledger keeps the latest 120 days, matching the default historical backfill window. The static dashboard only exports the current 24-hour forecast snapshot.
 
 ## Project report
 

@@ -61,13 +61,12 @@ Data drift compares the latest 24 hours with the historical baseline using z-shi
 4. Full SARIMAX result objects created a very large duplicate artifact; compact serialization reduced the active bundle to about 5.5 MB, and the duplicate registry staging artifact is excluded from Git.
 5. Drift-triggered training now runs in-process and completed successfully in the final run.
 6. Streamlit dataframe display normalizes nested log fields, the dashboard uses current Streamlit sizing arguments, and model explanations use SHAP permutation values when the declared SHAP dependency is installed.
-7. The city explorer was narrowed to the configured station so history, models, reports, alerts, and drift all refer to the same location.
+7. The model-backed experience remains scoped to the configured station; the Vercel dashboard can also show worldwide provider-only live forecasts without claiming per-city training or monitoring.
 
 ## Deployment and integration status
 
 - **Local Streamlit:** `http://127.0.0.1:8501`
 - **Local static/Vercel preview:** `http://127.0.0.1:8502`
-- **Vercel:** `vercel.json` selects `public/`; `public/data.json` contains the latest 24-hour snapshot. Vercel serves the static dashboard, not the persistent Streamlit process. A public URL requires importing the GitHub repository into Vercel.
+- **Vercel:** `vercel.json` selects `public/`; `public/data.json` contains the Islamabad 24-hour snapshot. The static dashboard supports live worldwide city forecasts through Open-Meteo. Vercel serves the static dashboard, not the persistent Streamlit process. Public URL: `https://10pearlslive11.vercel.app`.
 - **GitHub Actions:** Hourly ingestion/agent/export and daily training workflows are included. Add repository secrets `OPENWEATHER_API_KEY`, `AQICN_API_KEY`, `GROQ_API_KEY`, `HOPSWORKS_API_KEY`; add variables `GROQ_MODEL` and `HOPSWORKS_PROJECT`. Open-Meteo does not need a key for this use.
 - **Hopsworks:** Not connected in this run (`hopsworks_registered=false`) because project credentials were not configured. Local persistence remained active.
-- **Public deployment:** No public Vercel URL is assigned in this report snapshot.

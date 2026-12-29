@@ -3,6 +3,9 @@ import json
 import pandas as pd
 from .config import DATA_DIR
 
+FORECAST_LEDGER_RETENTION_DAYS = 120
+
+
 class LocalStore:
     def __init__(self, root: Path = DATA_DIR):
         self.root = Path(root)
@@ -28,7 +31,13 @@ class LocalStore:
                 sync_frame(name, frame)
             except Exception:
                 pass
-    def append(self, name, frame): self.write(name, pd.concat([self.read(name), frame], ignore_index=True))
+    def append(self, name, frame):
+        combined = pd.concat([self.read(name), frame], ignore_index=True)
+        if name == "forecast_ledger_rows" and "timestamp" in combined:
+            timestamps = pd.to_datetime(combined["timestamp"], utc=True, format="mixed", errors="coerce")
+            cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=FORECAST_LEDGER_RETENTION_DAYS)
+            combined = combined.loc[timestamps.isna() | (timestamps >= cutoff)].reset_index(drop=True)
+        self.write(name, combined)
     def read_json(self, name):
         path = self._json(name)
         if not path.exists(): return {}
