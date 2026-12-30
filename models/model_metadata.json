@@ -1,7 +1,7 @@
 {
   "best_model": "per_metric_champion",
   "artifact_path": "best_model.joblib",
-  "trained_at": "2026-12-30T14:19:10.032444+00:00",
+  "trained_at": "2026-12-30T21:17:31.712445+00:00",
   "feature_cols": [
     "temperature",
     "precipitation_mm",
@@ -75,7 +75,7 @@
   "horizon_hours": 24,
   "validation_summary": {
     "rmse": 15.930642221792986,
-    "mae": 11.884049359302049,
+    "mae": 11.884049359302047,
     "r2": 0.19765868867367054,
     "nrmse": 0.23287325467208397,
     "per_metric": {
@@ -117,7 +117,7 @@
       },
       "humidity": {
         "rmse": 11.599123540191504,
-        "mae": 8.74610116323992,
+        "mae": 8.746101163239919,
         "r2": 0.22132380467384738,
         "nrmse": 0.22743379490571577,
         "family": "random_forest",
@@ -135,7 +135,7 @@
       },
       "wind_speed": {
         "rmse": 2.722851154831052,
-        "mae": 2.191033366116223,
+        "mae": 2.1910333661162236,
         "r2": 0.07734780285715759,
         "nrmse": 0.30593833200348897,
         "family": "random_forest",
@@ -182,15 +182,15 @@
         "family": "sarimax"
       },
       "humidity": {
-        "lower_error": -14.870039242999601,
+        "lower_error": -14.8700392429996,
         "upper_error": 21.048608072525816,
         "coverage": 0.9,
         "validation_rows": 577,
         "family": "random_forest"
       },
       "uv_index": {
-        "lower_error": -0.6233957671957673,
-        "upper_error": 0.37806983525733306,
+        "lower_error": -0.6233957671957671,
+        "upper_error": 0.378069835257333,
         "coverage": 0.9,
         "validation_rows": 577,
         "family": "random_forest"
@@ -359,10 +359,10 @@
           "nrmse": 0.2627786008267981
         },
         "temperature": {
-          "rmse": 2.4542633103388685,
+          "rmse": 2.454263310338868,
           "mae": 1.9237892068751195,
-          "r2": 0.41164314398034674,
-          "nrmse": 0.13865894408694174
+          "r2": 0.41164314398034696,
+          "nrmse": 0.1386589440869417
         },
         "precipitation_mm": {
           "rmse": 0.7371823778793192,
@@ -378,7 +378,7 @@
         },
         "humidity": {
           "rmse": 11.599123540191504,
-          "mae": 8.74610116323992,
+          "mae": 8.746101163239919,
           "r2": 0.22132380467384738,
           "nrmse": 0.22743379490571577
         },
@@ -390,7 +390,7 @@
         },
         "wind_speed": {
           "rmse": 2.722851154831052,
-          "mae": 2.191033366116223,
+          "mae": 2.1910333661162236,
           "r2": 0.07734780285715759,
           "nrmse": 0.30593833200348897
         },
@@ -515,7 +515,7 @@
     },
     "humidity": {
       "rmse": 11.599123540191504,
-      "mae": 8.74610116323992,
+      "mae": 8.746101163239919,
       "r2": 0.22132380467384738,
       "nrmse": 0.22743379490571577,
       "family": "random_forest",
@@ -533,7 +533,7 @@
     },
     "wind_speed": {
       "rmse": 2.722851154831052,
-      "mae": 2.191033366116223,
+      "mae": 2.1910333661162236,
       "r2": 0.07734780285715759,
       "nrmse": 0.30593833200348897,
       "family": "random_forest",
@@ -580,15 +580,15 @@
       "family": "sarimax"
     },
     "humidity": {
-      "lower_error": -14.870039242999601,
+      "lower_error": -14.8700392429996,
       "upper_error": 21.048608072525816,
       "coverage": 0.9,
       "validation_rows": 577,
       "family": "random_forest"
     },
     "uv_index": {
-      "lower_error": -0.6233957671957673,
-      "upper_error": 0.37806983525733306,
+      "lower_error": -0.6233957671957671,
+      "upper_error": 0.378069835257333,
       "coverage": 0.9,
       "validation_rows": 577,
       "family": "random_forest"
