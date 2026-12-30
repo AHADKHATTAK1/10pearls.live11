@@ -1,48 +1,12 @@
 {
   "active_sources": [
-    "open_meteo_forecast",
-    "open_meteo_air_quality"
+    "open_meteo_reanalysis"
   ],
   "sources_used": [
-    "open_meteo_forecast",
-    "open_meteo_air_quality"
+    "open_meteo_reanalysis"
   ],
-  "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
-  "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing for model-time imputation.",
-  "missing_before": {
-    "aqi": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "temperature": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "precipitation_mm": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "rain_probability": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "humidity": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "uv_index": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "wind_speed": {
-      "count": 0,
-      "pct": 0.0
-    },
-    "wind_direction": {
-      "count": 0,
-      "pct": 0.0
-    }
-  },
+  "fusion_strategy": "Training uses historical reanalysis estimates for weather, archived AQI values, and separately tagged historical forecast products only for UV/rain probability. Live forecast rows are excluded.",
+  "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing.",
   "missing_after": {
     "aqi": 0,
     "temperature": 0,
@@ -52,16 +16,5 @@
     "uv_index": 0,
     "wind_speed": 0,
     "wind_direction": 0
-  },
-  "max_gap_hours": {
-    "aqi": 0,
-    "temperature": 0,
-    "precipitation_mm": 0,
-    "rain_probability": 0,
-    "humidity": 0,
-    "uv_index": 0,
-    "wind_speed": 0,
-    "wind_direction": 0
-  },
-  "source_errors": {}
+  }
 }

@@ -1,100 +1,100 @@
 {
-  "updated_at": "2026-12-29T23:30:27.277763+00:00",
+  "updated_at": "2026-12-30T01:03:05.420790+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2026-12-29T23:30:26.918537+00:00",
-  "alert_count": 0,
-  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 9 to 16 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 17 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 6 to 12 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 148. UV exposure peaks near 3, so shade and sun protection are sensible around midday. No configured hazard thresholds are currently crossed.",
+  "forecast_created_at": "2026-12-30T01:03:05.063511+00:00",
+  "alert_count": 1,
+  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 6 to 13 \u00b0C and rain chances remain low. Afternoon: temperatures from 14 to 17 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 9 to 14 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 153. UV exposure peaks near 3, so shade and sun protection are sensible around midday. Advisory: US AQI reaches 153; sensitive groups should limit prolonged outdoor exertion.",
   "drift": {
-    "checked_at": "2026-12-29T23:30:27.275669+00:00",
+    "checked_at": "2026-12-30T01:03:05.418924+00:00",
     "events_count": 3,
     "triggered_training": true,
     "matched_forecast_target_pairs": 0,
     "matched_forecast_actual_pairs": 0,
     "data_drift": {
       "aqi": {
-        "z_shift": 0.7026638286671071,
-        "ks_stat": 0.40694444444444444,
-        "train_mean": 123.83643250688705,
-        "live_mean": 143.70833333333334,
-        "score": 0.7026638286671071
+        "z_shift": 1.2448684090366333,
+        "ks_stat": 0.6333333333333333,
+        "train_mean": 124.12807377049181,
+        "live_mean": 159.41666666666666,
+        "score": 1.2448684090366333
       },
       "temperature": {
-        "z_shift": -1.2185776870618046,
-        "ks_stat": 0.22638888888888886,
-        "train_mean": 20.48340220385675,
-        "live_mean": 12.412500000000001,
-        "score": 1.2185776870618046
+        "z_shift": -1.211493683734149,
+        "ks_stat": 0.18333333333333332,
+        "train_mean": 20.416905737704916,
+        "live_mean": 12.370833333333332,
+        "score": 1.211493683734149
       },
       "precipitation_mm": {
-        "z_shift": -0.1617731251070354,
+        "z_shift": -0.16109170060213077,
         "ks_stat": 0.06805555555555554,
-        "train_mean": 0.0747245179063361,
+        "train_mean": 0.0741120218579235,
         "live_mean": 0.0,
-        "score": 0.1617731251070354
+        "score": 0.16109170060213077
       },
       "rain_probability": {
-        "z_shift": -0.46419814373213075,
-        "ks_stat": 0.18055555555555558,
-        "train_mean": 12.742768595041323,
-        "live_mean": 1.0833333333333333,
-        "score": 0.46419814373213075
+        "z_shift": -0.42889131374336537,
+        "ks_stat": 0.15694444444444444,
+        "train_mean": 12.654030054644808,
+        "live_mean": 1.9166666666666667,
+        "score": 0.42889131374336537
       },
       "humidity": {
-        "z_shift": 0.2127888309175525,
-        "ks_stat": 0.2277777777777778,
-        "train_mean": 66.60847107438016,
-        "live_mean": 69.70833333333333,
-        "score": 0.2277777777777778
+        "z_shift": 0.10899953731269428,
+        "ks_stat": 0.14166666666666672,
+        "train_mean": 66.62158469945355,
+        "live_mean": 68.20833333333333,
+        "score": 0.14166666666666672
       },
       "uv_index": {
-        "z_shift": -0.30238617109009475,
-        "ks_stat": 0.056944444444444464,
-        "train_mean": 1.356783746556474,
-        "live_mean": 0.7354166666666667,
-        "score": 0.30238617109009475
+        "z_shift": -0.3077247116274073,
+        "ks_stat": 0.0805555555555556,
+        "train_mean": 1.3515710382513662,
+        "live_mean": 0.7208333333333333,
+        "score": 0.3077247116274073
       },
       "wind_speed": {
-        "z_shift": -0.31603376709676706,
-        "ks_stat": 0.30000000000000004,
-        "train_mean": 5.020902203856749,
-        "live_mean": 4.129166666666666,
-        "score": 0.31603376709676706
+        "z_shift": -0.13639607179930918,
+        "ks_stat": 0.12361111111111112,
+        "train_mean": 5.017725409836065,
+        "live_mean": 4.633333333333334,
+        "score": 0.13639607179930918
       },
       "wind_direction": {
-        "z_shift": 0.6816415686359094,
+        "z_shift": 0.6841621870811111,
         "ks_stat": 0.2777777777777778,
-        "train_mean": 212.94387052341597,
-        "live_mean": 295.875,
-        "score": 0.6816415686359094
+        "train_mean": 213.63114754098362,
+        "live_mean": 296.7916666666667,
+        "score": 0.6841621870811111
       }
     },
     "model_drift": {},
     "events": [
       {
-        "timestamp": "2026-12-29T23:30:27.274135+00:00",
+        "timestamp": "2026-12-30T01:03:05.417698+00:00",
         "metric": "aqi",
         "drift_type": "data",
-        "score": 0.7026638286671071,
+        "score": 1.2448684090366333,
         "threshold": 0.5,
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-29T23:30:27.274168+00:00",
+        "timestamp": "2026-12-30T01:03:05.417735+00:00",
         "metric": "temperature",
         "drift_type": "data",
-        "score": 1.2185776870618046,
+        "score": 1.211493683734149,
         "threshold": 0.5,
         "action": "request_training"
       },
       {
-        "timestamp": "2026-12-29T23:30:27.274193+00:00",
+        "timestamp": "2026-12-30T01:03:05.417743+00:00",
         "metric": "wind_direction",
         "drift_type": "data",
-        "score": 0.6816415686359094,
+        "score": 0.6841621870811111,
         "threshold": 0.5,
         "action": "request_training"
       }
     ]
   },
-  "previous_run_at": "2026-12-29T23:30:08.279080+00:00"
+  "previous_run_at": "2026-12-30T01:02:17.519580+00:00"
 }
