@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T01:03:05.418924+00:00",
+  "checked_at": "2026-12-30T06:07:57.778981+00:00",
   "events_count": 3,
   "triggered_training": true,
   "matched_forecast_target_pairs": 0,
@@ -65,7 +65,7 @@
   "model_drift": {},
   "events": [
     {
-      "timestamp": "2026-12-30T01:03:05.417698+00:00",
+      "timestamp": "2026-12-30T06:07:57.777379+00:00",
       "metric": "aqi",
       "drift_type": "data",
       "score": 1.2448684090366333,
@@ -73,7 +73,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-30T01:03:05.417735+00:00",
+      "timestamp": "2026-12-30T06:07:57.777411+00:00",
       "metric": "temperature",
       "drift_type": "data",
       "score": 1.211493683734149,
@@ -81,7 +81,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-30T01:03:05.417743+00:00",
+      "timestamp": "2026-12-30T06:07:57.777423+00:00",
       "metric": "wind_direction",
       "drift_type": "data",
       "score": 0.6841621870811111,
