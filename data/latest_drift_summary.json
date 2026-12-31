@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T00:47:24.333879+00:00",
+  "checked_at": "2026-12-31T02:35:34.683778+00:00",
   "events_count": 7,
   "triggered_training": true,
   "matched_forecast_target_pairs": 0,
@@ -65,7 +65,7 @@
   "model_drift": {},
   "events": [
     {
-      "timestamp": "2026-12-31T00:47:24.331714+00:00",
+      "timestamp": "2026-12-31T02:35:34.680973+00:00",
       "metric": "aqi",
       "drift_type": "data",
       "score": 0.9422713248553225,
@@ -73,7 +73,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331738+00:00",
+      "timestamp": "2026-12-31T02:35:34.681012+00:00",
       "metric": "temperature",
       "drift_type": "data",
       "score": 1.1011399202185526,
@@ -81,7 +81,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331744+00:00",
+      "timestamp": "2026-12-31T02:35:34.681020+00:00",
       "metric": "precipitation_mm",
       "drift_type": "data",
       "score": 1.2125851137990844,
@@ -89,7 +89,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331748+00:00",
+      "timestamp": "2026-12-31T02:35:34.681025+00:00",
       "metric": "rain_probability",
       "drift_type": "data",
       "score": 1.4622946156983676,
@@ -97,7 +97,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331752+00:00",
+      "timestamp": "2026-12-31T02:35:34.681030+00:00",
       "metric": "humidity",
       "drift_type": "data",
       "score": 0.7982883063393129,
@@ -105,7 +105,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331757+00:00",
+      "timestamp": "2026-12-31T02:35:34.681035+00:00",
       "metric": "wind_speed",
       "drift_type": "data",
       "score": 1.49532893553946,
@@ -113,7 +113,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2026-12-31T00:47:24.331761+00:00",
+      "timestamp": "2026-12-31T02:35:34.681040+00:00",
       "metric": "wind_direction",
       "drift_type": "data",
       "score": 0.7444854266352054,
