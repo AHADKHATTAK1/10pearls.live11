@@ -119,19 +119,21 @@ class AgentGraphFallbackTests(unittest.TestCase):
         expected_start = pd.Timestamp(forecast[0]["timestamp"]).tz_convert(agents.SETTINGS.timezone).strftime("%Y-%m-%d %H:%M %Z")
         store = ReportStore()
 
-        with patch.dict("os.environ", {"GROQ_API_KEY": "test-key"}), patch.object(agents.requests, "post", return_value=response) as post:
-            result = agents._report_node({
-                "store": store,
-                "forecast": forecast,
-                "alerts": [],
-                "audience_advisories": {},
-                "force_report": True,
-            })
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test-key"}, clear=True):
+            with patch.object(agents.requests, "post", return_value=response) as post:
+                result = agents._report_node({
+                    "store": store,
+                    "forecast": forecast,
+                    "alerts": [],
+                    "audience_advisories": {},
+                    "force_report": True,
+                })
 
         request = post.call_args.kwargs["json"]
         user_payload = json.loads(request["messages"][1]["content"])
         system_prompt = request["messages"][0]["content"].lower()
         self.assertEqual(result["report"], "Forecast headline and bulletin.")
+        self.assertEqual(request["model"], agents.DEFAULT_GROQ_MODEL)
         self.assertEqual(user_payload["forecast_window"]["start_local"], expected_start)
         self.assertIn("one-line headline", system_prompt)
         self.assertIn("do not invent current conditions", system_prompt)

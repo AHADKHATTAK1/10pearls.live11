@@ -24,6 +24,7 @@ from .store import LocalStore
 
 HORIZON = 24
 LOGGER = logging.getLogger(__name__)
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 
 
 class AgentState(TypedDict, total=False):
@@ -297,7 +298,7 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         return None
-    model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+    model = os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip() or DEFAULT_GROQ_MODEL
     started = time.perf_counter()
     record: dict[str, Any] = {
         "timestamp": _now().isoformat(),
