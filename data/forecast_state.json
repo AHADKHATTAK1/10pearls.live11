@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T16:09:53.268043+00:00",
+  "updated_at": "2027-01-01T16:34:38.249431+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T16:09:51.951352+00:00",
+  "forecast_created_at": "2027-01-01T16:34:30.014702+00:00",
   "alert_count": 1,
-  "report": "**Islamabad Forecast: Dry, Low Humidity, Moderate Air Quality for 24\u2011Hour Window**\n\nFor the period from 22:00\u202fPKT on 1\u202fJan to 21:00\u202fPKT on 2\u202fJan, Islamabad is expected to stay dry with temperatures ranging from 6\u202f\u00b0C in the morning and evening to 13\u201316\u202f\u00b0C in the afternoon. Wind will come from the west\u2011northwest (298\u00b0\u2013323\u00b0) at 4.7\u20139.1\u202fkm\u202fh\u207b\u00b9, and the UV index will stay below 2.5. Air quality may reach a US AQI of 143, with a mean of 134, while humidity could fall to 0\u202f% (mean 11\u202f%)\u2014a very low\u2011humidity advisory applies to the general public and outdoor workers.\n\nPractical advice: stay hydrated and protect skin and eyes from dryness; consider staying indoors if you have respiratory or skin sensitivities. No precipitation is forecast, so rain\u2011related precautions are unnecessary. These values are forecasts; actual conditions may vary.",
+  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 6 to 12 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 16 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 6 to 12 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 143. Advisory: Humidity falls to 0%; drink water and consider skin/eye irritation precautions.",
   "drift": {
-    "checked_at": "2027-01-01T16:09:53.266581+00:00",
+    "checked_at": "2027-01-01T16:34:37.556370+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": true,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T15:49:43.818456+00:00"
+  "previous_run_at": "2027-01-01T16:09:53.268043+00:00"
 }
