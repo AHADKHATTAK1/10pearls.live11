@@ -330,3 +330,7 @@
 {"timestamp": "2027-01-01T18:06:31.882554+00:00", "agent": "alert", "action": "alert_set_evaluated", "details": {"alert_count": 2, "new_alert": true, "audience_counts": {"general_public": 1, "sensitive_groups": 1, "outdoor_workers": 2}}}
 {"timestamp": "2027-01-01T18:10:46.020155+00:00", "agent": "weather_report", "action": "report_written", "details": {"status": "llm", "alert_count": 2}}
 {"timestamp": "2027-01-01T18:12:48.935172+00:00", "agent": "drift", "action": "drift_checked", "details": {"data_metrics_checked": 0, "model_metrics_checked": 0, "event_count": 0, "triggered_training": false, "training_cooldown_active": true}}
+{"timestamp": "2027-01-01T18:22:59.506976+00:00", "agent": "forecast", "action": "forecast_skipped", "details": {"reason": "A complete, recent 24-hour input window is not available.", "history_rows": 24, "latest_input_timestamp": "2027-01-01T18:00:00+00:00"}}
+{"timestamp": "2027-01-01T18:26:45.058152+00:00", "agent": "alert", "action": "alert_set_evaluated", "details": {"alert_count": 0, "new_alert": true, "audience_counts": {"general_public": 0, "sensitive_groups": 0, "outdoor_workers": 0}}}
+{"timestamp": "2027-01-01T18:30:47.660011+00:00", "agent": "weather_report", "action": "report_unavailable", "details": {"reason": "No current 24-hour forecast is available."}}
+{"timestamp": "2027-01-01T18:32:57.756663+00:00", "agent": "drift", "action": "drift_checked", "details": {"data_metrics_checked": 0, "model_metrics_checked": 0, "event_count": 0, "triggered_training": false, "training_cooldown_active": true}}
