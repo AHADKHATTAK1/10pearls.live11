@@ -11,6 +11,52 @@
 
 AgentWeather collects and aligns historical weather and air-quality archive values, engineers time-based and rolling features, evaluates statistical, classical-ML and deep-learning forecasters, and runs a four-node LangGraph workflow. It writes a forecast ledger, rule-based alerts, a weather bulletin and drift events. Streamlit runs locally; Vercel serves an exported Islamabad dashboard plus an on-demand Python inference function.
 
+## Latest forecast snapshot
+
+The latest snapshot available on the draft branch was generated at **2027-01-01 13:28 UTC**. It contains 24 forecast hours (192 metric predictions) from the latest 24-hour provider input window. These are model forecasts, not observed values; the snapshot is not yet deployed to the production URL.
+
+| Dashboard card | Forecast summary |
+|---|---:|
+| Air quality | 142.71 US AQI |
+| Temperature | 9.07 °C; range 5.92–15.83 °C |
+| Precipitation | 0.0 mm; 0% rain probability |
+| Humidity | 71.36% |
+| UV index | 2.51 |
+| Wind | 6.43 km/h; direction 314° |
+
+**Weather bulletin:** Islamabad is likely to stay mostly dry over the next 24 hours. Morning temperatures are expected between 6 and 12 °C, afternoon temperatures between 13 and 16 °C, and evening/overnight temperatures between 6 and 12 °C. Rain chances remain low; air quality may reach 143 US AQI. No configured hazard thresholds were crossed.
+
+**Hourly forecast (Asia/Karachi):**
+
+| Time | AQI | Temp °C | Rain mm | Humidity % | UV | Wind km/h |
+|---|---:|---:|---:|---:|---:|---:|
+| Jan 1, 19:00 | 142 | 9.1 | 0.0 | 71 | 0.0 | 6.4 |
+| Jan 1, 20:00 | 143 | 8.5 | 0.0 | 72 | 0.0 | 6.3 |
+| Jan 1, 21:00 | 143 | 7.9 | 0.0 | 73 | 0.0 | 6.2 |
+| Jan 1, 22:00 | 142 | 7.3 | 0.0 | 73 | 0.0 | 6.2 |
+| Jan 1, 23:00 | 143 | 6.9 | 0.0 | 73 | 0.0 | 5.9 |
+| Jan 2, 00:00 | 130 | 7.7 | 0.0 | 74 | 0.0 | 6.2 |
+| Jan 2, 01:00 | 132 | 6.8 | 0.0 | 75 | 0.0 | 5.7 |
+| Jan 2, 02:00 | 131 | 6.6 | 0.0 | 75 | 0.0 | 5.5 |
+| Jan 2, 03:00 | 130 | 6.3 | 0.0 | 75 | 0.0 | 5.7 |
+| Jan 2, 04:00 | 130 | 6.1 | 0.0 | 75 | 0.0 | 5.7 |
+| Jan 2, 05:00 | 137 | 6.2 | 0.0 | 74 | 0.0 | 5.7 |
+| Jan 2, 06:00 | 136 | 5.9 | 0.0 | 75 | 0.0 | 6.0 |
+| Jan 2, 07:00 | 136 | 6.0 | 0.0 | 75 | 0.0 | 6.0 |
+| Jan 2, 08:00 | 133 | 6.7 | 0.0 | 75 | 0.1 | 5.5 |
+| Jan 2, 09:00 | 135 | 8.3 | 0.0 | 73 | 0.8 | 5.9 |
+| Jan 2, 10:00 | 132 | 10.4 | 0.0 | 66 | 1.6 | 5.9 |
+| Jan 2, 11:00 | 134 | 12.2 | 0.0 | 60 | 2.4 | 6.7 |
+| Jan 2, 12:00 | 137 | 13.9 | 0.0 | 59 | 2.4 | 7.0 |
+| Jan 2, 13:00 | 138 | 15.1 | 0.0 | 55 | 2.5 | 6.7 |
+| Jan 2, 14:00 | 136 | 15.8 | 0.0 | 54 | 2.5 | 6.2 |
+| Jan 2, 15:00 | 137 | 15.5 | 0.0 | 54 | 2.0 | 6.3 |
+| Jan 2, 16:00 | 136 | 14.6 | 0.0 | 55 | 1.2 | 6.4 |
+| Jan 2, 17:00 | 136 | 13.1 | 0.0 | 65 | 0.2 | 6.1 |
+| Jan 2, 18:00 | 135 | 11.8 | 0.0 | 68 | 0.0 | 5.6 |
+
+The latest snapshot recorded zero alerts. The Groq report request failed with an HTTP error, so the deterministic bulletin above was used. AQICN also failed with a value error and Open-Meteo air-quality data remained the fallback.
+
 ## Data sources and preparation
 
 - **Live/future weather:** Open-Meteo Forecast API.
@@ -55,7 +101,7 @@ The historical snapshot below recorded repeated data-drift events while the sour
 
 ## Storage decision
 
-Historical features and forecast ledgers belong in Hopsworks Feature Store rather than versioned CSVs so that multiple ephemeral GitHub Actions runs can share history and revisions. The Hopsworks Model Registry keeps promoted model versions for reproducibility; the local model bundle remains a fallback for offline development and the Vercel inference function. Local CSV files are ignored by Git, cloud reads take precedence when available, failures are logged, and daily backfill can rebuild history if cloud access is unavailable. Neither GitHub Actions nor this environment currently has the required Hopsworks credentials, so external persistence must be activated by configuring the documented secret and project variable.
+Historical features and forecast ledgers belong in Hopsworks Feature Store rather than versioned CSVs so that multiple ephemeral GitHub Actions runs can share history and revisions. The Hopsworks Model Registry keeps promoted model versions for reproducibility; the local model bundle remains a fallback for offline development and the Vercel inference function. Local CSV files are ignored by Git, cloud reads take precedence when available, failures are logged, and daily backfill can rebuild history if cloud access is unavailable. The latest workflow received `HOPSWORKS_API_KEY`, but `HOPSWORKS_PROJECT` was empty; cloud persistence and registry use therefore remain inactive, with local storage as the fallback.
 
 ## Issues found and fixes
 
@@ -73,12 +119,12 @@ Historical features and forecast ledgers belong in Hopsworks Feature Store rathe
 ## Deployment and integration status
 
 - **Submission readiness:** Most requested components are implemented in the repository, but the complete system is not yet active in production. Python, scikit-learn, PyTorch LSTM, SARIMAX, feature engineering/backfill, time-based validation, naive-baseline comparisons, model promotion, the four-node LangGraph workflow, alerts, reports, drift checks, local fallbacks, SHAP/EDA, Streamlit, and GitHub Actions workflows are present.
-- **External integrations:** Hopsworks Feature Store feature groups and Model Registry adapters are implemented with the `hopsworks` Python client; this is not a separate SQL database. The login endpoint defaults to `eu-west.cloud.hopsworks.ai:443` and can be overridden with `HOPSWORKS_HOST` and `HOPSWORKS_PORT`. Cloud persistence and registration remain inactive until `HOPSWORKS_API_KEY` and `HOPSWORKS_PROJECT` are configured. OpenWeather and AQICN are optional; Open-Meteo remains the primary source. The static snapshot now includes sanitized provider, Groq, Hopsworks persistence, and registry failure summaries with the active fallback, and the dashboard displays them without exposing raw error text or credentials.
+- **External integrations:** Hopsworks Feature Store feature groups and Model Registry adapters are implemented with the `hopsworks` Python client; this is not a separate SQL database. The login endpoint defaults to `eu-west.cloud.hopsworks.ai:443` and can be overridden with `HOPSWORKS_HOST` and `HOPSWORKS_PORT`. The latest workflow had `HOPSWORKS_API_KEY` but an empty `HOPSWORKS_PROJECT`, so cloud persistence/registration were not active. OpenWeather and AQICN are optional; Open-Meteo remains the primary source. The snapshot records sanitized Groq/AQICN failure types and their fallbacks without exposing credentials.
 - **Drift notifications:** Fresh source-verified drift now creates or updates a GitHub issue from both scheduled workflows, using the workflow token and `issues: write` permission. Stale or unverified drift does not create an issue. Repository Actions policy must permit the workflow token to write issues.
-- **Public deployment:** A check of `https://10pearlslive11.vercel.app` on 1 January 2027 showed the older worldwide-city interface, not the current Islamabad-only dashboard. The repository's live-inference button and SHAP changes therefore are not verified on the public URL; deployment and a post-deployment check are still required.
-- **Credential handling:** The Groq key shared in chat must be revoked and replaced. Add the replacement directly as the GitHub Actions secret `GROQ_API_KEY`; do not store credentials in this report or repository.
-- **Local Streamlit:** `http://127.0.0.1:8501`
-- **Local static/Vercel preview:** `http://127.0.0.1:8502`
+- **Public deployment:** The latest Vercel Preview check for draft PR #2 failed, and the PR is conflicted with the advanced `main` branch. The current production URL has not been updated or verified; deployment and a post-deployment check are still required.
+- **Credential handling:** The replacement `GROQ_API_KEY` is provided through the GitHub Actions environment, but the latest Groq request failed with an HTTP error and the report used its deterministic fallback. Rotate any key previously shared in chat; never store credentials in this report or repository.
+- **Local Streamlit:** `http://127.0.0.1:8501` (`streamlit run app.py` from the repository root). No listener was running on port 8501 at the time of this report update.
+- **Local static/Vercel preview:** `http://127.0.0.1:8502` (`python -m http.server 8502 --directory public`). No listener was running on port 8502 at the time of this report update.
 - **Vercel:** `vercel.json` selects `public/` and bundles `api/live.py` with the model and snapshot files. The live endpoint does not make Groq calls; the news-style snapshot report is generated by the GitHub Actions pipeline. The code changes require a Vercel deployment before the public URL reflects them. Public URL: `https://10pearlslive11.vercel.app`.
-- **GitHub Actions:** Hourly ingestion/agent/export and daily training workflows are included. Non-secret variables `HOPSWORKS_HOST`, `HOPSWORKS_PORT`, `GROQ_MODEL`, `DRIFT_DATA_THRESHOLD`, and `DRIFT_MODEL_RATIO_THRESHOLD` are configured. `GROQ_API_KEY`, `HOPSWORKS_API_KEY`, and `HOPSWORKS_PROJECT` are still missing; OpenWeather and AQICN keys are optional. The exposed Groq key shared in chat was not used and must be revoked and replaced through GitHub repository settings.
-- **Hopsworks:** The adapter supports Feature Store writes/reads and Model Registry registration, but credentials are not configured in this environment. Local persistence/backfill remains the fallback; registry registration status and errors are recorded in model metadata.
+- **GitHub Actions:** Hourly ingestion/agent/export and daily training workflows are included. The `groq api` environment provides `GROQ_API_KEY` and `HOPSWORKS_API_KEY`; configured variables include `GROQ_MODEL`, `HOPSWORKS_HOST`, `HOPSWORKS_PORT`, and drift thresholds. In the latest snapshot Groq failed with `HTTPError`, AQICN failed with `ValueError`, and `HOPSWORKS_PROJECT` was empty; the corresponding fallbacks were used.
+- **Hopsworks:** The adapter supports Feature Store writes/reads and Model Registry registration, but the latest workflow did not have a project name, so cloud access was not active. Local persistence/backfill remains the fallback; registry registration status and errors are recorded in model metadata.
