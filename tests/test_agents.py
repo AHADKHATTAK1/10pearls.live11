@@ -112,6 +112,29 @@ class AgentGraphFallbackTests(unittest.TestCase):
         np.testing.assert_array_equal(estimator.received_aqi, np.zeros(24))
         np.testing.assert_array_equal(estimator.received_temperature_lag, np.full(24, 8.0))
 
+    def test_implausible_humidity_model_output_uses_labeled_persistence_fallback(self):
+        class FakeScaler:
+            mean_ = np.array([55.0])
+
+        class FakeRidge:
+            named_steps = {"standardscaler": FakeScaler()}
+
+            def predict(self, matrix):
+                return np.full(len(matrix), -25.0)
+
+        values = np.linspace(40.0, 70.0, 24)
+        observed = pd.DataFrame({"humidity": values})
+        bundle = {
+            "feature_cols": ["humidity"],
+            "models": {"humidity": {"family": "ridge", "estimator": FakeRidge()}},
+        }
+
+        with patch.object(agents, "load_best", return_value=(bundle, {})):
+            prediction, family = agents._future_model_predictions("humidity", observed, bundle)
+
+        self.assertEqual(family, "naive_24h_fallback_after_ridge")
+        self.assertEqual(prediction, values.tolist())
+
     def test_deterministic_weather_report_has_daypart_outlook(self):
         times = pd.date_range("2026-12-25T00:00:00Z", periods=24, freq="h")
         forecast = pd.DataFrame([
