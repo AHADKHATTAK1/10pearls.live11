@@ -1,14 +1,13 @@
 {
   "active_sources": [
-    "open_meteo_forecast",
-    "open_meteo_air_quality"
+    "open_meteo_reanalysis"
   ],
   "sources_used": [
     "open_meteo_forecast",
     "open_meteo_air_quality"
   ],
   "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
-  "strategy": "Forward-only interpolation for gaps up to 6 hours, then forward-fill; no backward fill. Leading gaps remain missing for model-time imputation.",
+  "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing for model-time imputation.",
   "missing_before": {
     "aqi": {
       "count": 0,
@@ -63,5 +62,7 @@
     "wind_speed": 0,
     "wind_direction": 0
   },
-  "source_errors": {}
+  "source_errors": {
+    "aqicn": "ValueError: non convertible value 2027-01-01 18:00:00 with the unit 's', at position 0"
+  }
 }
