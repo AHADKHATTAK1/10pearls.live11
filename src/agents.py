@@ -109,6 +109,26 @@ def _bounded(metric: str, value: float) -> float:
     return value
 
 
+def _inference_matrix(
+    metric: str,
+    observed: pd.DataFrame,
+    feature_cols: list[str],
+    estimator: Any,
+) -> pd.DataFrame:
+    matrix = observed.reindex(columns=feature_cols).apply(pd.to_numeric, errors="coerce")
+    matrix = matrix.replace([np.inf, -np.inf], np.nan).astype(float)
+    named_steps = getattr(estimator, "named_steps", {})
+    scaler = named_steps.get("standardscaler") if hasattr(named_steps, "get") else None
+    means = getattr(scaler, "mean_", None)
+    if means is not None and len(means) == len(feature_cols):
+        matrix = matrix.fillna(pd.Series(means, index=feature_cols))
+        unrelated_metrics = [name for name in METRIC_COLUMNS if name != metric]
+        for index, column in enumerate(feature_cols):
+            if any(column == name or column.startswith(f"{name}_") for name in unrelated_metrics):
+                matrix.iloc[:, index] = means[index]
+    return matrix.fillna(matrix.median()).fillna(0.0)
+
+
 def _future_model_predictions(
     metric: str,
     observed: pd.DataFrame,
@@ -123,8 +143,7 @@ def _future_model_predictions(
         feature_cols = bundle.get("feature_cols", [])
         try:
             if family in {"ridge", "random_forest"} and estimator is not None:
-                matrix = observed.reindex(columns=feature_cols).apply(pd.to_numeric, errors="coerce")
-                matrix = matrix.replace([np.inf, -np.inf], np.nan).fillna(matrix.median()).fillna(0.0)
+                matrix = _inference_matrix(metric, observed, feature_cols, estimator)
                 prediction = np.asarray(estimator.predict(matrix.tail(HORIZON).to_numpy(dtype=float)), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
                     return [_bounded(metric, float(item)) for item in prediction], str(family)
@@ -133,8 +152,7 @@ def _future_model_predictions(
                 if len(prediction) == HORIZON:
                     return [_bounded(metric, float(item)) for item in prediction], str(family)
             if family in {"lstm", "attention"} and estimator is not None:
-                matrix = observed.reindex(columns=feature_cols).apply(pd.to_numeric, errors="coerce")
-                matrix = matrix.replace([np.inf, -np.inf], np.nan).fillna(matrix.median()).fillna(0.0).to_numpy(dtype=float)
+                matrix = _inference_matrix(metric, observed, feature_cols, estimator).to_numpy(dtype=float)
                 if len(matrix) >= 2 * HORIZON - 1:
                     sequences = np.stack([matrix[i - HORIZON + 1:i + 1] for i in range(len(matrix) - HORIZON, len(matrix))])
                     prediction = np.asarray(estimator.predict_sequences(sequences), dtype=float).reshape(-1)

@@ -81,6 +81,37 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertEqual(estimator.sequence_shape, (24, 24, 2))
         self.assertEqual(prediction, list(map(float, range(24))))
 
+    def test_ridge_inference_ignores_unrelated_metric_distribution_shift(self):
+        class FakeScaler:
+            mean_ = np.array([10.0, 0.0, 8.0])
+
+        class FakeRidge:
+            named_steps = {"standardscaler": FakeScaler()}
+
+            def predict(self, matrix):
+                self.received_aqi = matrix[:, 1].copy()
+                self.received_temperature_lag = matrix[:, 2].copy()
+                return 15.0 + matrix[:, 1] + matrix[:, 2]
+
+        estimator = FakeRidge()
+        observed = pd.DataFrame({
+            "temperature": np.full(24, 10.0),
+            "aqi": np.full(24, 150, dtype=int),
+            "temperature_lag_24h": np.full(24, np.nan),
+        })
+        bundle = {
+            "feature_cols": ["temperature", "aqi", "temperature_lag_24h"],
+            "models": {"temperature": {"family": "ridge", "estimator": estimator}},
+        }
+
+        with patch.object(agents, "load_best", return_value=(bundle, {})):
+            prediction, family = agents._future_model_predictions("temperature", observed, bundle)
+
+        self.assertEqual(family, "ridge")
+        self.assertEqual(prediction, [23.0] * 24)
+        np.testing.assert_array_equal(estimator.received_aqi, np.zeros(24))
+        np.testing.assert_array_equal(estimator.received_temperature_lag, np.full(24, 8.0))
+
     def test_deterministic_weather_report_has_daypart_outlook(self):
         times = pd.date_range("2026-12-25T00:00:00Z", periods=24, freq="h")
         forecast = pd.DataFrame([
