@@ -63,6 +63,6 @@
     "wind_direction": 0
   },
   "source_errors": {
-    "aqicn": "ValueError: non convertible value 2027-01-01 18:00:00 with the unit 's', at position 0"
+    "aqicn": "ValueError: non convertible value 2027-01-01 19:00:00 with the unit 's', at position 0"
   }
 }
