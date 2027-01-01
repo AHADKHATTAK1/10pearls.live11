@@ -6,4 +6,4 @@ lime>=0.2.0.1
 langgraph>=0.2
 langchain-core>=0.3
 plotly>=5.24
-hopsworks>=4.1
+hopsworks[python]>=5.2,<5.3
