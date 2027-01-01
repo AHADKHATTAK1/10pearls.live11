@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: agentweather-hourly
@@ -16,13 +17,17 @@ jobs:
   train:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    environment:
+      name: "groq api"
     env:
       OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
       AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       GROQ_MODEL: ${{ vars.GROQ_MODEL }}
       HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
-      HOPSWORKS_PROJECT: ${{ vars.HOPSWORKS_PROJECT }}
+      HOPSWORKS_PROJECT: ${{ vars.HOPSWORKS_PROJECT || secrets.HOPSWORKS_PROJECT }}
+      HOPSWORKS_HOST: ${{ vars.HOPSWORKS_HOST || 'eu-west.cloud.hopsworks.ai' }}
+      HOPSWORKS_PORT: ${{ vars.HOPSWORKS_PORT || '443' }}
       DRIFT_DATA_THRESHOLD: ${{ vars.DRIFT_DATA_THRESHOLD || '0.5' }}
       DRIFT_MODEL_RATIO_THRESHOLD: ${{ vars.DRIFT_MODEL_RATIO_THRESHOLD || '1.25' }}
     steps:
@@ -40,14 +45,28 @@ jobs:
         run: python scripts/train.py
       - name: Forecast with the promoted model
         run: python scripts/run_agents.py --force-report
+      - name: Notify on fresh drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/notify_drift.py
       - name: Export Vercel dashboard snapshot
         run: python scripts/export_static.py
       - name: Persist model and dashboard data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public/data.json models
+          git add data/*.json data/*.jsonl public/data.json models
           if ! git diff --cached --quiet; then
             git commit -m "Train and publish AgentWeather model snapshot"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git -c core.editor=true rebase -X theirs "origin/$GITHUB_REF_NAME"
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                exit 1
+              fi
+              echo "Push was rejected; retrying after fetching the latest branch."
+            done
           fi

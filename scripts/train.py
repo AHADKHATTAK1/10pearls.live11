@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR
 from src.data_pipeline import METRIC_COLUMNS, TRAINING_SOURCES_BY_METRIC, source_verified_history
-from src.hopsworks_store import is_configured, register_model
+from src.hopsworks_store import is_configured, last_error as hopsworks_last_error, register_model
 from src.sarimax_artifact import CompactSARIMAXArtifact
 from src.store import LocalStore
 
@@ -31,6 +31,20 @@ ARTIFACT_PATH = MODELS_DIR / "best_model.joblib"
 
 def _sequence_batch(matrix: np.ndarray, targets: np.ndarray, origins: np.ndarray) -> np.ndarray:
     return np.stack([matrix[index - HORIZON + 1 : index + 1] for index in origins])
+
+
+def _targets_at_horizon(
+    timestamps: pd.Series,
+    values: pd.Series,
+    horizon: int = HORIZON,
+) -> np.ndarray:
+    """Align each target to the observation exactly horizon hours later."""
+    times = pd.DatetimeIndex(pd.to_datetime(timestamps, utc=True, format="mixed", errors="coerce"))
+    indexed_values = pd.Series(
+        pd.to_numeric(values, errors="coerce").to_numpy(dtype=float),
+        index=times,
+    )
+    return indexed_values.reindex(times + pd.Timedelta(hours=horizon)).to_numpy(dtype=float)
 
 
 def _circular_errors(metric: str, truth: np.ndarray, prediction: np.ndarray) -> np.ndarray:
@@ -179,7 +193,7 @@ def train() -> dict[str, Any]:
             pd.to_numeric(frame[metric], errors="coerce").where(source_mask)
             .to_numpy(dtype=float)
         )
-        target_series = pd.Series(series).shift(-HORIZON).to_numpy(dtype=float)
+        target_series = _targets_at_horizon(frame["timestamp"], pd.Series(series, index=frame.index))
         valid_origins = np.flatnonzero(np.isfinite(series) & np.isfinite(target_series))
         valid_origins = valid_origins[valid_origins >= HORIZON - 1]
         if len(valid_origins) < 48:
@@ -349,6 +363,9 @@ def train() -> dict[str, Any]:
                 str(registry_dir),
                 {"rmse": overall["rmse"], "mae": overall["mae"], "r2": overall["r2"], "nrmse": overall["nrmse"]},
             )
+        metadata["hopsworks_error"] = hopsworks_last_error() or None
+    else:
+        metadata["hopsworks_error"] = "HOPSWORKS_API_KEY and HOPSWORKS_PROJECT are not configured."
     (MODELS_DIR / "model_metadata.json").write_text(json.dumps(metadata, indent=2, default=str), encoding="utf-8")
     store.append_jsonl("training_runs", {
         "trained_at": trained_at,

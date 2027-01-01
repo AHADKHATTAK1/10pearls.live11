@@ -17,7 +17,7 @@ _LAST_ERROR = ""
 
 
 def is_configured() -> bool:
-    return bool(os.getenv("HOPSWORKS_API_KEY") and os.getenv("HOPSWORKS_PROJECT"))
+    return bool(os.getenv("HOPSWORKS_API_KEY", "").strip() and os.getenv("HOPSWORKS_PROJECT", "").strip())
 
 
 def last_error() -> str:
@@ -38,6 +38,8 @@ def _project() -> Any:
     _PROJECT = hopsworks.login(
         api_key_value=os.environ["HOPSWORKS_API_KEY"],
         project=os.environ["HOPSWORKS_PROJECT"],
+        host=os.getenv("HOPSWORKS_HOST", "eu-west.cloud.hopsworks.ai"),
+        port=int(os.getenv("HOPSWORKS_PORT", "443")),
     )
     return _PROJECT
 
@@ -90,6 +92,7 @@ def read_feature_group(name: str, version: int = 1) -> pd.DataFrame | None:
         if isinstance(data, pd.DataFrame):
             _LAST_ERROR = ""
             return data
+        _LAST_ERROR = ""
         return pd.DataFrame(data)
     except Exception as exc:
         _LAST_ERROR = f"{type(exc).__name__}: {exc}"

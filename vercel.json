@@ -3,6 +3,12 @@
   "framework": null,
   "outputDirectory": "public",
   "cleanUrls": true,
+  "functions": {
+    "api/live.py": {
+      "maxDuration": 60,
+      "includeFiles": "{public/data.json,models/**}"
+    }
+  },
   "headers": [
     {
       "source": "/data.json",
