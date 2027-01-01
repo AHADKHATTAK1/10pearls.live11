@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T17:26:32.649349+00:00",
+  "updated_at": "2027-01-01T19:09:18.275774+00:00",
   "engine": "langgraph",
-  "forecast_created_at": null,
-  "alert_count": 0,
-  "report": "The Islamabad forecast is unavailable because fresh hourly input data is not available.",
+  "forecast_created_at": "2027-01-01T18:49:00.149528+00:00",
+  "alert_count": 2,
+  "report": "**Islamabad Forecast: High Heat and Unhealthy Air Quality Expected Tomorrow**\n\nThe next 24\u202fhours in Islamabad will be mostly dry, with temperatures ranging from 59\u202f\u00b0C in the morning to 63\u202f\u00b0C in the afternoon and 59\u201362\u202f\u00b0C overnight.  The air quality index is forecast to climb to a peak of 164, while UV exposure will approach a value of 5.  Wind will come from the west\u2011northwest (298\u00b0\u2013323\u00b0) at speeds of 2.7\u201312.4\u202fkm\u202fh\u207b\u00b9.  No precipitation is expected.\n\n**Practical advice** \u2013 The forecasted AQI of 164 is classified as \u201cunhealthy for sensitive groups\u201d; those with respiratory or cardiovascular conditions should limit prolonged outdoor activity.  The extreme heat (up to 63\u202f\u00b0C) warrants frequent hydration, seeking shade, and scheduling outdoor work during cooler periods.  All residents, especially outdoor workers, should heed the high\u2011temperature and air\u2011quality alerts and take protective measures accordingly.",
   "drift": {
-    "checked_at": "2027-01-01T17:25:26.490786+00:00",
+    "checked_at": "2027-01-01T19:06:10.835928+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": true,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T16:47:41.590255+00:00"
+  "previous_run_at": "2027-01-01T18:35:10.603123+00:00"
 }

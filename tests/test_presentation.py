@@ -1,5 +1,7 @@
 import unittest
 
+import pandas as pd
+
 from src.presentation import (
     call_table,
     decision_table,
@@ -83,6 +85,23 @@ class PresentationTests(unittest.TestCase):
         self.assertFalse(drift["triggered_training"])
         self.assertEqual(drift["matched_forecast_target_pairs"], 0)
         self.assertEqual(drift["data_drift"], {})
+
+    def test_public_drift_keeps_matched_model_scores_when_archive_history_is_delayed(self):
+        drift = _public_drift({
+            "checked_at": pd.Timestamp.now(tz="UTC").isoformat(),
+            "source_history_fresh": False,
+            "events_count": 1,
+            "triggered_training": False,
+            "matched_forecast_target_pairs": 12,
+            "data_drift": {"aqi": {"score": 1.2}},
+            "model_drift": {"temperature": {"ratio": 1.5}},
+        })
+
+        self.assertFalse(drift["stale"])
+        self.assertFalse(drift["source_history_fresh"])
+        self.assertEqual(drift["matched_forecast_target_pairs"], 12)
+        self.assertEqual(drift["data_drift"], {})
+        self.assertEqual(drift["model_drift"]["temperature"]["score"], 1.5)
 
     def test_public_drift_events_hide_legacy_events_when_source_history_is_stale(self):
         events = [{

@@ -79,7 +79,12 @@ def _frame_from_open_meteo(payload: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(values)
 
 
-def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, forecast: bool = False) -> pd.DataFrame:
+def _fetch_open_meteo_aqi(
+    start: str | None = None,
+    end: str | None = None,
+    forecast: bool = False,
+    timeout: float = 25,
+) -> pd.DataFrame:
     params: dict[str, Any] = {
         "latitude": SETTINGS.lat,
         "longitude": SETTINGS.lon,
@@ -91,7 +96,7 @@ def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, fore
         params["past_days"] = 1
     elif start and end:
         params.update(start_date=start, end_date=end)
-    response = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", params=params, timeout=25)
+    response = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", params=params, timeout=timeout)
     response.raise_for_status()
     hourly = response.json().get("hourly", {})
     return pd.DataFrame({
@@ -101,7 +106,12 @@ def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, fore
     })
 
 
-def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast: bool = False) -> pd.DataFrame:
+def fetch_open_meteo(
+    start: str | None = None,
+    end: str | None = None,
+    forecast: bool = False,
+    timeout: float = 25,
+) -> pd.DataFrame:
     source_errors: dict[str, str] = {}
     params: dict[str, Any] = {"latitude": SETTINGS.lat, "longitude": SETTINGS.lon, "timezone": "UTC"}
     if forecast:
@@ -117,7 +127,7 @@ def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast:
         params["hourly"] = "temperature_2m,precipitation,relative_humidity_2m,wind_speed_10m,wind_direction_10m"
         url = "https://archive-api.open-meteo.com/v1/archive"
         source = "open_meteo_reanalysis"
-    response = requests.get(url, params=params, timeout=25)
+    response = requests.get(url, params=params, timeout=timeout)
     response.raise_for_status()
     weather = _frame_from_open_meteo(response.json())
     weather["source"] = source
@@ -136,7 +146,7 @@ def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast:
         historical_response = requests.get(
             "https://historical-forecast-api.open-meteo.com/v1/forecast",
             params=historical_params,
-            timeout=25,
+            timeout=timeout,
         )
         historical_response.raise_for_status()
         historical = _frame_from_open_meteo(historical_response.json())
@@ -148,7 +158,7 @@ def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast:
         weather["rain_probability_source"] = "open_meteo_historical_forecast"
         weather["uv_index_source"] = "open_meteo_historical_forecast"
     try:
-        air = _fetch_open_meteo_aqi(start, end, forecast)
+        air = _fetch_open_meteo_aqi(start, end, forecast, timeout)
         weather = weather.drop(columns=["aqi", "aqi_source"], errors="ignore").merge(air, on="timestamp", how="left")
     except requests.RequestException as exc:
         # Weather remains usable when the separate air-quality service is down.
@@ -159,7 +169,7 @@ def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast:
     return weather
 
 
-def fetch_openweather() -> pd.DataFrame:
+def fetch_openweather(timeout: float = 20) -> pd.DataFrame:
     """Optional OpenWeather 3-hour forecast, used only to fill missing feed values."""
     api_key = os.getenv("OPENWEATHER_API_KEY", "").strip()
     if not api_key:
@@ -167,7 +177,7 @@ def fetch_openweather() -> pd.DataFrame:
     response = requests.get(
         "https://api.openweathermap.org/data/2.5/forecast",
         params={"lat": SETTINGS.lat, "lon": SETTINGS.lon, "appid": api_key, "units": "metric", "cnt": 40},
-        timeout=20,
+        timeout=timeout,
     )
     response.raise_for_status()
     records = []
@@ -190,7 +200,7 @@ def fetch_openweather() -> pd.DataFrame:
     return pd.DataFrame(records)
 
 
-def fetch_aqicn() -> pd.DataFrame:
+def fetch_aqicn(timeout: float = 15) -> pd.DataFrame:
     """Optional AQICN current station reading at the configured city coordinates."""
     token = os.getenv("AQICN_API_KEY", "").strip()
     if not token:
@@ -198,7 +208,7 @@ def fetch_aqicn() -> pd.DataFrame:
     response = requests.get(
         f"https://api.waqi.info/feed/geo:{SETTINGS.lat};{SETTINGS.lon}/",
         params={"token": token},
-        timeout=15,
+        timeout=timeout,
     )
     response.raise_for_status()
     payload = response.json()
@@ -206,7 +216,17 @@ def fetch_aqicn() -> pd.DataFrame:
         raise ValueError(f"AQICN returned status {payload.get('status', 'unknown')}")
     data = payload["data"]
     measured = data.get("time", {}).get("s")
-    timestamp = pd.to_datetime(measured, unit="s", utc=True) if measured else _utc_now()
+    if measured:
+        epoch = pd.to_numeric(measured, errors="coerce")
+        if pd.notna(epoch):
+            timestamp = pd.to_datetime(epoch, unit="s", utc=True)
+        else:
+            timestamp = pd.Timestamp(measured)
+            if timestamp.tzinfo is None:
+                timestamp = timestamp.tz_localize(SETTINGS.timezone)
+            timestamp = timestamp.tz_convert("UTC")
+    else:
+        timestamp = _utc_now()
     return pd.DataFrame([{
         "timestamp": timestamp.floor("h"),
         "aqi": data.get("aqi"),
@@ -273,11 +293,11 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
         df[f"{c}_lag_24h"] = df[c].shift(24)
     return df
 
-def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, Any]]:
+def run_ingestion_with_metadata(timeout: float = 25) -> tuple[pd.DataFrame, list[str], dict[str, Any]]:
     errors: dict[str, str] = {}
     sources: list[str] = []
     try:
-        raw = fetch_open_meteo(forecast=True)
+        raw = fetch_open_meteo(forecast=True, timeout=timeout)
         errors.update(raw.attrs.get("source_errors", {}))
         sources.extend(["open_meteo_forecast", "open_meteo_air_quality"] if raw["aqi"].notna().any() else ["open_meteo_forecast"])
     except Exception as exc:
@@ -286,7 +306,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
         errors["open_meteo"] = f"{type(exc).__name__}: {exc}"
 
     try:
-        optional_weather = fetch_openweather()
+        optional_weather = fetch_openweather(timeout=min(timeout, 20))
         if not optional_weather.empty:
             raw = _fill_from_optional(raw, optional_weather)
             sources.append("openweather_optional")
@@ -294,7 +314,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
         errors["openweather"] = f"{type(exc).__name__}: {exc}"
 
     try:
-        aqicn = fetch_aqicn()
+        aqicn = fetch_aqicn(timeout=min(timeout, 15))
         if not aqicn.empty and not raw.empty:
             stamp = pd.to_datetime(aqicn.iloc[0]["timestamp"], utc=True)
             nearest = (pd.to_datetime(raw["timestamp"], utc=True) - stamp).abs().idxmin()

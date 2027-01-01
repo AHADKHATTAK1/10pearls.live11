@@ -310,7 +310,7 @@ def _alert_node(state: AgentState) -> dict[str, Any]:
     return {"alerts": alerts, "audience_advisories": advisories, "new_alert": new_alert}
 
 
-def _call_groq(prompt: str, store: LocalStore) -> str | None:
+def _call_groq(prompt: str, store: LocalStore, timeout: float = 25) -> str | None:
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         return None
@@ -349,7 +349,7 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
                 "temperature": 0.35,
                 "max_tokens": 1024,
             },
-            timeout=25,
+            timeout=timeout,
         )
         response.raise_for_status()
         payload = response.json()
@@ -476,7 +476,7 @@ def _report_node(state: AgentState) -> dict[str, Any]:
             "Do not imply that forecast values are current observations."
         ),
     }, ensure_ascii=False)
-    report = _call_groq(prompt, store)
+    report = _call_groq(prompt, store, timeout=float(state.get("groq_timeout", 25)))
     status = "llm" if report else "deterministic_fallback"
     report = report or _deterministic_report(forecast, state.get("alerts", []))
     record = {"timestamp": _now().isoformat(), "report": report, "status": status, "alerts": state.get("alerts", [])}
@@ -533,8 +533,6 @@ def _data_drift(frame: pd.DataFrame, metadata: dict[str, Any]) -> dict[str, dict
 
 def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any]) -> tuple[dict[str, dict[str, float]], int]:
     now = _now().floor("h")
-    if not _has_fresh_history(frame, now):
-        return {}, 0
     ledger = store.read("forecast_ledger_rows")
     if ledger.empty or not {"timestamp", "metric", "forecast"}.issubset(ledger.columns):
         return {}, 0
@@ -546,8 +544,9 @@ def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any
     if "forecast_created_at" in ledger:
         ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, format="mixed", errors="coerce")
     ledger = ledger.dropna(subset=["timestamp", "forecast"])
+    # Historical archive values are delayed; compare the latest available overlap, not only the last 36 hours.
     ledger = ledger.loc[
-        ledger["timestamp"].between(now - pd.Timedelta(hours=36), now)
+        ledger["timestamp"].between(now - pd.Timedelta(days=14), now)
     ]
     validation = metadata.get("per_metric", {})
     if not validation:

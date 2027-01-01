@@ -8,5 +8,6 @@ scipy>=1.13
 statsmodels>=0.14
 langgraph>=0.2
 hopsworks[python]>=5.2,<5.3
+pyarrow>=14
 shap>=0.46
 lime>=0.2.0.1

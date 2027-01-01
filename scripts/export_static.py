@@ -49,9 +49,14 @@ def _json_safe(value: object) -> object:
 
 def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
     checked_at = pd.to_datetime(summary.get("checked_at"), utc=True, format="mixed", errors="coerce")
-    checked_is_recent = pd.notna(checked_at) and checked_at >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=36)
-    stale = not summary.get("source_history_fresh", checked_is_recent)
-    data_drift = {} if stale else (summary.get("data_drift") or {})
+    checked_is_recent = (
+        checked_at >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=36)
+        if pd.notna(checked_at)
+        else bool(summary.get("source_history_fresh", False))
+    )
+    source_history_fresh = bool(summary.get("source_history_fresh", checked_is_recent))
+    stale = not checked_is_recent
+    data_drift = {} if stale or not source_history_fresh else (summary.get("data_drift") or {})
     model_drift = {} if stale else (summary.get("model_drift") or {})
     data_threshold = SETTINGS.drift_data_threshold
     model_threshold = SETTINGS.drift_model_ratio_threshold
@@ -61,6 +66,7 @@ def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
         "triggered_training": False if stale else summary.get("triggered_training", False),
         "matched_forecast_target_pairs": 0 if stale else summary.get("matched_forecast_target_pairs", summary.get("matched_forecast_actual_pairs", 0)),
         "stale": stale,
+        "source_history_fresh": source_history_fresh,
         "data_drift": {
             metric: {
                 "score": _number(values.get("score")),
@@ -139,8 +145,18 @@ def _public_drift_events(
     records: list[dict[str, Any]],
     summary: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    if _public_drift(summary)["stale"]:
+    drift = _public_drift(summary)
+    if drift["stale"]:
         return []
+    checked_at = pd.to_datetime(summary.get("checked_at"), utc=True, format="mixed", errors="coerce")
+    if pd.notna(checked_at):
+        cutoff = checked_at - pd.Timedelta(hours=36)
+        records = [
+            event for event in records
+            if cutoff <= pd.to_datetime(event.get("timestamp") or event.get("time"), utc=True, format="mixed", errors="coerce") <= checked_at
+        ]
+    if not drift["source_history_fresh"]:
+        records = [event for event in records if event.get("drift_type") == "model"]
     return [
         {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action", "score", "threshold")}
         for event in records[-50:]
@@ -313,6 +329,7 @@ def build_snapshot() -> dict[str, object]:
         "alerts": latest_alert.get("alerts", []),
         "audience_advisories": latest_alert.get("audience_advisories", {}),
         "report": report.get("report", "The weather report will appear after the first agent run."),
+        "report_status": report.get("status", "unavailable"),
         "history": history,
         "eda": {"labels": METRIC_LABELS, "stats": stats},
         "agent_calls": [

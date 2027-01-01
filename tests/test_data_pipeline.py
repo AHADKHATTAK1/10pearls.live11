@@ -1,10 +1,12 @@
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
 
 import pandas as pd
 import requests
 
-from src.data_pipeline import add_features, fetch_open_meteo, source_verified_history
+from src import data_pipeline
+from src.data_pipeline import add_features, fetch_aqicn, fetch_open_meteo, source_verified_history
 
 
 class DataPipelineProvenanceTests(unittest.TestCase):
@@ -105,6 +107,26 @@ class DataPipelineProvenanceTests(unittest.TestCase):
 
         self.assertEqual(frame.loc[0, "temperature"], 4.0)
         self.assertEqual(frame.attrs["source_errors"]["open_meteo_air_quality"], "Timeout: AQI timeout")
+
+    def test_aqicn_local_timestamp_is_converted_using_station_timezone(self):
+        class Response:
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return {
+                    "status": "ok",
+                    "data": {"time": {"s": "2027-01-01 21:00:00"}, "aqi": 42},
+                }
+
+        with patch.dict("os.environ", {"AQICN_API_KEY": "test-key"}), patch.object(
+            data_pipeline, "SETTINGS",
+            SimpleNamespace(lat=33.6844, lon=73.0479, timezone="Asia/Karachi"),
+        ), patch("src.data_pipeline.requests.get", return_value=Response()):
+            frame = fetch_aqicn()
+
+        self.assertEqual(frame.loc[0, "timestamp"], pd.Timestamp("2027-01-01T16:00:00Z"))
+        self.assertEqual(frame.loc[0, "aqi"], 42)
 
     def test_source_verified_history_excludes_future_and_unverified_values_by_metric(self):
         now = pd.Timestamp.now(tz="UTC").floor("h")

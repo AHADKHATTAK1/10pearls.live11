@@ -88,6 +88,29 @@ class LocalStoreRetentionTests(unittest.TestCase):
 
         self.assertEqual(result["temperature"].tolist(), [11.0])
 
+    def test_fresh_local_provider_inputs_win_over_stale_feature_store_copy(self):
+        now = pd.Timestamp.now(tz="UTC").floor("h")
+        local = pd.DataFrame({
+            "timestamp": pd.date_range(end=now, periods=24, freq="h"),
+            "temperature": range(24),
+            "source": "open_meteo_forecast",
+        })
+        remote = pd.DataFrame({
+            "timestamp": pd.date_range(end=now - pd.Timedelta(hours=1), periods=24, freq="h"),
+            "temperature": range(24),
+            "source": "open_meteo_forecast",
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            store = LocalStore(Path(directory))
+            store.write("provider_forecast_features", local)
+            with patch("src.hopsworks_store.is_configured", return_value=True), patch(
+                "src.hopsworks_store.read_feature_group", return_value=remote
+            ) as read_remote:
+                result = store.read("provider_forecast_features")
+
+        self.assertEqual(pd.to_datetime(result["timestamp"], utc=True).max(), now)
+        read_remote.assert_not_called()
+
     def test_feature_store_write_failure_keeps_local_copy_and_records_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
             store = LocalStore(Path(directory))
@@ -116,6 +139,21 @@ class LocalStoreRetentionTests(unittest.TestCase):
         self.assertEqual(result["temperature"].tolist(), [11.0])
         self.assertEqual(failures[0]["operation"], "read")
         self.assertEqual(failures[0]["error"], "connection timeout")
+
+    def test_missing_feature_group_is_reported_as_a_fallback(self):
+        project = SimpleNamespace(
+            get_feature_store=Mock(return_value=SimpleNamespace(
+                get_feature_group=Mock(return_value=None),
+            )),
+        )
+        with patch("src.hopsworks_store.is_configured", return_value=True), patch.object(
+            hopsworks_store, "_project", return_value=project
+        ), patch.object(hopsworks_store, "_LAST_ERROR", ""):
+            result = hopsworks_store.read_feature_group("forecast_ledger_rows")
+            error = hopsworks_store.last_error()
+
+        self.assertIsNone(result)
+        self.assertEqual(error, "Feature group forecast_ledger_rows version 1 was not found.")
 
 
 if __name__ == "__main__":
