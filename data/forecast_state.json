@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T16:37:03.791440+00:00",
+  "updated_at": "2027-01-01T18:14:33.293490+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T16:37:02.356908+00:00",
-  "alert_count": 1,
-  "report": "**Headline:** Islamabad Forecast: Dry, Cool, and High Air\u2011Quality Index for the Next 24\u202fHours  \n\nIslamabad will remain dry with temperatures ranging from about\u202f6\u202f\u00b0C in the early morning to 16\u202f\u00b0C in the afternoon, and a very low chance of rain. The air\u2011quality index is forecast to climb to a maximum of 143, with moderate winds from the west\u2011northwest (4.7\u20139.1\u202fmph). UV exposure will stay low (maximum\u202f\u2248\u202f2.5).  \n\nMorning (22:00\u202f\u2013\u202f06:00\u202fPKT): 6\u201312\u202f\u00b0C, 0\u202f% rain probability.  \nAfternoon (06:00\u202f\u2013\u202f18:00\u202fPKT): 13\u201316\u202f\u00b0C, 0\u202f% rain probability.  \nEvening/overnight (18:00\u202f\u2013\u202f21:00\u202fPKT): 6\u201312\u202f\u00b0C, 0\u202f% rain probability.  \n\nA very low\u2011humidity advisory (0\u202f% forecasted) warns of skin and eye irritation; outdoor workers should stay hydrated and use protective eyewear or moisturizers. The forecast values are estimates and may vary, so monitor local updates for any changes.",
+  "forecast_created_at": "2027-01-01T18:03:55.501514+00:00",
+  "alert_count": 2,
+  "report": "**Headline:** Islamabad Forecast: Dry Day with Unhealthy Air Quality for Sensitive Groups  \n\n**Bulletin:**  \nFor the 24\u2011hour window from 00:00 to 23:00 PKT on 2\u202fJanuary\u202f2027, Islamabad is expected to remain dry with temperatures ranging from 6\u202f\u00b0C in the morning and evening to 16\u202f\u00b0C in the afternoon.  The forecast air\u2011quality index will peak near 164, exceeding the threshold for unhealthy conditions for sensitive groups, while relative humidity is projected to fall to 0\u202f%.  Rain probability remains at 0\u202f% throughout the day.  \n\n**Practical advice:**  Sensitive groups should limit prolonged outdoor exertion, and all residents\u2014especially outdoor workers\u2014should stay hydrated and protect skin and eyes from the very low humidity.  The forecast values are predictions; actual conditions may vary.",
   "drift": {
-    "checked_at": "2027-01-01T16:37:03.785411+00:00",
+    "checked_at": "2027-01-01T18:12:48.934205+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": true,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T16:34:38.249431+00:00"
+  "previous_run_at": "2027-01-01T16:37:03.791440+00:00"
 }
