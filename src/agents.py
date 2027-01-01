@@ -352,7 +352,12 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
             timeout=25,
         )
         response.raise_for_status()
-        text = response.json()["choices"][0]["message"]["content"].strip()
+        payload = response.json()
+        choices = payload.get("choices", [])
+        text = str(choices[0].get("message", {}).get("content") or "").strip() if choices else ""
+        if not text:
+            finish_reason = choices[0].get("finish_reason", "unknown") if choices else "no_choices"
+            raise ValueError(f"Groq returned an empty completion (finish_reason={finish_reason}).")
         record.update(response=text, status="success", latency_ms=round((time.perf_counter() - started) * 1000))
         store.append_jsonl("agent_calls", record)
         return text or None

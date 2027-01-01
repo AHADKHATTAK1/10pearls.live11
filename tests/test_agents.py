@@ -139,6 +139,29 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertIn("do not invent current conditions", system_prompt)
         self.assertGreaterEqual(request["max_tokens"], 500)
 
+    def test_empty_groq_completion_is_logged_as_a_failure(self):
+        class CallStore:
+            def __init__(self):
+                self.records = {}
+
+            def append_jsonl(self, name, record):
+                self.records.setdefault(name, []).append(record)
+
+        response = Mock()
+        response.json.return_value = {
+            "choices": [{"message": {"content": ""}, "finish_reason": "length"}],
+        }
+        store = CallStore()
+
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test-key"}, clear=True):
+            with patch.object(agents.requests, "post", return_value=response):
+                result = agents._call_groq("report prompt", store)
+
+        self.assertIsNone(result)
+        self.assertEqual(store.records["agent_calls"][0]["status"], "failed")
+        self.assertEqual(store.records["failed_agent_calls"][0]["status"], "failed")
+        self.assertIn("finish_reason=length", store.records["failed_agent_calls"][0]["error"])
+
     def test_empty_forecast_does_not_reuse_or_generate_a_news_report(self):
         class ReportStore:
             def __init__(self):
