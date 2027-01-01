@@ -1,13 +1,11 @@
 {
   "active_sources": [
     "open_meteo_forecast",
-    "open_meteo_air_quality",
-    "aqicn_live_observation"
+    "open_meteo_air_quality"
   ],
   "sources_used": [
     "open_meteo_forecast",
-    "open_meteo_air_quality",
-    "aqicn_live_observation"
+    "open_meteo_air_quality"
   ],
   "fusion_strategy": "Provider forecasts are kept separate from historical training data. Historical weather uses Open-Meteo reanalysis, AQI uses its historical archive, and UV/rain probability use explicitly tagged archived forecast values.",
   "strategy": "Forward-fill only; no future values are used to impute earlier rows. Leading gaps remain missing for model-time imputation.",

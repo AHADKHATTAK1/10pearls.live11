@@ -279,10 +279,10 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
         # Forward-fill only; linear interpolation would use later observations.
         df[c] = df[c].ffill()
     local = df["timestamp"].dt.tz_convert(SETTINGS.timezone)
-    df["hour"], df["day"], df["month"], df["day_of_week"] = local.dt.hour, local.dt.day, local.dt.month, local.dt.dayofweek
+    df["hour"], df["day"], df["month"], df["day_of_week"] = local.dt.hour, local.dt.day, local.dt.month, local.dt.day_of_week
     df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
     df["hour_sin"], df["hour_cos"] = np.sin(2*np.pi*df.hour/24), np.cos(2*np.pi*df.hour/24)
-    df["doy_sin"], df["doy_cos"] = np.sin(2*np.pi*local.dt.dayofyear/365.25), np.cos(2*np.pi*local.dt.dayofyear/365.25)
+    df["doy_sin"], df["doy_cos"] = np.sin(2*np.pi*local.dt.day_of_year/365.25), np.cos(2*np.pi*local.dt.day_of_year/365.25)
     df["wind_dir_sin"], df["wind_dir_cos"] = np.sin(np.deg2rad(df.wind_direction)), np.cos(np.deg2rad(df.wind_direction))
     for c in METRIC_COLUMNS:
         df[f"{c}_change_1h"] = df[c].diff().fillna(0)

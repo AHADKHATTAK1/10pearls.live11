@@ -141,7 +141,7 @@ def _predict(family: str, model: Any, matrix: np.ndarray, targets: np.ndarray, o
     raise ValueError(f"Unknown model family: {family}")
 
 
-def _load_previous() -> dict[str, Any]:
+def _load_previous(feature_columns: list[str] | None = None) -> dict[str, Any]:
     if not ARTIFACT_PATH.exists():
         return {}
     try:
@@ -150,7 +150,11 @@ def _load_previous() -> dict[str, Any]:
         if not metadata.get("training_sources"):
             return {}
         value = joblib.load(ARTIFACT_PATH)
-        return value if isinstance(value, dict) else {}
+        if not isinstance(value, dict):
+            return {}
+        if feature_columns is not None and value.get("feature_cols") != feature_columns:
+            return {}
+        return value
     except Exception:
         return {}
 
@@ -164,14 +168,14 @@ def train() -> dict[str, Any]:
     if len(frame) < 24 * 3:
         raise SystemExit("At least 72 observed hourly rows are needed for 24-hour training.")
 
-    feature_columns = [
+    feature_columns = sorted(
         column for column in frame.select_dtypes(include=[np.number]).columns
         if column not in {"timestamp"}
-    ]
+    )
     matrix_frame = frame[feature_columns].replace([np.inf, -np.inf], np.nan)
     matrix_frame = matrix_frame.fillna(matrix_frame.median()).fillna(0.0)
     matrix = matrix_frame.to_numpy(dtype=float)
-    previous_bundle = _load_previous()
+    previous_bundle = _load_previous(feature_columns)
     previous_models = previous_bundle.get("models", {})
     candidates = ("ridge", "random_forest", "sarimax", "lstm", "attention")
     family_results: dict[str, dict[str, Any]] = {name: {"per_metric": {}, "status": "available"} for name in candidates}

@@ -18,10 +18,18 @@
   var loading = false;
   var selectedLocation = null;
 
+  function setStatus(message, tone) {
+    status.textContent = message || "";
+    status.className = "status" + (tone ? " is-" + tone : "");
+  }
+
   function setLoading(value) {
     loading = value;
     viewButton.disabled = value;
     liveButton.disabled = value;
+    liveButton.classList.toggle("is-spinning", value);
+    var finder = document.querySelector(".city-finder");
+    if (finder) finder.setAttribute("aria-busy", String(value));
     select.disabled = value;
     searchInput.disabled = value;
     searchButton.disabled = value;
@@ -109,7 +117,7 @@
     var cityName = selectedLocation
       ? selectedLocation.name
       : cityNames[cityId] || "selected city";
-    status.textContent = "Loading " + cityName + " forecast, history and alerts…";
+    setStatus("Loading " + cityName + " forecast, history and alerts…", "loading");
     document.getElementById("live-status").textContent = "Fetching current city data…";
     setLoading(true);
     fetch("/api/live", {
@@ -143,13 +151,16 @@
           hour: "2-digit",
           minute: "2-digit"
         }).format(new Date(payload.generated_at)) + ".";
-      status.textContent = completed;
+      setStatus(completed, "ok");
       document.getElementById("live-status").textContent = completed;
     }).catch(function (error) {
       var current = window.snapshot && window.snapshot.city_id || "islamabad";
-      if (cityNames[current]) select.value = current;
-      status.textContent = "Couldn't load " + cityName + ": " + error.message +
-        ". The previous city view is still shown.";
+      if (cityNames[current]) {
+        select.value = current;
+        selectedLocation = null;
+      }
+      setStatus("Couldn't load " + cityName + ": " + error.message +
+        ". The previous city view is still shown.", "error");
       document.getElementById("live-status").textContent = "Previous city view kept; retry when the service is available.";
     }).finally(function () {
       setLoading(false);
@@ -160,12 +171,12 @@
     if (loading) return;
     var query = searchInput.value.trim();
     if (query.length < 2) {
-      status.textContent = "Enter at least two characters to search worldwide.";
+      setStatus("Enter at least two characters to search worldwide.", "error");
       searchInput.focus();
       return;
     }
     results.replaceChildren();
-    status.textContent = "Searching worldwide for " + query + "…";
+    setStatus("Searching worldwide for " + query + "…", "loading");
     setLoading(true);
     fetch("/api/cities?q=" + encodeURIComponent(query), {
       headers: {"Accept": "application/json"}
@@ -191,7 +202,7 @@
         empty.className = "empty";
         empty.textContent = "No matching locations found. Try a nearby city or a more specific name.";
         results.appendChild(empty);
-        status.textContent = "No matching locations found.";
+        setStatus("No matching locations found.", "");
         return;
       }
       locations.forEach(function (location) {
@@ -218,10 +229,10 @@
         });
         results.appendChild(button);
       });
-      status.textContent = "Choose a location to load its forecast and dashboard details.";
+      setStatus("Choose a location to load its forecast and dashboard details.", "ok");
     }).catch(function (error) {
-      status.textContent = "Worldwide search failed: " + error.message +
-        ". The current dashboard view is unchanged.";
+      setStatus("Worldwide search failed: " + error.message +
+        ". The current dashboard view is unchanged.", "error");
     }).finally(function () {
       setLoading(false);
     });
@@ -234,6 +245,9 @@
     if (event.key === "Enter") {
       event.preventDefault();
       searchWorld();
+    } else if (event.key === "Escape") {
+      results.replaceChildren();
+      setStatus("", "");
     }
   });
   select.addEventListener("change", function () {

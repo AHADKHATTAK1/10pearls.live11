@@ -3,119 +3,2062 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf3f8">
+  <meta name="theme-color" content="#eef3f8">
   <meta name="description" content="Search cities worldwide for 24-hour weather, air quality, alerts, reports, history, and model insights.">
   <title>AgentWeather · Worldwide city forecasts</title>
   <style>
-    :root{color-scheme:light;--ink:#142a40;--muted:#5f7488;--line:#d9e4ec;--teal:#087f8c;--shadow:0 10px 26px rgba(21,49,75,.08);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 8% 0,rgba(34,184,199,.11),transparent 31%),radial-gradient(ellipse at 94% 4%,rgba(59,130,246,.08),transparent 28%),linear-gradient(180deg,#f5f8fc,#edf3f8);min-height:100vh}button,input,select{font:inherit}
-    .shell{width:min(1420px,100% - 40px);margin:auto;padding:22px 0 46px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 2px 18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:white;font-size:22px;background:linear-gradient(145deg,#0b6475,#20b5bd);box-shadow:0 7px 18px #087f8c3d}.brand-name{font-size:1.08rem;font-weight:800;letter-spacing:-.045em}.kicker{margin-top:3px;color:var(--muted);font-size:.62rem;font-weight:750;letter-spacing:.16em}.pill{display:flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:white;color:#425d73;font-size:.8rem;font-weight:650}.dot{width:8px;height:8px;border-radius:50%;background:#19a974;box-shadow:0 0 0 4px #19a97422}
-    .hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 34px;border:1px solid #ffffff33;border-radius:26px;color:white;background:radial-gradient(ellipse at 90% 0,#47dce059,transparent 34%),linear-gradient(120deg,#102541,#123c5b 56%,#087f8c 120%);box-shadow:0 18px 46px #10314d33}.hero h1{margin:8px 0 2px;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.045em}.eyebrow{color:#b7dbe4;font-size:.7rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.summary{color:#d3e5ec;font-size:.92rem}.temperature{display:flex;align-items:center;gap:14px;margin-top:11px}.temp{font-size:clamp(3.3rem,7vw,5.2rem);font-weight:750;line-height:1;letter-spacing:-.085em}.temp-detail{display:grid;gap:4px;color:#d7e9ef;font-size:.87rem}.hero-meta{min-width:230px;padding:13px 16px;border:1px solid #ffffff30;border-radius:15px;background:#06182b44;font-size:.79rem;line-height:1.8}.hero-meta strong{display:block;color:white;font-weight:650}
-    .heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:22px 2px 11px}.heading h2{margin:0;color:#163650;font-size:1.05rem;font-weight:800;letter-spacing:-.035em}.heading p{margin:4px 0 0;color:var(--muted);font-size:.78rem}.overview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.metric{min-width:0;min-height:138px;padding:15px;border:1px solid #cbd9e5;border-radius:17px;background:white;box-shadow:var(--shadow)}.metric-label{display:flex;align-items:center;gap:9px;color:#425b72;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.icon{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;border-radius:10px;background:#e5f5f5;color:var(--teal);font-size:.78rem;font-weight:800}.metric:nth-child(2) .icon{background:#fff0e8;color:#c45c27}.metric:nth-child(3) .icon{background:#eaf4fc;color:#3283be}.metric:nth-child(4) .icon{background:#e9f4f5;color:#407d8d}.metric:nth-child(5) .icon{background:#fff5df;color:#a66d13}.metric:nth-child(6) .icon{background:#edf0ff;color:#4e6cc0}.metric-value{margin-top:12px;color:#102d48;font-size:clamp(1.1rem,1.5vw,1.45rem);font-weight:800;letter-spacing:-.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric-note{min-height:1.3em;margin-top:5px;color:#526a7f;font-size:.72rem;line-height:1.4}
-    .tabs{position:sticky;top:8px;z-index:5;display:flex;gap:5px;overflow:auto;margin:20px 0 14px;padding:6px;border:1px solid #cbd9e5;border-radius:16px;background:#fffffff5;box-shadow:0 7px 20px #18375417;scrollbar-width:thin}.tab{flex:0 0 auto;padding:10px 14px;border:1px solid transparent;border-radius:10px;background:#f2f6fa;color:#344d63;font-size:.82rem;font-weight:700;white-space:nowrap;cursor:pointer}.tab:hover{color:#086d78;background:#e5f4f5}.tab[aria-selected=true]{color:white;background:linear-gradient(135deg,#123650,#087f8c);box-shadow:0 4px 11px #087f8c3d}    .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #45bdc5;outline-offset:2px}.panel[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-width:0;padding:19px;border:1px solid #d5e1eb;border-radius:18px;background:white;box-shadow:var(--shadow)}.card h2{margin:0 0 6px;color:#173650;font-size:.98rem;letter-spacing:-.02em}.sub{margin:0 0 12px;color:var(--muted);font-size:.78rem}.table-wrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;font-size:.8rem}th,td{padding:10px 9px;border-bottom:1px solid #e7edf2;text-align:left;white-space:nowrap}th{color:#52697d;font-size:.67rem;letter-spacing:.055em;text-transform:uppercase;background:#f7fafc}td{color:#263e53}.empty{padding:16px;border:1px dashed #b9c9d7;border-radius:13px;color:#526a7f;background:#f7fafc;font-size:.85rem;line-height:1.5}.alert{margin:9px 0;padding:13px 15px;border:1px solid #f3d29c;border-radius:13px;background:#fff8e9;color:#573c16}.alert.high{border-color:#efb8b8;background:#fff0f0;color:#722b2b}.advisories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.advisory{padding:13px;border:1px solid #dce7ee;border-radius:13px;background:#f7fafc}.advisory strong{color:#163650;font-size:.78rem}.advisory p{margin:5px 0 0;color:var(--muted);font-size:.76rem}        .search-row{display:flex;flex-wrap:wrap;gap:9px;max-width:900px;margin:12px 0}.search-row input,.search-row select{flex:1;min-width:180px;padding:11px 13px;border:1px solid #becdda;border-radius:11px;background:white;color:var(--ink)}.primary,.secondary{padding:11px 15px;border:0;border-radius:11px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(135deg,#123650,#087f8c);color:white}.secondary{border:1px solid #becdda;background:#f7fafc;color:#344d63}.status{min-height:1.5em;color:var(--muted);font-size:.8rem}.mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.mini{padding:13px;border:1px solid #dce7ee;border-radius:13px;background:#f7fafc}.mini span{display:block;color:var(--muted);font-size:.7rem}.mini strong{display:block;margin-top:5px;color:#163650;font-size:1.02rem}.chart{display:block;width:100%;height:240px}.footer{padding:20px 4px 0;color:#64798b;font-size:.75rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}.page-nav{position:sticky;top:12px;padding:10px;border:1px solid #d5e1eb;border-radius:18px;background:#ffffffd9;box-shadow:var(--shadow)}.nav-caption{padding:7px 10px 10px;color:#76899a;font-size:.64rem;font-weight:800;letter-spacing:.13em}.tabs{position:static;display:grid;gap:5px;overflow:visible;margin:0;padding:0;border:0;background:transparent;box-shadow:none}.tab{width:100%;text-align:left;white-space:normal}.page-content{min-width:0}.panel>.grid{margin-bottom:14px}
-    @media(max-width:800px){.workspace{grid-template-columns:1fr;gap:10px}.page-nav{top:4px;z-index:6;padding:6px}.nav-caption{display:none}.tabs{display:flex;overflow:auto;margin:0;padding:0}.tab{width:auto;text-align:center;white-space:nowrap}}
-    .city-finder{margin:15px 0 18px;padding:16px 18px;border:1px solid #cfdae6;border-radius:18px;background:linear-gradient(120deg,#ffffff,#f5fafc);box-shadow:var(--shadow)}.finder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.finder-heading strong,.finder-heading span{display:block}.finder-heading strong{color:#163650;font-size:.95rem}.finder-heading div>span{margin-top:3px;color:var(--muted);font-size:.76rem}.finder-tag{padding:6px 9px;border-radius:999px;background:#e6f5f3;color:#087f8c;font-size:.62rem;font-weight:800;letter-spacing:.08em}.city-finder .search-row{max-width:none;margin:11px 0 4px}.city-finder input{min-height:44px}.city-finder .status:empty{display:none}.city-finder #city-results:empty{display:none}.city-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}.city-shortcut{padding:12px 14px;border:1px solid #dce7ee;border-radius:12px;background:#f7fafc;color:#23455f;font-weight:700;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}.city-shortcut:hover{transform:translateY(-1px);border-color:#90c7cb;background:#ecf8f7}
-    @media(max-width:680px){.city-finder{padding:14px}.city-finder .search-row{display:grid;grid-template-columns:1fr}.city-finder .search-row input,.city-finder .search-row button{width:100%}.finder-tag{font-size:.55rem}}
-    @media(max-width:1100px){.overview{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:26px}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.shell{width:min(100% - 24px,1420px);padding-top:14px}.masthead{align-items:flex-start}.pill{font-size:.68rem;padding:8px 9px}.hero{align-items:flex-start;flex-direction:column;padding:22px;border-radius:21px}.hero-meta{width:100%;min-width:0}.overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{min-height:125px;padding:12px}.metric-label{font-size:.59rem;letter-spacing:.045em}.metric-value{font-size:1.12rem}.grid{grid-template-columns:1fr}.advisories{grid-template-columns:1fr}.tabs{top:4px}.heading{align-items:flex-start;flex-direction:column}.card{padding:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-    :root{--ink:#12263a;--muted:#61758a;--line:#d8e3ec;--teal:#087f8c;--shadow:0 12px 30px rgba(20,48,72,.075)}
-    body{background:radial-gradient(ellipse at 2% 5%,rgba(38,185,190,.13),transparent 28%),radial-gradient(ellipse at 98% 0,rgba(65,132,205,.12),transparent 30%),linear-gradient(180deg,#f6f9fc,#edf3f8)}
-    .shell{width:min(1440px,100% - 48px);padding:24px 0 52px}
-    .masthead{margin-bottom:20px;padding:12px 16px;border:1px solid rgba(207,221,233,.82);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 8px 24px rgba(24,56,82,.055);backdrop-filter:blur(14px)}
-    .brand-name{font-size:1.16rem;letter-spacing:-.055em}.kicker{letter-spacing:.18em}
-    .pill{border-color:#d6e3eb;background:#fff;box-shadow:0 3px 10px rgba(24,56,82,.045)}
-    .city-finder{margin:0 0 18px;padding:19px 21px;border-color:#d3e1eb;border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.96),rgba(243,250,251,.96));box-shadow:0 10px 28px rgba(24,56,82,.065)}
-    .finder-heading strong{font-size:1rem;letter-spacing:-.02em}.finder-tag{padding:7px 11px;font-size:.65rem}
-    .city-finder input{border-color:#c8d6e1;box-shadow:inset 0 1px 2px rgba(24,56,82,.025);transition:border-color .18s ease,box-shadow .18s ease}
-    .city-finder input:focus{border-color:#0b8d98;box-shadow:0 0 0 4px rgba(8,127,140,.12);outline:none}
-    .hero{min-height:275px;padding:34px 38px;border:1px solid rgba(255,255,255,.25);border-radius:28px;background:radial-gradient(ellipse at 82% 4%,rgba(73,224,220,.25),transparent 28%),linear-gradient(120deg,#102b47 0%,#124263 54%,#087f8c 115%);box-shadow:0 22px 48px rgba(16,49,77,.2)}
-    .hero::after{position:absolute;top:-150px;right:26%;width:320px;height:320px;border:1px solid rgba(255,255,255,.12);border-radius:50%;content:"";pointer-events:none}
-    .hero>div:first-child{position:relative;z-index:1}.hero h1{max-width:720px;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15}
-    .eyebrow{letter-spacing:.16em}.summary{max-width:600px;line-height:1.55}
-    .temp{font-size:clamp(4rem,8vw,5.8rem);font-weight:800}.hero-meta{position:relative;z-index:1;min-width:250px;padding:11px;border-color:rgba(255,255,255,.2);border-radius:18px;background:rgba(5,27,45,.28);backdrop-filter:blur(10px)}
-    .hero-meta>div{padding:8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.045);line-height:1.55}.hero-meta>div+div{margin-top:6px}
-    .heading{margin-top:28px;margin-bottom:13px}.heading h2{font-size:1.2rem;letter-spacing:-.045em}.heading p{font-size:.84rem}
-    .overview{gap:13px}.metric{position:relative;overflow:hidden;min-height:132px;padding:16px;border-color:#dbe5ed;border-radius:19px;background:linear-gradient(165deg,#fff,#fbfdff);box-shadow:0 8px 22px rgba(24,56,82,.055);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-    .metric:hover{transform:translateY(-3px);border-color:#b9d1df;box-shadow:0 14px 28px rgba(24,56,82,.1)}
-    .metric-label{font-size:.67rem;letter-spacing:.09em}.icon{width:34px;height:34px;flex-basis:34px;border-radius:11px}
-    .metric-value{margin-top:14px;font-size:clamp(1.15rem,1.55vw,1.5rem)}.metric-note{font-size:.75rem}
-    .workspace{gap:18px}.page-nav{padding:12px;border-color:#d6e2eb;border-radius:19px;background:rgba(255,255,255,.86);box-shadow:0 9px 24px rgba(24,56,82,.06);backdrop-filter:blur(12px)}
-    .nav-caption{padding:8px 11px 12px;letter-spacing:.15em}.tabs{gap:6px}.tab{padding:11px 12px;border-radius:11px;font-size:.84rem;transition:background .16s ease,color .16s ease,transform .16s ease}
-    .tab:hover{transform:translateX(2px)}.tab[aria-selected=true]{background:linear-gradient(120deg,#123650,#087f8c);box-shadow:0 5px 13px rgba(8,127,140,.2)}
-    .panel>.grid{gap:16px}.card{padding:21px;border-color:#dce6ee;border-radius:20px;box-shadow:0 9px 26px rgba(24,56,82,.055)}
-    .card h2{font-size:1.04rem;letter-spacing:-.035em}.sub{font-size:.81rem;line-height:1.5}
-    table{font-size:.82rem}th{position:sticky;top:0;z-index:1;background:#f3f7fa}th,td{padding:11px 10px}tbody tr:hover{background:#f6fafc}
-    .alert,.empty,.advisory{border-radius:15px}.advisory{padding:15px}.mini{border-radius:15px}
-    .city-shortcut{padding:13px 15px;border-color:#d8e4ec;background:linear-gradient(150deg,#fff,#f7fafc);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-    .city-shortcut:hover{transform:translateY(-2px);border-color:#9bcbd0;box-shadow:0 8px 18px rgba(8,127,140,.09)}
-    .city-shortcut[aria-pressed=true]{border-color:#0b8d98;background:linear-gradient(145deg,#e7f7f5,#fff);color:#087f8c;box-shadow:0 5px 13px rgba(8,127,140,.11)}
-    .city-shortcut:disabled{opacity:.6;cursor:wait}.city-finder select:disabled{opacity:.7;cursor:wait}
-    .city-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:6px 0}
-    .city-result{padding:11px 13px;border:1px solid #dce7ee;border-radius:12px;background:#fff;color:#23455f;text-align:left;cursor:pointer}
-    .city-result strong,.city-result span{display:block}.city-result span{margin-top:3px;color:var(--muted);font-size:.75rem}
-    .city-result:hover{border-color:#90c7cb;background:#ecf8f7}.city-result:disabled{opacity:.6;cursor:wait}
-    #search-world{position:relative;padding-left:40px}
-    #search-world::before{position:absolute;top:calc(50% - 8px);left:15px;width:14px;height:14px;border:2px solid currentColor;border-radius:50%;content:""}
-    #search-world::after{position:absolute;top:calc(50% + 4px);left:27px;width:7px;height:2px;background:currentColor;content:"";transform:rotate(45deg);transform-origin:left center}
-    .primary,.secondary{min-height:44px;border-radius:12px;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
-    .primary:hover,.secondary:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(22,57,79,.12);filter:brightness(1.025)}
-    .status{font-size:.82rem;line-height:1.5}.footer{margin-top:12px;padding-top:18px;border-top:1px solid #d8e3ec;font-size:.78rem}
-    .live-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:17px 2px 6px;padding:14px 17px;border:1px solid #d6e2eb;border-radius:16px;background:#ffffffd9;box-shadow:var(--shadow)}.live-controls strong,.live-controls span{display:block}.live-controls strong{font-size:.88rem;color:#173650}.live-controls span{margin-top:4px;color:var(--muted);font-size:.76rem}.live-controls button:disabled{opacity:.65;cursor:wait}
-    @media(max-width:1100px){.overview{gap:11px}.workspace{gap:13px}.card{padding:18px}}
-    @media(max-width:800px){.workspace{grid-template-columns:minmax(0,1fr)}.page-nav{min-width:0;padding:8px}.workspace .tabs{display:flex;width:100%;min-width:0;overflow-x:auto;flex-wrap:nowrap}.workspace .tab{width:auto;flex:0 0 auto}.tab:hover{transform:none}}
-    @media(max-width:680px){.shell{width:min(100% - 24px,1440px);padding-top:14px}.masthead{padding:10px 12px;border-radius:15px}.brand-name{font-size:1.02rem}.city-finder{padding:15px;border-radius:17px}.finder-heading{align-items:flex-start}.hero{min-height:0;padding:23px;border-radius:22px}.hero::after{top:-190px;right:-80px;width:280px;height:280px}.hero h1{font-size:1.65rem}.temp{font-size:4rem}.hero-meta{display:grid;grid-template-columns:1fr;gap:6px;padding:9px}.hero-meta>div+div{margin-top:0}.overview{gap:9px}.metric{min-height:122px;padding:12px;border-radius:15px}.metric:hover{transform:none}.metric-label{font-size:.57rem;letter-spacing:.055em}.icon{width:29px;height:29px;flex-basis:29px}.metric-value{font-size:1.08rem}.metric-note{font-size:.69rem}.page-nav{border-radius:15px}.tabs{gap:5px}.tab{padding:9px 11px;font-size:.77rem}.card{padding:15px;border-radius:16px}.footer{padding-top:14px}}
+    :root {
+      color-scheme: light;
+      --bg: #eef3f8;
+      --bg-top: #f7fafd;
+      --surface: #ffffff;
+      --surface-soft: #f5f9fc;
+      --surface-glass: rgba(255, 255, 255, 0.84);
+      --ink: #0f2438;
+      --ink-soft: #314960;
+      --muted: #5c7185;
+      --line: #d6e2ec;
+      --line-strong: #c1d1df;
+      --teal: #087f8c;
+      --teal-bright: #19a8b3;
+      --teal-soft: #e6f6f7;
+      --blue: #2579b8;
+      --blue-soft: #eaf4fc;
+      --amber: #c96424;
+      --amber-soft: #fff2e8;
+      --good: #15803d;
+      --good-bg: #ecfdf3;
+      --good-line: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fff8eb;
+      --warn-line: #fcd9a0;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-line: #fecaca;
+      --shadow-sm: 0 4px 14px rgba(15, 36, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 36, 56, 0.075);
+      --shadow-lg: 0 20px 50px rgba(12, 42, 68, 0.22);
+      --radius-sm: 11px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1521;
+      --bg-top: #0f1d2e;
+      --surface: #122133;
+      --surface-soft: #17293e;
+      --surface-glass: rgba(18, 33, 51, 0.86);
+      --ink: #ecf3f9;
+      --ink-soft: #c5d6e6;
+      --muted: #8ea4ba;
+      --line: #23384f;
+      --line-strong: #314b66;
+      --teal: #2dc1cb;
+      --teal-bright: #4ad4dd;
+      --teal-soft: rgba(45, 193, 203, 0.14);
+      --blue: #58a9e8;
+      --blue-soft: rgba(88, 169, 232, 0.14);
+      --amber: #f0954d;
+      --amber-soft: rgba(240, 149, 77, 0.14);
+      --good: #4ade80;
+      --good-bg: rgba(34, 197, 94, 0.13);
+      --good-line: rgba(74, 222, 128, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-line: rgba(251, 191, 36, 0.35);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --bad-line: rgba(248, 113, 113, 0.35);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 46% 32% at 4% 0%, rgba(25, 168, 179, 0.13), transparent 70%),
+        radial-gradient(ellipse 42% 30% at 96% 2%, rgba(56, 130, 220, 0.11), transparent 68%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+
+    .tabular,
+    .temp,
+    .metric-value,
+    td,
+    .mini strong { font-variant-numeric: tabular-nums; }
+
+    .shell {
+      width: min(1440px, 100% - 44px);
+      margin: 0 auto;
+      padding: 20px 0 54px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface-glass);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(145deg, #0b5d70, #1bb0b9);
+      box-shadow: 0 8px 18px rgba(8, 127, 140, 0.28);
+    }
+
+    .mark svg { width: 22px; height: 22px; }
+
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+
+    .kicker {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      font-weight: 650;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 36, 56, 0.04);
+    }
+
+    .dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+      flex: 0 0 8px;
+    }
+
+    .dot.pulse::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid #16a34a;
+      opacity: 0;
+      animation: livePulse 2.4s ease-out infinite;
+    }
+
+    @keyframes livePulse {
+      0% { transform: scale(0.8); opacity: 0.65; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg { width: 17px; height: 17px; }
+
+    /* City finder */
+    .city-finder {
+      margin: 0 0 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface-glass);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .finder-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .finder-heading strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .finder-heading div > span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .finder-tag {
+      padding: 5px 10px;
+      border: 1px solid rgba(8, 127, 140, 0.22);
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .finder-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 17px;
+      height: 17px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-row input,
+    .search-row select {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-field input { padding-left: 40px; }
+
+    .search-row input::placeholder { color: var(--muted); opacity: 0.85; }
+
+    .search-row input:focus,
+    .search-row select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3.5px rgba(8, 127, 140, 0.16);
+    }
+
+    .search-row input:disabled,
+    .search-row select:disabled { opacity: 0.65; cursor: wait; }
+
+    .primary,
+    .secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary {
+      color: #fff;
+      background: linear-gradient(135deg, #10324f, #087f8c);
+      box-shadow: 0 5px 14px rgba(8, 127, 140, 0.22);
+    }
+
+    .primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 18px rgba(8, 127, 140, 0.28);
+    }
+
+    .secondary {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+
+    .secondary:hover:not(:disabled) {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .primary:disabled,
+    .secondary:disabled { opacity: 0.62; cursor: wait; transform: none; }
+
+    .primary svg,
+    .secondary svg { width: 16px; height: 16px; flex: 0 0 16px; }
+
+    .is-spinning svg { animation: spin 0.85s linear infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .city-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .city-results:empty { display: none; }
+
+    .city-result {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      animation: fadeUp 0.2s ease both;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .city-result strong { display: block; font-size: 0.88rem; }
+    .city-result span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75rem; }
+    .city-result::after {
+      content: "→";
+      color: var(--muted);
+      font-weight: 700;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .city-result:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      transform: translateY(-1px);
+    }
+    .city-result:hover:not(:disabled)::after { transform: translateX(3px); color: var(--teal); }
+    .city-result:disabled { opacity: 0.6; cursor: wait; }
+
+    .city-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .city-shortcut {
+      flex: 1 1 108px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .city-shortcut:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--teal-bright);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .city-shortcut[aria-pressed="true"] {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      box-shadow: 0 3px 10px rgba(8, 127, 140, 0.14);
+    }
+
+    .city-shortcut:disabled { opacity: 0.6; cursor: wait; }
+
+    .status {
+      min-height: 0;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status:empty { display: none; }
+    .status.is-error { color: var(--bad); }
+    .status.is-ok { color: var(--good); }
+    .status.is-loading { color: var(--teal); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(248px, 290px);
+      align-items: center;
+      gap: 28px;
+      min-height: 256px;
+      padding: 32px 36px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-xl);
+      color: #fff;
+      background:
+        radial-gradient(ellipse 45% 65% at 86% 6%, rgba(86, 234, 228, 0.28), transparent 62%),
+        radial-gradient(ellipse 35% 55% at 10% 100%, rgba(25, 130, 196, 0.25), transparent 68%),
+        linear-gradient(122deg, #0d233a 0%, #113c5d 52%, #087a87 118%);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      top: -190px;
+      right: 20%;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      bottom: -130px;
+      right: 30%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-main { position: relative; z-index: 1; min-width: 0; }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .eyebrow {
+      color: #bde0e8;
+      font-size: 0.69rem;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-badge:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .hero-badge.ok { border-color: rgba(110, 231, 183, 0.48); background: rgba(16, 185, 129, 0.22); }
+    .hero-badge.warn { border-color: rgba(252, 211, 77, 0.58); background: rgba(245, 158, 11, 0.28); }
+    .hero-badge.bad { border-color: rgba(252, 165, 165, 0.62); background: rgba(239, 68, 68, 0.3); }
+
+    .hero h1 {
+      margin: 10px 0 4px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.13;
+    }
+
+    .summary {
+      max-width: 620px;
+      color: #d6e8ef;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .temperature {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .temp {
+      font-size: clamp(3.6rem, 7.2vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+
+    .temp-detail {
+      display: grid;
+      gap: 7px;
+      color: #e0eff4;
+      font-size: 0.88rem;
+    }
+
+    .aqi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 750;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .aqi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      background: rgba(5, 22, 38, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.75rem;
+    }
+
+    .hero-meta > div {
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #b7d3de;
+      line-height: 1.45;
+    }
+
+    .hero-meta strong {
+      display: block;
+      margin-top: 2px;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    /* Live bar */
+    .live-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 15px 0 4px;
+      padding: 13px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-glass);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+
+    .live-controls strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .live-controls span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Overview KPIs */
+    .heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 24px 2px 12px;
+    }
+
+    .heading h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 150px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .metric:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .icon svg { width: 18px; height: 18px; }
+    .metric[data-kind="temp"] .icon { background: var(--amber-soft); color: var(--amber); }
+    .metric[data-kind="rain"] .icon { background: var(--blue-soft); color: var(--blue); }
+    .metric[data-kind="humidity"] .icon { background: var(--teal-soft); color: var(--teal); }
+    .metric[data-kind="uv"] .icon { background: rgba(217, 119, 6, 0.12); color: #d97706; }
+    .metric[data-kind="wind"] .icon { background: rgba(99, 102, 241, 0.12); color: #4f46e5; }
+
+    :root[data-theme="dark"] .metric[data-kind="uv"] .icon { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
+    :root[data-theme="dark"] .metric[data-kind="wind"] .icon { color: #818cf8; background: rgba(129, 140, 248, 0.16); }
+
+    .metric-value {
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: clamp(1.22rem, 1.65vw, 1.52rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-note {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.38;
+      flex: 1;
+    }
+
+    .gauge {
+      position: relative;
+      height: 5px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-marker {
+      position: absolute;
+      top: -1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--amber);
+      transform: translateX(-50%);
+    }
+
+    /* Skeleton loader */
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 1.25s infinite;
+    }
+
+    :root[data-theme="dark"] .skeleton::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    }
+
+    @keyframes shimmer { to { transform: translateX(100%); } }
+
+    .metric-skeleton { min-height: 150px; }
+
+    /* Workspace & Nav */
+    .workspace {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .page-nav {
+      position: sticky;
+      top: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--surface-glass);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-caption {
+      padding: 6px 10px 10px;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .tabs {
+      display: grid;
+      gap: 5px;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tab svg { width: 16px; height: 16px; flex: 0 0 16px; opacity: 0.82; }
+
+    .tab:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+      transform: translateX(2px);
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fff;
+      font-weight: 700;
+      background: linear-gradient(125deg, #10324f, #087f8c);
+      box-shadow: 0 6px 15px rgba(8, 127, 140, 0.24);
+    }
+
+    .tab[aria-selected="true"] svg { opacity: 1; }
+
+    .tab:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--teal-bright);
+      outline-offset: 2px;
+    }
+
+    .page-content { min-width: 0; }
+
+    .panel { animation: fadeUp 0.22s ease both; }
+    .panel[hidden] { display: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel > .grid { margin-bottom: 16px; }
+
+    .card {
+      min-width: 0;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: 1.03rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .card h3 {
+      margin: 18px 0 9px;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .sub {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .card-header .sub { margin-bottom: 0; }
+
+    .legend-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .legend-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Charts */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .chart {
+      display: block;
+      width: 100%;
+      height: 290px;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 4;
+      min-width: 148px;
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      color: var(--ink);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -106%);
+      transition: opacity 0.12s ease;
+    }
+
+    .chart-tooltip.visible { opacity: 1; }
+    .chart-tooltip strong { display: block; margin-bottom: 2px; font-size: 0.78rem; }
+    .chart-tooltip-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); }
+    .chart-tooltip-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      scrollbar-width: thin;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    td { color: var(--ink-soft); }
+    tbody tr:hover td { background: var(--surface-soft); }
+
+    .cell-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-good { background: var(--good-bg); color: var(--good); border-color: var(--good-line); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+    .badge-info { background: var(--blue-soft); color: var(--blue); border-color: rgba(37, 121, 184, 0.25); }
+    .badge-muted { background: var(--surface-soft); color: var(--muted); border-color: var(--line); }
+
+    /* Report & alerts */
+    .report-body {
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .report-body p { margin: 0 0 11px; }
+    .report-body p:last-child { margin-bottom: 0; }
+    .report-body strong { color: var(--ink); font-weight: 750; }
+
+    .empty {
+      padding: 15px 16px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 13px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .alert {
+      margin: 10px 0;
+      padding: 13px 15px;
+      border: 1px solid var(--warn-line);
+      border-left: 4px solid #d97706;
+      border-radius: 13px;
+      background: var(--warn-bg);
+      color: var(--ink);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .alert.high {
+      border-color: var(--bad-line);
+      border-left-color: #dc2626;
+      background: var(--bad-bg);
+    }
+
+    .alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .advisories {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .advisory {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-soft);
+    }
+
+    .advisory strong { display: block; color: var(--ink); font-size: 0.82rem; font-weight: 750; }
+    .advisory p { margin: 6px 0 0; color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+    /* Mini KPIs */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+
+    .mini {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini span { display: block; color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+    .mini strong { display: block; margin-top: 6px; color: var(--ink); font-size: 1.08rem; font-weight: 800; }
+
+    .mt-card { margin-top: 16px; }
+    .mt-sm { margin-top: 12px; }
+
+    .footer {
+      margin-top: 28px;
+      padding: 18px 4px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .finder-controls { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 26px; }
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .page-nav { top: 6px; z-index: 6; padding: 7px; }
+      .nav-caption { display: none; }
+      .tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        scrollbar-width: thin;
+      }
+      .tab { width: auto; flex: 0 0 auto; white-space: nowrap; }
+      .tab:hover { transform: none; }
+      .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 22px, 1440px); padding-top: 12px; }
+      .masthead { padding: 10px 12px; border-radius: 15px; }
+      .brand-name { font-size: 1rem; }
+      .pill { font-size: 0.7rem; padding: 7px 10px; }
+      .city-finder { padding: 15px; border-radius: 18px; }
+      .finder-heading { align-items: flex-start; }
+      .search-row { flex-direction: column; }
+      .search-row button { width: 100%; }
+      .city-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 22px; border-radius: 22px; min-height: 0; }
+      .temp { font-size: 3.7rem; }
+      .live-controls { flex-direction: column; align-items: stretch; }
+      .live-controls button { width: 100%; }
+      .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .metric { min-height: 138px; padding: 13px; border-radius: 16px; }
+      .metric:hover { transform: none; }
+      .metric-label { font-size: 0.59rem; letter-spacing: 0.05em; }
+      .icon { width: 30px; height: 30px; flex-basis: 30px; }
+      .metric-value { font-size: 1.15rem; }
+      .grid { grid-template-columns: 1fr; }
+      .advisories { grid-template-columns: 1fr; }
+      .card { padding: 16px; border-radius: 17px; }
+      .card-header { flex-direction: column; }
+      .chart { height: 245px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
 <main class="shell">
-  <header class="masthead"><div class="brand"><div class="mark" aria-hidden="true">✦</div><div><div class="brand-name">AgentWeather</div><div class="kicker">WEATHER INTELLIGENCE</div></div></div><div class="pill"><span class="dot" aria-hidden="true"></span><span id="freshness">Loading snapshot</span></div></header>
-  <section class="city-finder" aria-labelledby="city-picker-title"><div class="finder-heading"><div><strong id="city-picker-title">Weather anywhere in the world</strong><span>Search for a city worldwide, or use a quick Pakistan city below.</span></div><span class="finder-tag">WORLDWIDE</span></div><div class="search-row"><label class="sr-only" for="city-search">Search worldwide for a city</label><input id="city-search" type="search" maxlength="80" placeholder="Try London, Tokyo, or New York"><button class="primary" id="search-world" type="button">Search city</button></div><div id="city-results" class="city-results" role="listbox" aria-label="Worldwide city search results"></div><div class="search-row"><label class="sr-only" for="city-select">Choose a popular city</label><select id="city-select"><option value="islamabad">Islamabad</option><option value="karachi">Karachi</option><option value="lahore">Lahore</option><option value="peshawar">Peshawar</option><option value="quetta">Quetta</option><option value="faisalabad">Faisalabad</option><option value="multan">Multan</option></select><button class="primary" id="load-city" type="button">View city</button></div><div class="city-shortcuts" aria-label="Quick city selection"><button class="city-shortcut" data-city="islamabad" type="button">Islamabad</button><button class="city-shortcut" data-city="karachi" type="button">Karachi</button><button class="city-shortcut" data-city="lahore" type="button">Lahore</button><button class="city-shortcut" data-city="peshawar" type="button">Peshawar</button><button class="city-shortcut" data-city="quetta" type="button">Quetta</button><button class="city-shortcut" data-city="faisalabad" type="button">Faisalabad</button><button class="city-shortcut" data-city="multan" type="button">Multan</button></div><p class="status" id="city-status" role="status" aria-live="polite"></p></section>
-  <section class="hero"><div><div class="eyebrow">24-hour weather &amp; air quality</div><h1 id="city-title">Loading city forecast…</h1><div class="summary" id="hero-summary">Getting the latest available snapshot.</div><div class="temperature"><div class="temp" id="hero-temp">—°</div><div class="temp-detail"><strong id="hero-condition">Forecast overview</strong><span id="hero-range">High —° · Low —°</span></div></div></div><div class="hero-meta"><div>Forecast source<strong id="hero-source">—</strong></div><div>Forecast model<strong id="hero-model">—</strong></div><div>Snapshot updated<strong id="hero-updated">—</strong></div></div></section>
-  <div class="live-controls"><div><strong id="live-title">Islamabad model-backed forecast</strong><span id="live-status" role="status">Showing the latest published snapshot.</span></div><button class="primary" id="live-inference" type="button">Refresh selected city</button></div>
-  <div class="heading"><div><h2>Your 24-hour snapshot</h2><p>Six key conditions at a glance</p></div></div><section class="overview" id="overview" aria-label="Six forecast metrics"></section>
-  <div class="workspace"><aside class="page-nav"><div class="nav-caption">DASHBOARD PAGES</div><nav class="tabs" role="tablist" aria-label="Dashboard pages"><button class="tab" id="tab-forecast" role="tab" aria-controls="panel-forecast" aria-selected="true">Overview</button><button class="tab" id="tab-bulletin" role="tab" aria-controls="panel-bulletin" aria-selected="false" tabindex="-1">Reports &amp; alerts</button><button class="tab" id="tab-analysis" role="tab" aria-controls="panel-analysis" aria-selected="false" tabindex="-1">Weather history</button><button class="tab" id="tab-agents" role="tab" aria-controls="panel-agents" aria-selected="false" tabindex="-1">Forecast models</button><button class="tab" id="tab-drift" role="tab" aria-controls="panel-drift" aria-selected="false" tabindex="-1">System health</button></nav></aside><div class="page-content">
-  <section class="panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast"><div class="grid"><article class="card"><h2>Temperature &amp; rain probability</h2><p class="sub">Hourly outlook for the next 24 hours</p><canvas class="chart" id="forecast-chart" aria-label="Temperature and rain probability chart"></canvas></article><article class="card"><h2>Hourly forecast schedule</h2><p class="sub">Estimates with empirical 90% validation-error ranges where available</p><div class="table-wrap"><table><thead><tr><th>Time</th><th>AQI</th><th>Temp</th><th>Rain</th><th>Humidity</th><th>UV</th><th>Wind</th></tr></thead><tbody id="forecast-table"></tbody></table></div></article></div></section>
-  <section class="panel" id="panel-bulletin" role="tabpanel" aria-labelledby="tab-bulletin" hidden><div class="grid"><article class="card"><h2>Weather desk report</h2><p id="report-status" class="sub"></p><p id="report-text"></p></article><article class="card"><h2>Active alerts</h2><div id="alerts-list"></div></article></div><article class="card" style="margin-top:14px"><h2>Audience guidance</h2><div class="advisories" id="advisories"></div></article></section>
-  <section class="panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden><div class="grid"><article class="card"><h2>Recent weather trend</h2><p class="sub">Last 14 days of source-verified historical values; future forecast hours excluded</p><canvas class="chart" id="history-chart" aria-label="Recent temperature history chart"></canvas></article><article class="card"><h2>Metric summary</h2><p class="sub">Recent 30-day distributions for all available metrics</p><div class="table-wrap"><table><thead><tr><th>Metric</th><th>Target source</th><th>Count</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Min</th><th>Max</th></tr></thead><tbody id="eda-table"></tbody></table></div></article></div></section>
-  <section class="panel" id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden><div class="grid"><article class="card"><h2>Agent activity</h2><p class="sub">Latest forecast, alert, report, and health decisions</p><div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Activity</th></tr></thead><tbody id="decision-table"></tbody></table></div><h3>Report service calls</h3><div class="table-wrap"><table><thead><tr><th>Time</th><th>Status</th><th>Latency</th></tr></thead><tbody id="agent-table"></tbody></table></div></article><article class="card"><h2>Model validation &amp; explainability</h2><div id="model-summary"></div><div id="city-model-note" class="empty" style="margin-top:12px"></div><div id="shap-status" class="empty" style="margin-top:12px"></div><div id="shap-details"></div><div id="lime-status" class="empty" style="margin-top:12px"></div><div id="lime-details"></div></article></div><article class="card" style="margin-top:14px"><h2>Failed calls</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Agent</th><th>Error</th></tr></thead><tbody id="failure-table"></tbody></table></div></article></section>
-  <section class="panel" id="panel-drift" role="tabpanel" aria-labelledby="tab-drift" hidden><div id="drift-summary"></div><p id="drift-freshness" class="sub"></p><div class="grid"><article class="card"><h2>Weather pattern check</h2><div id="drift-data"></div></article><article class="card"><h2>Forecast accuracy check</h2><div id="drift-model"></div></article></div><article class="card" style="margin-top:14px"><h2>Recent changes</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Weather measure</th><th>What changed</th><th>Score</th><th>Threshold</th><th>Next step</th></tr></thead><tbody id="drift-table"></tbody></table></div></article><article class="card" style="margin-top:14px"><h2>API and storage failures</h2><p class="sub">Recent integration failures and the fallback currently used. Sensitive error details are omitted.</p><div class="table-wrap"><table><thead><tr><th>Time</th><th>Service</th><th>Error type</th><th>Fallback</th></tr></thead><tbody id="api-failure-table"></tbody></table></div></article></section>
-  </div></div>
-  <footer class="footer">Search worldwide locations; data availability depends on Open-Meteo coverage. Model validation scores are based on Islamabad training history unless stated otherwise. Forecast data is guidance, not an official warning; follow local authorities for emergencies.</footer>
+  <header class="masthead">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
+          <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
+          <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">AgentWeather</div>
+        <div class="kicker">WEATHER INTELLIGENCE</div>
+      </div>
+    </div>
+    <div class="masthead-actions">
+      <div class="pill"><span class="dot pulse" aria-hidden="true"></span><span id="freshness">Loading snapshot</span></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="city-finder" aria-labelledby="city-picker-title">
+    <div class="finder-heading">
+      <div>
+        <strong id="city-picker-title">Weather anywhere in the world</strong>
+        <span>Search globally or jump directly to a Pakistan city below. Press Enter to search or Escape to clear results.</span>
+      </div>
+      <span class="finder-tag">WORLDWIDE</span>
+    </div>
+    <div class="finder-controls">
+      <div class="search-row">
+        <label class="sr-only" for="city-search">Search worldwide for a city</label>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="city-search" type="search" maxlength="80" placeholder="Try London, Tokyo, Dubai, or New York" autocomplete="off">
+        </div>
+        <button class="primary" id="search-world" type="button">Search city</button>
+      </div>
+      <div class="search-row">
+        <label class="sr-only" for="city-select">Choose a popular city</label>
+        <select id="city-select">
+          <option value="islamabad">Islamabad</option>
+          <option value="karachi">Karachi</option>
+          <option value="lahore">Lahore</option>
+          <option value="peshawar">Peshawar</option>
+          <option value="quetta">Quetta</option>
+          <option value="faisalabad">Faisalabad</option>
+          <option value="multan">Multan</option>
+        </select>
+        <button class="secondary" id="load-city" type="button">View city</button>
+      </div>
+    </div>
+    <div id="city-results" class="city-results" role="listbox" aria-label="Worldwide city search results"></div>
+    <div class="city-shortcuts" aria-label="Quick city selection">
+      <button class="city-shortcut" data-city="islamabad" type="button" aria-pressed="true">Islamabad</button>
+      <button class="city-shortcut" data-city="karachi" type="button" aria-pressed="false">Karachi</button>
+      <button class="city-shortcut" data-city="lahore" type="button" aria-pressed="false">Lahore</button>
+      <button class="city-shortcut" data-city="peshawar" type="button" aria-pressed="false">Peshawar</button>
+      <button class="city-shortcut" data-city="quetta" type="button" aria-pressed="false">Quetta</button>
+      <button class="city-shortcut" data-city="faisalabad" type="button" aria-pressed="false">Faisalabad</button>
+      <button class="city-shortcut" data-city="multan" type="button" aria-pressed="false">Multan</button>
+    </div>
+    <p class="status" id="city-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-top-row">
+        <div class="eyebrow">24-hour weather &amp; air quality</div>
+        <button type="button" class="hero-badge" id="hero-alert-badge" hidden>Alert status</button>
+      </div>
+      <h1 id="city-title">Loading city forecast…</h1>
+      <div class="summary" id="hero-summary">Getting the latest available snapshot.</div>
+      <div class="temperature">
+        <div class="temp" id="hero-temp">—°</div>
+        <div class="temp-detail">
+          <div class="aqi-chip"><span class="aqi-dot" id="hero-aqi-dot" aria-hidden="true"></span><strong id="hero-condition">Forecast overview</strong></div>
+          <span id="hero-range" class="tabular">High —° · Low —°</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div>Forecast source<strong id="hero-source">—</strong></div>
+      <div>Forecast model<strong id="hero-model">—</strong></div>
+      <div>Snapshot updated<strong id="hero-updated">—</strong></div>
+    </div>
+  </section>
+
+  <div class="live-controls">
+    <div>
+      <strong id="live-title">Islamabad model-backed forecast</strong>
+      <span id="live-status" role="status">Showing the latest published snapshot.</span>
+    </div>
+    <button class="primary" id="live-inference" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+      </svg>
+      <span>Refresh selected city</span>
+    </button>
+  </div>
+
+  <div class="heading">
+    <div>
+      <h2>Your 24-hour snapshot</h2>
+      <p>Six key conditions with live scale indicators</p>
+    </div>
+  </div>
+  <section class="overview" id="overview" aria-label="Six forecast metrics">
+    <div class="metric metric-skeleton skeleton"></div>
+    <div class="metric metric-skeleton skeleton"></div>
+    <div class="metric metric-skeleton skeleton"></div>
+    <div class="metric metric-skeleton skeleton"></div>
+    <div class="metric metric-skeleton skeleton"></div>
+    <div class="metric metric-skeleton skeleton"></div>
+  </section>
+
+  <div class="workspace">
+    <aside class="page-nav">
+      <div class="nav-caption">DASHBOARD PAGES</div>
+      <nav class="tabs" role="tablist" aria-label="Dashboard pages">
+        <button class="tab" id="tab-forecast" role="tab" aria-controls="panel-forecast" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="tab" id="tab-bulletin" role="tab" aria-controls="panel-bulletin" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Reports &amp; alerts
+        </button>
+        <button class="tab" id="tab-analysis" role="tab" aria-controls="panel-analysis" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Weather history
+        </button>
+        <button class="tab" id="tab-agents" role="tab" aria-controls="panel-agents" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m6.8 15-3.5 2"/><path d="m20.7 17-3.5-2"/><path d="M6.8 9 3.3 7"/><path d="m20.7 7-3.5 2"/><circle cx="12" cy="12" r="4"/></svg>
+          Forecast models
+        </button>
+        <button class="tab" id="tab-drift" role="tab" aria-controls="panel-drift" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          System health
+        </button>
+      </nav>
+    </aside>
+
+    <div class="page-content">
+      <section class="panel" id="panel-forecast" role="tabpanel" aria-labelledby="tab-forecast">
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Temperature &amp; rain probability</h2>
+                <p class="sub">Hover to inspect hourly estimates (dual axis)</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="legend-swatch" style="background:#ea7b36"></i>Temp °C</span>
+                <span><i class="legend-swatch" style="background:rgba(50,131,190,0.45)"></i>Rain %</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="chart" id="forecast-chart" aria-label="Temperature and rain probability chart"></canvas>
+              <div class="chart-tooltip" id="forecast-tooltip"></div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Hourly forecast schedule</h2>
+            <p class="sub">Estimates with empirical 90% validation-error ranges where available</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>AQI</th><th>Temp</th><th>Rain</th><th>Humidity</th><th>UV</th><th>Wind</th></tr></thead>
+                <tbody id="forecast-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-bulletin" role="tabpanel" aria-labelledby="tab-bulletin" hidden>
+        <div class="grid">
+          <article class="card">
+            <h2>Weather desk report</h2>
+            <p id="report-status" class="sub"></p>
+            <div id="report-text" class="report-body"></div>
+          </article>
+          <article class="card">
+            <h2>Active alerts</h2>
+            <div id="alerts-list"></div>
+          </article>
+        </div>
+        <article class="card mt-card">
+          <h2>Audience guidance</h2>
+          <div class="advisories" id="advisories"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent weather trend</h2>
+                <p class="sub">Last 14 days of source-verified historical values; future forecast hours excluded</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="legend-swatch" style="background:#ea7b36"></i>Temp °C</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="chart" id="history-chart" aria-label="Recent temperature history chart"></canvas>
+              <div class="chart-tooltip" id="history-tooltip"></div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Metric summary</h2>
+            <p class="sub">Recent 30-day distributions for all available metrics</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Metric</th><th>Target source</th><th>Count</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Min</th><th>Max</th></tr></thead>
+                <tbody id="eda-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-agents" role="tabpanel" aria-labelledby="tab-agents" hidden>
+        <div class="grid">
+          <article class="card">
+            <h2>Agent activity</h2>
+            <p class="sub">Latest forecast, alert, report, and health decisions</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Agent</th><th>Activity</th></tr></thead>
+                <tbody id="decision-table"></tbody>
+              </table>
+            </div>
+            <h3>Report service calls</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Time</th><th>Status</th><th>Latency</th></tr></thead>
+                <tbody id="agent-table"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Model validation &amp; explainability</h2>
+            <div id="model-summary"></div>
+            <div id="city-model-note" class="empty mt-sm"></div>
+            <div id="shap-status" class="empty mt-sm"></div>
+            <div id="shap-details"></div>
+            <div id="lime-status" class="empty mt-sm"></div>
+            <div id="lime-details"></div>
+          </article>
+        </div>
+        <article class="card mt-card">
+          <h2>Failed calls</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Agent</th><th>Error</th></tr></thead>
+              <tbody id="failure-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-drift" role="tabpanel" aria-labelledby="tab-drift" hidden>
+        <div id="drift-summary"></div>
+        <p id="drift-freshness" class="sub"></p>
+        <div class="grid">
+          <article class="card">
+            <h2>Weather pattern check</h2>
+            <div id="drift-data"></div>
+          </article>
+          <article class="card">
+            <h2>Forecast accuracy check</h2>
+            <div id="drift-model"></div>
+          </article>
+        </div>
+        <article class="card mt-card">
+          <h2>Recent changes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Weather measure</th><th>What changed</th><th>Score</th><th>Threshold</th><th>Next step</th></tr></thead>
+              <tbody id="drift-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card mt-card">
+          <h2>API and storage failures</h2>
+          <p class="sub">Recent integration failures and the fallback currently used. Sensitive error details are omitted.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Service</th><th>Error type</th><th>Fallback</th></tr></thead>
+              <tbody id="api-failure-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Search worldwide locations; data availability depends on Open-Meteo coverage. Model validation scores are based on Islamabad training history unless stated otherwise.</span>
+    <span>Forecast data is guidance, not an official emergency warning.</span>
+  </footer>
 </main>
+
 <script>
   var $=function(id){return document.getElementById(id)};
   var names={aqi:"Air quality · US AQI",temperature:"Temperature · °C",precipitation_mm:"Precipitation · mm",rain_probability:"Rain chance · %",humidity:"Humidity · %",uv_index:"UV index",wind_speed:"Wind speed · km/h",wind_direction:"Wind direction · °"};
   var snapshot=null;
+  var chartState={forecast:null,history:null};
+
+  var ICONS={
+    aqi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>',
+    temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>',
+    rain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M12 17v2"/><path d="M16 19v2"/></svg>',
+    humidity:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+    uv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    wind:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-14-7 3-7-3 7 14Z"/></svg>'
+  };
+
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function num(v,d){return v!=null&&v!==""&&Number.isFinite(Number(v))?Number(v).toFixed(d==null?1:d):"—"}
-  function activityText(record){var details=record.details||{},action=record.action||"Activity recorded";if(action==="forecast_written")return "Created "+(details.rows||0)+" forecast values from inputs "+dateInZone(details.input_window_start,details.timezone)+"–"+dateInZone(details.input_window_end,details.timezone)+".";if(action==="forecast_skipped")return "Forecast skipped: "+(details.reason||"not enough inputs.");if(action==="alert_set_evaluated")return (details.alert_count||0)+" alerts checked.";if(action==="report_written")return "Weather report updated ("+(details.status||"unknown")+").";if(action==="drift_checked")return "Health check completed; "+(details.event_count||0)+" drift events.";if(action==="training_run_finished")return "Drift-triggered model training completed.";if(action==="training_run_failed")return "Drift-triggered model training failed.";return String(action).replace(/_/g," ")}
-  function forecastValue(row,key,digits,suffix){if(row[key]==null)return "—";var value=Number(row[key]),low=Number(row[key+"_interval_low"]),high=Number(row[key+"_interval_high"]);if(!Number.isFinite(value))return "—";var text=value.toFixed(digits)+suffix;return row[key+"_interval_low"]!=null&&row[key+"_interval_high"]!=null&&Number.isFinite(low)&&Number.isFinite(high)?text+" ("+low.toFixed(digits)+"–"+high.toFixed(digits)+suffix+")":text}
-  function date(v,opts){var x=new Date(v);return isNaN(x.valueOf())?"—":new Intl.DateTimeFormat(undefined,opts||{hour:"2-digit",minute:"2-digit"}).format(x)}
-  function compass(v){var ds=["N","NE","E","SE","S","SW","W","NW"],n=Number(v);return v!=null&&v!==""&&Number.isFinite(n)?ds[Math.round((n%360)/45)%8]:""}
-  function metric(label,icon,value,note){return '<article class="metric"><div class="metric-label"><span class="icon">'+esc(icon)+'</span>'+esc(label)+'</div><div class="metric-value">'+esc(value)+'</div><div class="metric-note">'+esc(note)+'</div></article>'}
-  function readableDrift(values,kind){var keys=Object.keys(values||{});if(!keys.length)return '<div class="empty">There are no recent changes to report.</div>';return '<div class="table-wrap"><table><thead><tr><th>Weather measure</th><th>Status</th><th>Score</th><th>Threshold</th><th>Summary</th></tr></thead><tbody>'+keys.map(function(k){var v=values[k]||{},flagged=Boolean(v.flagged),label=names[k]||k.replace(/_/g," "),status=flagged?"Needs attention":"Looking normal",summary=kind==="data"?(flagged?"Recent readings differ from the usual pattern.":"Recent readings look consistent."):(flagged?"Forecast error is above its usual level.":"Forecast error is within its usual range.");return "<tr><td>"+esc(label)+"</td><td>"+status+"</td><td>"+num(v.score,3)+"</td><td>"+num(v.threshold,3)+"</td><td>"+summary+"</td></tr>"}).join("")+"</tbody></table></div>"}
-  function draw(canvas,rows,series,zone){var rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1,w=Math.max(rect.width,280),h=240;canvas.width=w*ratio;canvas.height=h*ratio;var c=canvas.getContext("2d");c.scale(ratio,ratio);c.clearRect(0,0,w,h);var p={l:42,r:14,t:18,b:30},iw=w-p.l-p.r,ih=h-p.t-p.b,vals=[];series.forEach(function(s){rows.forEach(function(r){var v=Number(r[s.key]);if(Number.isFinite(v))vals.push(v)})});if(!rows.length||!vals.length){c.fillStyle="#5f7488";c.font="14px system-ui";c.fillText("No chart data is available yet.",16,35);return}var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);if(min===max){min-=1;max+=1}for(var i=0;i<5;i++){var y=p.t+ih*i/4;c.strokeStyle="#e8eef3";c.beginPath();c.moveTo(p.l,y);c.lineTo(w-p.r,y);c.stroke();c.fillStyle="#6f8294";c.font="11px system-ui";c.fillText((max-(max-min)*i/4).toFixed(0),4,y+4)}series.forEach(function(s){c.beginPath();c.lineWidth=2.5;c.strokeStyle=s.color;var started=false;rows.forEach(function(r,i){var v=Number(r[s.key]);if(!Number.isFinite(v))return;var x=p.l+(rows.length<2?0:i*iw/(rows.length-1)),y=p.t+ih-(v-min)/(max-min)*ih;if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)});c.stroke()});var step=Math.max(1,Math.floor(rows.length/5));c.fillStyle="#6f8294";c.font="10px system-ui";rows.forEach(function(r,i){if(i%step===0)c.fillText(zone?dateInZone(r.timestamp,zone,{hour:"2-digit"}):date(r.timestamp,{hour:"2-digit"}),p.l+i*iw/Math.max(1,rows.length-1)-8,h-7)});var x=p.l;series.forEach(function(s){c.fillStyle=s.color;c.fillRect(x,7,10,3);c.fillStyle="#526a7f";c.font="11px system-ui";c.fillText(s.label,x+15,12);x+=Math.max(100,s.label.length*7+30)})}
-  function render(d){snapshot=d;var m=d.metrics||{},rows=d.forecast||[];$("freshness").textContent="Snapshot · "+dateInZone(d.generated_at,d.timezone,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});$("city-title").textContent=(d.city||"Weather")+" · 24-hour outlook";$("hero-summary").textContent=rows.length?rows.length+" forecast hours · "+(d.source||"Forecast feed")+" · input: "+(d.forecast_input_source||"source-verified history"):"No 24-hour forecast rows are available."; $("hero-temp").textContent=m.temperature&&m.temperature.value!=null?num(m.temperature.value)+"°":"—°";$("hero-condition").textContent=m.aqi&&m.aqi.value!=null?"AQI "+Math.round(m.aqi.value):"Air quality unavailable";$("hero-range").textContent="High "+num(m.temperature&&m.temperature.high)+"°C · Low "+num(m.temperature&&m.temperature.low)+"°C";$("hero-source").textContent=d.source||"—";$("hero-model").textContent=d.model||"—";$("hero-updated").textContent=dateInZone(d.generated_at,d.timezone,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-    $("overview").innerHTML=[metric("Air quality","AQ",m.aqi&&m.aqi.value!=null?Math.round(m.aqi.value)+" AQI":"Unavailable",m.aqi&&m.aqi.value!=null?"Peak over next 24 hours":"No AQI value in this forecast"),metric("Temperature","°",m.temperature&&m.temperature.value!=null?num(m.temperature.value)+" °C":"—","High "+num(m.temperature&&m.temperature.high)+"° · Low "+num(m.temperature&&m.temperature.low)+"°"),metric("Rain","☂",m.rain&&m.rain.value!=null?num(m.rain.value)+" mm":"—",num(m.rain&&m.rain.probability,0)+"% maximum chance"),metric("Humidity","RH",m.humidity&&m.humidity.value!=null?num(m.humidity.value,0)+"%":"—","Forecast hourly level"),metric("UV index","UV",m.uv_index&&m.uv_index.value!=null?num(m.uv_index.value):"—","Peak forecast index"),metric("Wind","↗",m.wind&&m.wind.value!=null?num(m.wind.value)+" km/h":"—",m.wind&&m.wind.direction!=null?"From "+compass(m.wind.direction):"Direction unavailable")].join("");
-    $("forecast-table").innerHTML=rows.length?rows.map(function(r){return "<tr><td>"+esc(dateInZone(r.timestamp,d.timezone))+"</td><td>"+forecastValue(r,"aqi",0,"")+"</td><td>"+forecastValue(r,"temperature",1,"°C")+"</td><td>"+forecastValue(r,"rain_probability",0,"%")+"</td><td>"+forecastValue(r,"humidity",0,"%")+"</td><td>"+forecastValue(r,"uv_index",1,"")+"</td><td>"+forecastValue(r,"wind_speed",1," km/h")+" "+compass(r.wind_direction)+"</td></tr>"}).join(""):'<tr><td colspan="7">No forecast table is available.</td></tr>';draw($("forecast-chart"),rows,[{key:"temperature",label:"Temperature °C",color:"#ea7b36"},{key:"rain_probability",label:"Rain %",color:"#3283be"}],d.timezone);
-    $("report-text").textContent=d.report||"No generated weather report is available.";var alerts=d.alerts||[];$("alerts-list").innerHTML=alerts.length?alerts.map(function(a){return '<div class="alert '+(a.severity==="high"||a.severity==="critical"?"high":"")+'"><strong>'+esc(a.title||"Weather alert")+'</strong><div>'+esc(a.message||"Please check the latest local conditions.")+'</div></div>'}).join(""):'<div class="empty">'+(d.city_live?"City-specific reports and alerts are not available in this live forecast.":"No active alerts in the latest snapshot.")+'</div>';var audienceNames={general_public:"Everyone",sensitive_groups:"People sensitive to weather or air quality",outdoor_workers:"People working outdoors"},aud=d.audience_advisories||{};$("advisories").innerHTML=Object.keys(aud).length?Object.keys(aud).map(function(k){var advice=Array.isArray(aud[k])?aud[k].join(" "):aud[k];return '<div class="advisory"><strong>'+esc(audienceNames[k]||"Weather guidance")+'</strong><p>'+esc(advice)+'</p></div>'}).join(""):'<div class="empty">'+(d.city_live?"City-specific guidance is not available in the live forecast.":"Audience guidance will appear after an agent run.")+'</div>';
-    $("panel-analysis").querySelector(".sub").textContent=d.city_live?"Historical model analytics are available for the configured Islamabad station only.":"Source-verified historical values; future forecast hours excluded";draw($("history-chart"),d.history||[],[{key:"temperature",label:"Temperature °C",color:"#ea7b36"}],d.timezone);var stats=d.eda&&d.eda.stats||{},sources=d.training_sources||{};$("eda-table").innerHTML=Object.keys(stats).length?Object.keys(stats).map(function(k){var v=stats[k];return "<tr><td>"+esc(names[k]||k)+"</td><td>"+esc((sources[k]||[]).join(", ")||"Not verified")+"</td><td>"+esc(v.count)+"</td><td>"+num(v.mean)+"</td><td>"+num(v.median)+"</td><td>"+num(v.std)+"</td><td>"+num(v.min)+"</td><td>"+num(v.max)+"</td></tr>"}).join(""):'<tr><td colspan="8">No recent metric history.</td></tr>';
-    var agentNames={forecast:"Forecast",alert:"Weather alerts",weather_report:"Weather report",drift:"Forecast health"},decisions=d.agent_decisions||[];$("decision-table").innerHTML=decisions.length?decisions.slice(-30).reverse().map(function(a){return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+esc(agentNames[a.agent]||"Weather update")+"</td><td>"+esc(activityText(a))+"</td></tr>"}).join(""):'<tr><td colspan="3">No recent agent decisions.</td></tr>';var calls=d.agent_calls||[];$("agent-table").innerHTML=calls.length?calls.slice(-30).reverse().map(function(a){return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+(a.status==="success"?"Completed":"Unavailable")+"</td><td>"+num(a.latency_ms,0)+" ms</td></tr>"}).join(""):'<tr><td colspan="3">No report service calls.</td></tr>';var fails=d.failed_calls||[];$("failure-table").innerHTML=fails.length?fails.slice(-20).reverse().map(function(a){return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+esc(agentNames[a.agent]||"Weather report")+"</td><td>The report service is temporarily unavailable. Please try again later.</td></tr>"}).join(""):'<tr><td colspan="3">No recent service issues.</td></tr>';
-    var models=d.model_metrics||{},mk=Object.keys(models),modelNames={ridge:"Trend model",random_forest:"Pattern model",sarimax:"Seasonal model",lstm:"Learning model",attention:"Attention model"},naive=d.naive_baseline||{},modelRows=[];mk.forEach(function(k){var per=models[k].per_metric||{};Object.keys(per).forEach(function(metric){var score=per[metric]||{},base=naive[metric]||{};if(score.rmse==null)return;modelRows.push("<tr><td>"+esc(modelNames[k]||k)+"</td><td>"+esc(names[metric]||metric)+"</td><td>"+num(score.rmse,3)+"</td><td>"+num(score.mae,3)+"</td><td>"+num(score.r2,3)+"</td><td>"+num(base.rmse,3)+"</td><td>"+num(base.mae,3)+"</td><td>"+num(base.r2,3)+"</td></tr>")})});var selected=d.selected_models||{},selectedRows=Object.keys(selected).map(function(k){return "<tr><td>"+esc(names[k]||k)+"</td><td>"+esc(modelNames[selected[k]]||selected[k])+"</td></tr>"}).join("");$("model-summary").innerHTML=mk.length?'<p class="sub">Selected model by metric and time-ordered holdout scores against the same metric’s 24-hour naive baseline.</p><div class="table-wrap"><table><thead><tr><th>Selected metric model</th><th>Forecast model</th></tr></thead><tbody>'+selectedRows+'</tbody></table></div><div class="table-wrap"><table><thead><tr><th>Candidate</th><th>Metric</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Naive RMSE</th><th>Naive MAE</th><th>Naive R²</th></tr></thead><tbody>'+modelRows.join("")+'</tbody></table></div>':'<div class="empty">Forecast checks will appear after source-verified training data is available.</div>';$("shap-status").textContent=d.model_artifact_available?"Genuine SHAP explanations are available in the interactive dashboard.":"Forecast explanations will appear after the first model update.";
-    var dr=d.drift||{};
-    $("drift-summary").innerHTML='<div class="mini-grid"><div class="mini"><span>Last check</span><strong>'+esc(dr.checked_at?date(dr.checked_at,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Not recorded")+'</strong></div><div class="mini"><span>Changes to review</span><strong>'+esc(dr.events_count==null?"—":dr.events_count)+'</strong></div><div class="mini"><span>Model review</span><strong>'+(dr.triggered_training?"Recommended":"Not needed")+'</strong></div><div class="mini"><span>Forecasts matched to historical targets</span><strong>'+esc(dr.matched_forecast_target_pairs||dr.matched_forecast_actual_pairs||0)+'</strong></div></div>';
-    var dd=dr.data_drift||{},md=dr.model_drift||{};$("drift-data").innerHTML=readableDrift(dd,"data");$("drift-model").innerHTML=readableDrift(md,"model");var ev=d.drift_events||[];$("drift-table").innerHTML=ev.length?ev.slice(-30).reverse().map(function(x){var kind=x.drift_type==="data"?"Recent readings changed":x.drift_type==="model"?"Forecast error changed":"Weather update";return "<tr><td>"+esc(date(x.timestamp||x.time))+"</td><td>"+esc(names[x.metric]||String(x.metric||"Weather").replace(/_/g," "))+"</td><td>"+kind+"</td><td>"+num(x.score,3)+"</td><td>"+num(x.threshold,3)+"</td><td>"+(x.action==="request_training"?"Reviewing forecast model":"Monitoring")+"</td></tr>"}).join(""):'<tr><td colspan="6">No recent changes to report.</td></tr>';var apiFailures=d.api_failures||[];$("api-failure-table").innerHTML=apiFailures.length?apiFailures.slice(-40).reverse().map(function(x){return "<tr><td>"+esc(x.timestamp?date(x.timestamp):"Not recorded")+"</td><td>"+esc(x.service||"Integration")+"</td><td>"+esc(x.error_type||"Unavailable")+"</td><td>"+esc(x.fallback||"Fallback in use")+"</td></tr>"}).join(""):'<tr><td colspan="4">No recorded API or storage failures.</td></tr>';
-  }
-  function renderShap(d){var explanation=d.shap_explanation||{},lime=d.lime_explanation||{};$("shap-status").textContent=explanation.status==="ok"?"Precomputed "+(explanation.method||"SHAP")+" explanation for temperature.":"SHAP unavailable: "+(explanation.status||"export a model explanation with the dashboard snapshot.");var globalRows=explanation.global_importance||[],localRows=explanation.local_explanation||[];function table(rows,valueKey,label){return rows.length?'<h3>'+label+'</h3><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Contribution</th></tr></thead><tbody>'+rows.map(function(row){return "<tr><td>"+esc(row.feature)+"</td><td>"+num(row[valueKey],3)+"</td></tr>"}).join("")+'</tbody></table></div>':""}$("shap-details").innerHTML=explanation.status==="ok"?( '<p class="sub">Baseline '+num(explanation.base_value,3)+' · predicted '+num(explanation.predicted_value,3)+' · leading feature '+esc(explanation.top_feature||"—")+'</p>'+table(globalRows,"mean_abs_shap","Global feature importance")+table(localRows,"shap_value","Latest-row contributions")):"";$("lime-status").textContent=lime.status==="ok"?"Precomputed "+(lime.method||"LIME")+" local explanation for temperature.":"LIME unavailable: "+(lime.status||"export a model explanation with the dashboard snapshot.");var limeRows=lime.local_explanation||[];$("lime-details").innerHTML=lime.status==="ok"?( '<p class="sub">Estimated value '+num(lime.predicted_value,3)+'</p>'+table(limeRows,"lime_weight","Local feature contributions")):"";  $("drift-freshness").textContent=d.drift&&d.drift.stale?"The latest health check is stale; old drift scores are hidden.":d.drift&&d.drift.source_history_fresh===false?"The historical archive is delayed; data-drift scores are hidden, while forecast accuracy uses available matched actuals.":""}
-  var renderWithShap=render;render=function(d){renderWithShap(d);renderShap(d);if(window.onCityRendered)window.onCityRendered(d)};
-  function activate(tab,updateAddress){document.querySelectorAll('[role="tab"]').forEach(function(t){var on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;$(t.getAttribute("aria-controls")).hidden=!on});if(updateAddress&&location.hash!=="#"+tab.id.slice(4))history.pushState(null,"","#"+tab.id.slice(4));if(snapshot)requestAnimationFrame(function(){if(tab.id==="tab-forecast")draw($("forecast-chart"),snapshot.forecast||[],[{key:"temperature",label:"Temperature °C",color:"#ea7b36"},{key:"rain_probability",label:"Rain %",color:"#3283be"}],snapshot.timezone);if(tab.id==="tab-analysis")draw($("history-chart"),snapshot.history||[],[{key:"temperature",label:"Temperature °C",color:"#ea7b36"}],snapshot.timezone)})}
-  function activatePageFromAddress(){var tabId="tab-"+location.hash.slice(1),tab=$(tabId);activate(tab&&tab.getAttribute("role")==="tab"?tab:$("tab-forecast"),false)}
-  document.querySelectorAll('[role="tab"]').forEach(function(t,i,all){t.addEventListener("click",function(){activate(t,true)});t.addEventListener("keydown",function(e){if(["ArrowLeft","ArrowRight","Home","End"].indexOf(e.key)<0)return;e.preventDefault();var n=e.key==="Home"?0:e.key==="End"?all.length-1:(i+(e.key==="ArrowRight"?1:-1)+all.length)%all.length;all[n].focus();activate(all[n],true)})});
-  window.addEventListener("popstate",activatePageFromAddress);window.addEventListener("hashchange",activatePageFromAddress);activatePageFromAddress();
-  $("live-inference").addEventListener("click",function(){if(window.loadSelectedCity)window.loadSelectedCity()});
-  fetch("./data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Snapshot request failed ("+r.status+")");return r.json()}).then(function(data){defaultSnapshot=data;render(data);$("live-status").textContent="Showing the latest published "+(data.city||"city")+" snapshot."}).catch(function(e){$("city-title").textContent="Forecast snapshot unavailable";$("hero-summary").textContent="Generate public/data.json with scripts/export_static.py before deploying."; $("overview").innerHTML='<div class="empty" style="grid-column:1/-1">'+esc(e.message)+"</div>"});
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
   function utcDate(value){return new Date(/(?:Z|[+-]\d{2}:\d{2})$/i.test(value)?value:value+"Z")}
+  function date(v,opts){var x=new Date(v);return isNaN(x.valueOf())?"—":new Intl.DateTimeFormat(undefined,opts||{hour:"2-digit",minute:"2-digit"}).format(x)}
   function dateInZone(value,zone,options){var result=utcDate(value);return isNaN(result.valueOf())?"—":new Intl.DateTimeFormat(undefined,Object.assign({timeZone:zone||"UTC",hour:"2-digit",minute:"2-digit"},options||{})).format(result)}
+  function compass(v){var ds=["N","NE","E","SE","S","SW","W","NW"],n=Number(v);return v!=null&&v!==""&&Number.isFinite(n)?ds[Math.round((((n%360)+360)%360)/45)%8]:""}
+
+  function aqiMeta(v){
+    if(v==null||!Number.isFinite(Number(v)))return {label:"Unavailable",color:"#94a3b8",cls:"badge-muted",pct:0};
+    var n=Number(v);
+    if(n<=50)return {label:"Good",color:"#16a34a",cls:"badge-good",pct:clamp(n/300*100,4,100)};
+    if(n<=100)return {label:"Moderate",color:"#eab308",cls:"badge-warn",pct:clamp(n/300*100,4,100)};
+    if(n<=150)return {label:"Sensitive",color:"#f97316",cls:"badge-warn",pct:clamp(n/300*100,4,100)};
+    if(n<=200)return {label:"Unhealthy",color:"#ef4444",cls:"badge-bad",pct:clamp(n/300*100,4,100)};
+    if(n<=300)return {label:"Very unhealthy",color:"#a855f7",cls:"badge-bad",pct:clamp(n/300*100,4,100)};
+    return {label:"Hazardous",color:"#7f1d1d",cls:"badge-bad",pct:100};
+  }
+
+  function uvColor(v){
+    var n=Number(v);
+    if(!Number.isFinite(n)||n<3)return "#16a34a";
+    if(n<6)return "#eab308";
+    if(n<8)return "#f97316";
+    if(n<11)return "#ef4444";
+    return "#9333ea";
+  }
+
+  function formatReportHtml(text){
+    if(!text)return '<div class="empty">No generated weather report is available.</div>';
+    var parts=String(text).trim().split(/\n{2,}/);
+    return parts.map(function(p){
+      var safe=esc(p.trim()).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+      return "<p>"+safe+"</p>";
+    }).join("");
+  }
+
+  function activityText(record,zone){var details=record.details||{},action=record.action||"Activity recorded",tz=details.timezone||zone;if(action==="forecast_written")return "Created "+(details.rows||0)+" forecast values from inputs "+dateInZone(details.input_window_start,tz)+"–"+dateInZone(details.input_window_end,tz)+".";if(action==="forecast_skipped")return "Forecast skipped: "+(details.reason||"not enough inputs.");if(action==="alert_set_evaluated")return (details.alert_count||0)+" alerts checked.";if(action==="report_written")return "Weather report updated ("+(details.status||"unknown")+").";if(action==="drift_checked")return "Health check completed; "+(details.event_count||0)+" drift events.";if(action==="training_run_finished")return "Drift-triggered model training completed.";if(action==="training_run_failed")return "Drift-triggered model training failed.";return String(action).replace(/_/g," ")}
+  function forecastValue(row,key,digits,suffix){if(row[key]==null)return "—";var value=Number(row[key]),low=Number(row[key+"_interval_low"]),high=Number(row[key+"_interval_high"]);if(!Number.isFinite(value))return "—";var text=value.toFixed(digits)+suffix;return row[key+"_interval_low"]!=null&&row[key+"_interval_high"]!=null&&Number.isFinite(low)&&Number.isFinite(high)?text+' <span style="color:var(--muted);font-size:.73em">('+low.toFixed(digits)+"–"+high.toFixed(digits)+suffix+")</span>":text}
+
+  function metric(kind,label,iconSvg,value,note,gaugeHtml){
+    return '<article class="metric" data-kind="'+kind+'"><div class="metric-label"><span class="icon" aria-hidden="true">'+iconSvg+'</span>'+esc(label)+'</div><div class="metric-value">'+esc(value)+'</div><div class="metric-note">'+esc(note)+'</div>'+(gaugeHtml||"")+'</article>';
+  }
+
+  function readableDrift(values,kind){
+    var keys=Object.keys(values||{});
+    if(!keys.length)return '<div class="empty">There are no recent changes to report.</div>';
+    return '<div class="table-wrap"><table><thead><tr><th>Weather measure</th><th>Status</th><th>Score</th><th>Threshold</th><th>Summary</th></tr></thead><tbody>'+keys.map(function(k){
+      var v=values[k]||{},flagged=Boolean(v.flagged),label=names[k]||k.replace(/_/g," ");
+      var badge=flagged?'<span class="cell-badge badge-warn">Needs attention</span>':'<span class="cell-badge badge-good">Normal</span>';
+      var summary=kind==="data"?(flagged?"Recent readings differ from the usual pattern.":"Recent readings look consistent."):(flagged?"Forecast error is above its usual level.":"Forecast error is within its usual range.");
+      return "<tr><td>"+esc(label)+"</td><td>"+badge+"</td><td>"+num(v.score,3)+"</td><td>"+num(v.threshold,3)+"</td><td>"+summary+"</td></tr>";
+    }).join("")+"</tbody></table></div>";
+  }
+
+  function themePalette(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    return {
+      grid:dark?"rgba(148,163,184,0.16)":"rgba(15,36,56,0.08)",
+      axis:dark?"#8ea4ba":"#5c7185",
+      temp:"#ea7b36",
+      tempTop:dark?"rgba(234,123,54,0.34)":"rgba(234,123,54,0.28)",
+      tempBot:"rgba(234,123,54,0.02)",
+      rainBar:dark?"rgba(88,169,232,0.36)":"rgba(37,121,184,0.28)",
+      rainStroke:dark?"rgba(88,169,232,0.65)":"rgba(37,121,184,0.5)",
+      cross:dark?"rgba(148,163,184,0.45)":"rgba(15,36,56,0.26)",
+      pointRing:dark?"#122133":"#ffffff"
+    };
+  }
+
+  function drawInteractiveChart(canvasId,rows,opts,hoverIndex){
+    var canvas=$(canvasId);
+    if(!canvas)return;
+    var rect=canvas.getBoundingClientRect();
+    var w=Math.max(rect.width,260),h=Math.max(rect.height,240);
+    var ratio=window.devicePixelRatio||1;
+    canvas.width=Math.round(w*ratio);
+    canvas.height=Math.round(h*ratio);
+    var c=canvas.getContext("2d");
+    c.scale(ratio,ratio);
+    c.clearRect(0,0,w,h);
+    var pal=themePalette();
+    var p={l:42,r:opts.dualAxis?40:16,t:18,b:30},iw=w-p.l-p.r,ih=h-p.t-p.b;
+
+    var temps=[];
+    rows.forEach(function(r){
+      var raw=r[opts.primaryKey];
+      if(raw!=null&&raw!==""&&Number.isFinite(Number(raw)))temps.push(Number(raw));
+    });
+
+    if(!rows.length||!temps.length){
+      c.fillStyle=pal.axis;
+      c.font="500 13px Inter,system-ui,sans-serif";
+      c.fillText("No chart data is available yet.",16,40);
+      return;
+    }
+
+    var min=Math.min.apply(null,temps),max=Math.max.apply(null,temps);
+    var pad=Math.max((max-min)*0.16,1.2);
+    min-=pad;max+=pad;
+
+    c.font="500 10.5px Inter,system-ui,sans-serif";
+    for(var i=0;i<=4;i++){
+      var gy=p.t+ih*i/4;
+      c.strokeStyle=pal.grid;
+      c.lineWidth=1;
+      c.setLineDash(i===4?[]:[4,4]);
+      c.beginPath();c.moveTo(p.l,gy);c.lineTo(w-p.r,gy);c.stroke();
+      c.setLineDash([]);
+      c.fillStyle=pal.axis;
+      c.textAlign="right";
+      c.fillText((max-(max-min)*i/4).toFixed(0)+"°",p.l-8,gy+3.5);
+      if(opts.dualAxis){
+        c.textAlign="left";
+        c.fillText((100-i*25)+"%",w-p.r+7,gy+3.5);
+      }
+    }
+
+    function xAt(i){return p.l+(rows.length<2?iw/2:i*iw/(rows.length-1));}
+    function yAt(v){return p.t+ih-((v-min)/(max-min))*ih;}
+
+    if(opts.dualAxis){
+      var bw=Math.max(3,Math.min(18,iw/Math.max(rows.length,1)*0.56));
+      rows.forEach(function(r,i){
+        var raw=r.rain_probability;
+        if(raw==null||raw===""||!Number.isFinite(Number(raw)))return;
+        var rv=clamp(Number(raw),0,100);
+        if(rv<=0)return;
+        var bh=rv/100*ih;
+        var bx=xAt(i)-bw/2,by=p.t+ih-bh;
+        c.fillStyle=pal.rainBar;
+        c.strokeStyle=pal.rainStroke;
+        c.lineWidth=1;
+        c.beginPath();
+        c.roundRect?c.roundRect(bx,by,bw,bh,[4,4,0,0]):c.rect(bx,by,bw,bh);
+        c.fill();
+        c.stroke();
+      });
+    }
+
+    // Build contiguous segments
+    var segs=[],cur=[];
+    rows.forEach(function(r,i){
+      var raw=r[opts.primaryKey];
+      if(raw==null||raw===""||!Number.isFinite(Number(raw))){
+        if(cur.length){segs.push(cur);cur=[];}
+        return;
+      }
+      cur.push({x:xAt(i),y:yAt(Number(raw)),v:Number(raw),i:i});
+    });
+    if(cur.length)segs.push(cur);
+
+    // Area gradient fill
+    var grad=c.createLinearGradient(0,p.t,0,p.t+ih);
+    grad.addColorStop(0,pal.tempTop);
+    grad.addColorStop(1,pal.tempBot);
+    segs.forEach(function(seg){
+      if(seg.length<2)return;
+      c.beginPath();
+      c.moveTo(seg[0].x,p.t+ih);
+      seg.forEach(function(pt){c.lineTo(pt.x,pt.y);});
+      c.lineTo(seg[seg.length-1].x,p.t+ih);
+      c.closePath();
+      c.fillStyle=grad;
+      c.fill();
+    });
+
+    // Line stroke
+    c.lineWidth=2.5;
+    c.lineJoin="round";
+    c.lineCap="round";
+    c.strokeStyle=pal.temp;
+    segs.forEach(function(seg){
+      c.beginPath();
+      seg.forEach(function(pt,k){k===0?c.moveTo(pt.x,pt.y):c.lineTo(pt.x,pt.y);});
+      c.stroke();
+    });
+
+    // Highlight min & max points on primary forecast chart
+    if(opts.showExtrema&&temps.length>1){
+      var minPt=null,maxPt=null;
+      segs.forEach(function(seg){seg.forEach(function(pt){if(!minPt||pt.v<minPt.v)minPt=pt;if(!maxPt||pt.v>maxPt.v)maxPt=pt;});});
+      [minPt,maxPt].forEach(function(pt,idx){
+        if(!pt)return;
+        c.beginPath();c.arc(pt.x,pt.y,4,0,Math.PI*2);
+        c.fillStyle=pal.temp;c.fill();
+        c.strokeStyle=pal.pointRing;c.lineWidth=2;c.stroke();
+        c.fillStyle=pal.axis;
+        c.font="700 10px Inter,system-ui,sans-serif";
+        c.textAlign=pt.x>w-p.r-42?"right":(pt.x<p.l+34?"left":"center");
+        c.fillText(pt.v.toFixed(1)+"°",pt.x,idx===1?Math.max(p.t+9,pt.y-9):Math.min(p.t+ih-4,pt.y+15));
+      });
+    }
+
+    // Hover crosshair & dot
+    if(hoverIndex!=null&&hoverIndex>=0&&hoverIndex<rows.length){
+      var hx=xAt(hoverIndex);
+      c.strokeStyle=pal.cross;
+      c.lineWidth=1;
+      c.setLineDash([3,3]);
+      c.beginPath();c.moveTo(hx,p.t);c.lineTo(hx,p.t+ih);c.stroke();
+      c.setLineDash([]);
+      var hraw=rows[hoverIndex][opts.primaryKey];
+      if(hraw!=null&&hraw!==""&&Number.isFinite(Number(hraw))){
+        var hy=yAt(Number(hraw));
+        c.beginPath();c.arc(hx,hy,5.5,0,Math.PI*2);
+        c.fillStyle=pal.temp;c.fill();
+        c.strokeStyle=pal.pointRing;c.lineWidth=2.5;c.stroke();
+      }
+    }
+
+    // X labels
+    var step=Math.max(1,Math.ceil(rows.length/6));
+    c.fillStyle=pal.axis;
+    c.font="500 10px Inter,system-ui,sans-serif";
+    c.textAlign="center";
+    rows.forEach(function(r,i){
+      if(i%step!==0&&i!==rows.length-1)return;
+      var lbl=opts.xFormat==="day"
+        ?dateInZone(r.timestamp,opts.zone,{month:"short",day:"numeric"})
+        :dateInZone(r.timestamp,opts.zone,{hour:"2-digit"});
+      c.fillText(lbl,xAt(i),h-9);
+    });
+  }
+
+  function bindChartHover(canvasId,tooltipId,key){
+    var canvas=$(canvasId),tip=$(tooltipId);
+    if(!canvas||!tip||canvas.dataset.hoverBound)return;
+    canvas.dataset.hoverBound="1";
+    function handle(clientX){
+      var st=chartState[key];
+      if(!st||!st.rows.length)return;
+      var rect=canvas.getBoundingClientRect();
+      var pL=42,pR=st.opts.dualAxis?40:16,iw=Math.max(rect.width-pL-pR,1);
+      var ratio=clamp((clientX-rect.left-pL)/iw,0,1);
+      var idx=Math.round(ratio*(st.rows.length-1));
+      var r=st.rows[idx];
+      drawInteractiveChart(canvasId,st.rows,st.opts,idx);
+      var title=dateInZone(r.timestamp,st.opts.zone,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+      var html="<strong>"+esc(title)+"</strong>";
+      html+='<div class="chart-tooltip-row"><span>Temperature</span><b>'+num(r.temperature,1)+' °C</b></div>';
+      if(st.opts.dualAxis){
+        html+='<div class="chart-tooltip-row"><span>Rain chance</span><b>'+num(r.rain_probability,0)+'%</b></div>';
+        if(r.aqi!=null)html+='<div class="chart-tooltip-row"><span>AQI</span><b>'+num(r.aqi,0)+'</b></div>';
+        if(r.humidity!=null)html+='<div class="chart-tooltip-row"><span>Humidity</span><b>'+num(r.humidity,0)+'%</b></div>';
+      }else if(r.humidity!=null){
+        html+='<div class="chart-tooltip-row"><span>Humidity</span><b>'+num(r.humidity,0)+'%</b></div>';
+      }
+      tip.innerHTML=html;
+      var leftPct=clamp((pL+ratio*iw)/rect.width*100,18,82);
+      tip.style.left=leftPct+"%";
+      tip.style.top="38%";
+      tip.classList.add("visible");
+    }
+    canvas.addEventListener("pointermove",function(e){handle(e.clientX);});
+    canvas.addEventListener("pointerleave",function(){
+      tip.classList.remove("visible");
+      var st=chartState[key];
+      if(st)drawInteractiveChart(canvasId,st.rows,st.opts,null);
+    });
+  }
+
+  function renderCharts(d){
+    var fOpts={primaryKey:"temperature",dualAxis:true,showExtrema:true,zone:d.timezone,xFormat:"hour"};
+    var hOpts={primaryKey:"temperature",dualAxis:false,showExtrema:false,zone:d.timezone,xFormat:"day"};
+    chartState.forecast={rows:d.forecast||[],opts:fOpts};
+    chartState.history={rows:d.history||[],opts:hOpts};
+    if(!$("panel-forecast").hidden)drawInteractiveChart("forecast-chart",chartState.forecast.rows,fOpts,null);
+    if(!$("panel-analysis").hidden)drawInteractiveChart("history-chart",chartState.history.rows,hOpts,null);
+  }
+
+  function render(d){
+    snapshot=d;
+    var m=d.metrics||{},rows=d.forecast||[],alerts=d.alerts||[];
+    var aqiInfo=aqiMeta(m.aqi&&m.aqi.value);
+
+    $("freshness").textContent="Updated · "+dateInZone(d.generated_at,d.timezone,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    $("city-title").textContent=(d.city||"Weather")+" · 24-hour outlook";
+    $("hero-summary").textContent=rows.length?rows.length+" forecast hours · "+(d.source||"Forecast feed")+" · input: "+(d.forecast_input_source||"source-verified history"):"No 24-hour forecast rows are available.";
+    $("hero-temp").textContent=m.temperature&&m.temperature.value!=null?num(m.temperature.value)+"°":"—°";
+    $("hero-condition").textContent=m.aqi&&m.aqi.value!=null?"AQI "+Math.round(m.aqi.value)+" · "+aqiInfo.label:"Air quality unavailable";
+    $("hero-aqi-dot").style.background=aqiInfo.color;
+    $("hero-range").textContent="High "+num(m.temperature&&m.temperature.high)+"°C · Low "+num(m.temperature&&m.temperature.low)+"°C";
+    $("hero-source").textContent=d.source||"—";
+    $("hero-model").textContent=d.model||"—";
+    $("hero-updated").textContent=dateInZone(d.generated_at,d.timezone,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+
+    var badge=$("hero-alert-badge");
+    badge.hidden=false;
+    var hasCritical=alerts.some(function(a){return a.severity==="high"||a.severity==="critical";});
+    badge.className="hero-badge "+(alerts.length?(hasCritical?"bad":"warn"):"ok");
+    badge.textContent=alerts.length?(alerts.length+" active alert"+(alerts.length>1?"s":"")+" · View"):"All clear · No alerts";
+
+    var tVal=m.temperature&&m.temperature.value,tLow=m.temperature&&m.temperature.low,tHigh=m.temperature&&m.temperature.high;
+    var tRange=(tVal!=null&&tLow!=null&&tHigh!=null&&tHigh>tLow)?clamp((tVal-tLow)/(tHigh-tLow)*100,6,94):50;
+    var rainPct=m.rain&&m.rain.probability!=null?clamp(Number(m.rain.probability),0,100):0;
+    var humPct=m.humidity&&m.humidity.value!=null?clamp(Number(m.humidity.value),0,100):0;
+    var uvVal=m.uv_index&&m.uv_index.value!=null?Number(m.uv_index.value):0;
+    var windVal=m.wind&&m.wind.value!=null?Number(m.wind.value):0;
+    var windDir=m.wind&&m.wind.direction!=null?Number(m.wind.direction):null;
+    var windIcon=windDir!=null?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate('+((windDir+180)%360)+'deg)"><path d="m12 3 6 15-6-3-6 3 6-15Z"/></svg>':ICONS.wind;
+
+    $("overview").innerHTML=[
+      metric("aqi","Air quality",ICONS.aqi,m.aqi&&m.aqi.value!=null?Math.round(m.aqi.value)+" AQI":"Unavailable",m.aqi&&m.aqi.value!=null?aqiInfo.label+" · peak next 24h":"No AQI value in this forecast",'<div class="gauge"><div class="gauge-fill" style="width:'+aqiInfo.pct+'%;background:'+aqiInfo.color+'"></div></div>'),
+      metric("temp","Temperature",ICONS.temp,tVal!=null?num(tVal)+" °C":"—","High "+num(tHigh)+"° · Low "+num(tLow)+"°",'<div class="gauge"><div class="gauge-fill" style="width:100%;background:linear-gradient(90deg,#3b82f6,#f59e0b,#ef4444);opacity:.7"></div><span class="gauge-marker" style="left:'+tRange+'%"></span></div>'),
+      metric("rain","Rain",ICONS.rain,m.rain&&m.rain.value!=null?num(m.rain.value)+" mm":"—",m.rain&&m.rain.probability!=null?num(m.rain.probability,0)+"% maximum chance":"Chance unavailable",'<div class="gauge"><div class="gauge-fill" style="width:'+rainPct+'%;background:#2579b8"></div></div>'),
+      metric("humidity","Humidity",ICONS.humidity,m.humidity&&m.humidity.value!=null?num(m.humidity.value,0)+"%":"—","Forecast hourly level",'<div class="gauge"><div class="gauge-fill" style="width:'+humPct+'%;background:var(--teal)"></div></div>'),
+      metric("uv","UV index",ICONS.uv,m.uv_index&&m.uv_index.value!=null?num(m.uv_index.value):"—",uvVal>=8?"Very high · protect skin":uvVal>=6?"High · shade advised":uvVal>=3?"Moderate peak":"Low peak index",'<div class="gauge"><div class="gauge-fill" style="width:'+clamp(uvVal/11*100,0,100)+'%;background:'+uvColor(uvVal)+'"></div></div>'),
+      metric("wind","Wind",windIcon,m.wind&&m.wind.value!=null?num(m.wind.value)+" km/h":"—",windDir!=null?"From "+compass(windDir)+" ("+Math.round(windDir)+"°)":"Direction unavailable",'<div class="gauge"><div class="gauge-fill" style="width:'+clamp(windVal/50*100,0,100)+'%;background:#6366f1"></div></div>')
+    ].join("");
+
+    $("forecast-table").innerHTML=rows.length?rows.map(function(r){
+      var am=aqiMeta(r.aqi);
+      var aqiCell=r.aqi!=null?'<span class="cell-badge '+am.cls+'">'+Math.round(Number(r.aqi))+'</span>':"—";
+      var rainCell=r.rain_probability!=null&&Number(r.rain_probability)>0?'<span class="cell-badge badge-info">'+num(r.rain_probability,0)+'%</span>':forecastValue(r,"rain_probability",0,"%");
+      return "<tr><td><strong>"+esc(dateInZone(r.timestamp,d.timezone))+"</strong></td><td>"+aqiCell+"</td><td>"+forecastValue(r,"temperature",1,"°C")+"</td><td>"+rainCell+"</td><td>"+forecastValue(r,"humidity",0,"%")+"</td><td>"+forecastValue(r,"uv_index",1,"")+"</td><td>"+forecastValue(r,"wind_speed",1," km/h")+" "+compass(r.wind_direction)+"</td></tr>";
+    }).join(""):'<tr><td colspan="7">No forecast table is available.</td></tr>';
+
+    $("report-text").innerHTML=formatReportHtml(d.report);
+    $("alerts-list").innerHTML=alerts.length?alerts.map(function(a){
+      var sev=String(a.severity||"advisory").toLowerCase();
+      var cls=sev==="high"||sev==="critical"?"high":"";
+      var bcls=cls?"badge-bad":"badge-warn";
+      return '<div class="alert '+cls+'"><div class="alert-head"><strong>'+esc(a.title||"Weather alert")+'</strong><span class="cell-badge '+bcls+'">'+esc(sev)+'</span></div><div>'+esc(a.message||"Please check the latest local conditions.")+'</div></div>';
+    }).join(""):'<div class="empty">'+(d.city_live?"No active weather alerts for this forecast window.":"No active alerts in the latest snapshot.")+'</div>';
+
+    var audienceNames={general_public:"Everyone",sensitive_groups:"Sensitive groups",outdoor_workers:"Outdoor workers"},aud=d.audience_advisories||{};
+    $("advisories").innerHTML=Object.keys(aud).length?Object.keys(aud).map(function(k){
+      var advice=Array.isArray(aud[k])?aud[k].join(" "):aud[k];
+      return '<div class="advisory"><strong>'+esc(audienceNames[k]||"Weather guidance")+'</strong><p>'+esc(advice||"No specific advisory.")+'</p></div>';
+    }).join(""):'<div class="empty">'+(d.city_live?"No additional audience guidance is needed for this forecast.":"Audience guidance will appear after an agent run.")+'</div>';
+
+    $("panel-analysis").querySelector(".sub").textContent=d.city_live?"Historical model analytics are available for the configured Islamabad station only.":"Source-verified historical values; future forecast hours excluded";
+    var stats=d.eda&&d.eda.stats||{},sources=d.training_sources||{};
+    $("eda-table").innerHTML=Object.keys(stats).length?Object.keys(stats).map(function(k){
+      var v=stats[k];
+      return "<tr><td>"+esc(names[k]||k)+"</td><td>"+esc((sources[k]||[]).join(", ")||"Not verified")+"</td><td>"+esc(v.count)+"</td><td>"+num(v.mean)+"</td><td>"+num(v.median)+"</td><td>"+num(v.std)+"</td><td>"+num(v.min)+"</td><td>"+num(v.max)+"</td></tr>";
+    }).join(""):'<tr><td colspan="8">No recent metric history.</td></tr>';
+
+    var agentNames={forecast:"Forecast",alert:"Weather alerts",weather_report:"Weather report",drift:"Forecast health"},decisions=d.agent_decisions||[];
+    $("decision-table").innerHTML=decisions.length?decisions.slice(-30).reverse().map(function(a){
+      return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+esc(agentNames[a.agent]||"Weather update")+"</td><td>"+esc(activityText(a,d.timezone))+"</td></tr>";
+    }).join(""):'<tr><td colspan="3">No recent agent decisions.</td></tr>';
+
+    var calls=d.agent_calls||[];
+    $("agent-table").innerHTML=calls.length?calls.slice(-30).reverse().map(function(a){
+      var st=a.status==="success"?'<span class="cell-badge badge-good">Completed</span>':'<span class="cell-badge badge-warn">Unavailable</span>';
+      return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+st+"</td><td>"+num(a.latency_ms,0)+" ms</td></tr>";
+    }).join(""):'<tr><td colspan="3">No report service calls.</td></tr>';
+
+    var fails=d.failed_calls||[];
+    $("failure-table").innerHTML=fails.length?fails.slice(-20).reverse().map(function(a){
+      return "<tr><td>"+esc(dateInZone(a.timestamp,d.timezone))+"</td><td>"+esc(agentNames[a.agent]||"Weather report")+"</td><td>The report service is temporarily unavailable. Please try again later.</td></tr>";
+    }).join(""):'<tr><td colspan="3">No recent service issues.</td></tr>';
+
+    var models=d.model_metrics||{},mk=Object.keys(models),modelNames={ridge:"Trend model",random_forest:"Pattern model",sarimax:"Seasonal model",lstm:"Learning model",attention:"Attention model"},naive=d.naive_baseline||{},modelRows=[];
+    mk.forEach(function(k){
+      var per=models[k].per_metric||{};
+      Object.keys(per).forEach(function(metric){
+        var score=per[metric]||{},base=naive[metric]||{};
+        if(score.rmse==null)return;
+        modelRows.push("<tr><td>"+esc(modelNames[k]||k)+"</td><td>"+esc(names[metric]||metric)+"</td><td>"+num(score.rmse,3)+"</td><td>"+num(score.mae,3)+"</td><td>"+num(score.r2,3)+"</td><td>"+num(base.rmse,3)+"</td><td>"+num(base.mae,3)+"</td><td>"+num(base.r2,3)+"</td></tr>");
+      });
+    });
+    var selected=d.selected_models||{},selectedRows=Object.keys(selected).map(function(k){
+      return "<tr><td>"+esc(names[k]||k)+"</td><td>"+esc(modelNames[selected[k]]||selected[k])+"</td></tr>";
+    }).join("");
+    $("model-summary").innerHTML=mk.length?'<p class="sub">Selected model by metric and time-ordered holdout scores against the same metric’s 24-hour naive baseline.</p><div class="table-wrap"><table><thead><tr><th>Selected metric model</th><th>Forecast model</th></tr></thead><tbody>'+selectedRows+'</tbody></table></div><div class="table-wrap mt-sm"><table><thead><tr><th>Candidate</th><th>Metric</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Naive RMSE</th><th>Naive MAE</th><th>Naive R²</th></tr></thead><tbody>'+modelRows.join("")+'</tbody></table></div>':'<div class="empty">Forecast checks will appear after source-verified training data is available.</div>';
+    $("shap-status").textContent=d.model_artifact_available?"Genuine SHAP explanations are available in the interactive dashboard.":"Forecast explanations will appear after the first model update.";
+
+    var dr=d.drift||{};
+    $("drift-summary").innerHTML='<div class="mini-grid"><div class="mini"><span>Last check</span><strong>'+esc(dr.checked_at?dateInZone(dr.checked_at,d.timezone,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Not recorded")+'</strong></div><div class="mini"><span>Changes to review</span><strong>'+esc(dr.events_count==null?"—":dr.events_count)+'</strong></div><div class="mini"><span>Model review</span><strong>'+(dr.triggered_training?"Recommended":"Not needed")+'</strong></div><div class="mini"><span>Matched target pairs</span><strong>'+esc(dr.matched_forecast_target_pairs||dr.matched_forecast_actual_pairs||0)+'</strong></div></div>';
+    $("drift-data").innerHTML=readableDrift(dr.data_drift||{},"data");
+    $("drift-model").innerHTML=readableDrift(dr.model_drift||{},"model");
+    var ev=d.drift_events||[];
+    $("drift-table").innerHTML=ev.length?ev.slice(-30).reverse().map(function(x){
+      var kind=x.drift_type==="data"?"Recent readings changed":x.drift_type==="model"?"Forecast error changed":"Weather update";
+      return "<tr><td>"+esc(dateInZone(x.timestamp||x.time,d.timezone))+"</td><td>"+esc(names[x.metric]||String(x.metric||"Weather").replace(/_/g," "))+"</td><td>"+kind+"</td><td>"+num(x.score,3)+"</td><td>"+num(x.threshold,3)+"</td><td>"+(x.action==="request_training"?"Reviewing forecast model":"Monitoring")+"</td></tr>";
+    }).join(""):'<tr><td colspan="6">No recent changes to report.</td></tr>';
+    var apiFailures=d.api_failures||[];
+    $("api-failure-table").innerHTML=apiFailures.length?apiFailures.slice(-40).reverse().map(function(x){
+      return "<tr><td>"+esc(x.timestamp?dateInZone(x.timestamp,d.timezone):"Not recorded")+"</td><td>"+esc(x.service||"Integration")+"</td><td>"+esc(x.error_type||"Unavailable")+"</td><td>"+esc(x.fallback||"Fallback in use")+"</td></tr>";
+    }).join(""):'<tr><td colspan="4">No recorded API or storage failures.</td></tr>';
+
+    renderCharts(d);
+    bindChartHover("forecast-chart","forecast-tooltip","forecast");
+    bindChartHover("history-chart","history-tooltip","history");
+  }
+
+  function renderShap(d){
+    var explanation=d.shap_explanation||{},lime=d.lime_explanation||{};
+    $("shap-status").textContent=explanation.status==="ok"?"Precomputed "+(explanation.method||"SHAP")+" explanation for temperature.":"SHAP unavailable: "+(explanation.status||"export a model explanation with the dashboard snapshot.");
+    var globalRows=explanation.global_importance||[],localRows=explanation.local_explanation||[];
+    function table(rows,valueKey,label){
+      return rows.length?'<h3>'+label+'</h3><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Contribution</th></tr></thead><tbody>'+rows.map(function(row){return "<tr><td>"+esc(row.feature)+"</td><td>"+num(row[valueKey],3)+"</td></tr>";}).join("")+"</tbody></table></div>":"";
+    }
+    $("shap-details").innerHTML=explanation.status==="ok"?('<p class="sub">Baseline '+num(explanation.base_value,3)+' · predicted '+num(explanation.predicted_value,3)+' · leading feature <strong>'+esc(explanation.top_feature||"—")+'</strong></p>'+table(globalRows,"mean_abs_shap","Global feature importance")+table(localRows,"shap_value","Latest-row contributions")):"";
+    $("lime-status").textContent=lime.status==="ok"?"Precomputed "+(lime.method||"LIME")+" local explanation for temperature.":"LIME unavailable: "+(lime.status||"export a model explanation with the dashboard snapshot.");
+    var limeRows=lime.local_explanation||[];
+    $("lime-details").innerHTML=lime.status==="ok"?('<p class="sub">Estimated value '+num(lime.predicted_value,3)+'</p>'+table(limeRows,"lime_weight","Local feature contributions")):"";
+    $("drift-freshness").textContent=d.drift&&d.drift.stale?"The latest health check is stale; old drift scores are hidden.":d.drift&&d.drift.source_history_fresh===false?"The historical archive is delayed; data-drift scores are hidden, while forecast accuracy uses available matched actuals.":"";
+  }
+
+  var renderWithShap=render;
+  render=function(d){renderWithShap(d);renderShap(d);if(window.onCityRendered)window.onCityRendered(d);};
+
+  function activate(tab,updateAddress){
+    document.querySelectorAll('[role="tab"]').forEach(function(t){
+      var on=t===tab;
+      t.setAttribute("aria-selected",String(on));
+      t.tabIndex=on?0:-1;
+      $(t.getAttribute("aria-controls")).hidden=!on;
+    });
+    if(updateAddress&&location.hash!=="#"+tab.id.slice(4))history.pushState(null,"","#"+tab.id.slice(4));
+    if(snapshot)requestAnimationFrame(function(){renderCharts(snapshot);});
+  }
+
+  function activatePageFromAddress(){
+    var tabId="tab-"+location.hash.slice(1),tab=$(tabId);
+    activate(tab&&tab.getAttribute("role")==="tab"?tab:$("tab-forecast"),false);
+  }
+
+  document.querySelectorAll('[role="tab"]').forEach(function(t,i,all){
+    t.addEventListener("click",function(){activate(t,true);});
+    t.addEventListener("keydown",function(e){
+      if(["ArrowLeft","ArrowRight","Home","End"].indexOf(e.key)<0)return;
+      e.preventDefault();
+      var n=e.key==="Home"?0:e.key==="End"?all.length-1:(i+(e.key==="ArrowRight"?1:-1)+all.length)%all.length;
+      all[n].focus();
+      activate(all[n],true);
+    });
+  });
+
+  $("hero-alert-badge").addEventListener("click",function(){
+    activate($("tab-bulletin"),true);
+    $("panel-bulletin").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  // Theme toggle (persists cleanly in localStorage)
+  function applyTheme(mode){
+    if(mode==="dark"){
+      document.documentElement.setAttribute("data-theme","dark");
+      $("theme-icon").innerHTML='<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+    }else{
+      document.documentElement.removeAttribute("data-theme");
+      $("theme-icon").innerHTML='<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",mode==="dark"?"#0b1521":"#eef3f8");
+    if(snapshot)requestAnimationFrame(function(){renderCharts(snapshot);});
+  }
+  try{if(localStorage.getItem("aw-theme")==="dark")applyTheme("dark");}catch(_e){}
+  $("theme-toggle").addEventListener("click",function(){
+    var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    applyTheme(next);
+    try{localStorage.setItem("aw-theme",next);}catch(_e){}
+  });
+
+  // Keep charts crisp on resize
+  window.addEventListener("resize",function(){if(snapshot)requestAnimationFrame(function(){renderCharts(snapshot);});});
+
+  window.addEventListener("popstate",activatePageFromAddress);
+  window.addEventListener("hashchange",activatePageFromAddress);
+  activatePageFromAddress();
+
+  $("live-inference").addEventListener("click",function(){if(window.loadSelectedCity)window.loadSelectedCity();});
+
+  function loadSnapshot(){
+    fetch("./data.json",{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error("Snapshot request failed ("+r.status+")");return r.json();})
+      .then(function(data){render(data);$("live-status").textContent="Showing the latest published "+(data.city||"city")+" snapshot.";})
+      .catch(function(e){
+        $("city-title").textContent="Forecast snapshot unavailable";
+        $("hero-summary").textContent="Generate public/data.json with scripts/export_static.py before deploying.";
+        $("overview").innerHTML='<div class="empty" style="grid-column:1/-1">'+esc(e.message)+' <button type="button" class="secondary" id="retry-snapshot" style="margin-left:10px;min-height:36px;padding:6px 12px">Retry</button></div>';
+        var btn=$("retry-snapshot");
+        if(btn)btn.addEventListener("click",loadSnapshot);
+      });
+  }
+  loadSnapshot();
 </script>
 <script src="./cities.js"></script>
 </body>

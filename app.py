@@ -53,8 +53,9 @@ div[data-testid="stMetric"]{background:white;border:1px solid var(--line);paddin
 .section-title{font-size:21px;letter-spacing:-.55px;margin:24px 0 5px}.section-note{font-size:13px;line-height:1.55;margin-bottom:15px}
 div[data-testid="stMetric"]{min-height:122px;padding:17px;border-color:#dbe5ed;border-radius:19px;background:linear-gradient(165deg,#fff,#fbfdff);box-shadow:0 8px 22px rgba(24,56,82,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 div[data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:#b9d1df;box-shadow:0 14px 28px rgba(24,56,82,.1)}
-div[data-testid="stMetricLabel"]{font-size:13px;letter-spacing:.02em}div[data-testid="stMetricValue"]{font-size:27px;letter-spacing:-.6px}
+div[data-testid="stMetricLabel"]{font-size:13px;letter-spacing:.02em}div[data-testid="stMetricValue"]{font:800 27px Manrope,sans-serif;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .card{border-color:#dce6ee;border-radius:20px;padding:21px;box-shadow:0 9px 26px rgba(24,56,82,.055)}
+.stDataFrame td,.stDataFrame th{font-variant-numeric:tabular-nums}
 [data-baseweb="tab-list"]{gap:6px;background:rgba(231,239,245,.86);border-color:#d8e3ec;border-radius:16px;padding:7px}
 [data-baseweb="tab"]{border-radius:11px;padding:9px 14px;transition:background .16s ease,color .16s ease}
 [data-baseweb="tab"][aria-selected="true"]{color:#087f8c;box-shadow:0 4px 12px rgba(24,56,82,.09)}
@@ -143,6 +144,10 @@ if "forecast_created_at" in forecasts:
     if not values.empty:
         created = values.max().tz_convert(SETTINGS.timezone).strftime("%d %b, %H:%M %Z")
 source_label = "Source-verified historical targets"
+if "input_source" in forecasts:
+    input_sources = forecasts["input_source"].dropna().astype(str)
+    if not input_sources.empty:
+        source_label = input_sources.iloc[-1]
 source_html = escape(source_label)
 model_html = escape(str(model_label))
 
@@ -205,7 +210,9 @@ with tabs[0]:
     high_alerts = [item for item in active_alerts if item.get("severity") in {"critical", "high", "medium"}]
     if high_alerts:
         item = high_alerts[0]
-        st.markdown(f'<div class="alert-box"><strong>{item.get("title", "Weather alert")}</strong> · {item.get("message", "")}</div>', unsafe_allow_html=True)
+        title = escape(str(item.get("title", "Weather alert")))
+        message = escape(str(item.get("message", "")))
+        st.markdown(f'<div class="alert-box"><strong>{title}</strong> · {message}</div>', unsafe_allow_html=True)
     c1, c2 = st.columns([1.2, 1])
     with c1:
         st.markdown('<div class="section-title">Temperature and rain probability</div>', unsafe_allow_html=True)
@@ -226,7 +233,7 @@ with tabs[0]:
         forecast_lower = forecasts.pivot_table(index="timestamp", columns="metric", values="lower", aggfunc="last")
         forecast_upper = forecasts.pivot_table(index="timestamp", columns="metric", values="upper", aggfunc="last")
         for metric in [name for name in METRIC_COLUMNS if name in table]:
-            if metric in forecast_lower and metric in forecast_upper:
+            if not table.empty and metric in forecast_lower and metric in forecast_upper:
                 lows = forecast_lower[metric].to_dict()
                 highs = forecast_upper[metric].to_dict()
                 table[metric] = table.apply(
@@ -372,13 +379,13 @@ with tabs[4]:
     st.markdown('<div class="section-title">What influences the forecast?</div><div class="section-note">These are weather patterns that affected the latest estimate, not guarantees of future conditions.</div>', unsafe_allow_html=True)
     if model_bundle:
         metric=st.selectbox("Explain forecast metric",METRIC_COLUMNS,format_func=lambda name:METRIC_LABELS.get(name,name),key="explain_metric")
+        unit = {"temperature": " °C", "aqi": " AQI", "precipitation_mm": " mm", "rain_probability": "%", "humidity": "%", "uv_index": "", "wind_speed": " km/h", "wind_direction": "°"}.get(metric, "")
         with st.spinner("Calculating feature impact..."):
             explanation,status=compute_shap_explanation(model_bundle,model_metadata,features,target_metric=metric)
             lime_explanation,lime_status=compute_lime_explanation(model_bundle,model_metadata,features,target_metric=metric)
         if explanation:
             st.caption(explanation.get("method","Permutation impact"))
             x1,x2,x3=st.columns(3)
-            unit = {"temperature": " °C", "aqi": " AQI", "precipitation_mm": " mm", "rain_probability": "%", "humidity": "%", "uv_index": "", "wind_speed": " km/h", "wind_direction": "°"}.get(metric, "")
             x1.metric("Typical recent estimate",f"{explanation['base_value']:.2f}{unit}")
             x2.metric("Latest estimate",f"{explanation['predicted_value']:.2f}{unit}")
             x3.metric("Strongest influence",feature_label(str(explanation["top_feature"])))
