@@ -27,6 +27,8 @@ jobs:
       DRIFT_MODEL_RATIO_THRESHOLD: ${{ vars.DRIFT_MODEL_RATIO_THRESHOLD || '1.25' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,5 +49,6 @@ jobs:
           git add data public/data.json models
           if ! git diff --cached --quiet; then
             git commit -m "Refresh AgentWeather forecast snapshot"
+            git pull --rebase origin main
             git push
           fi
