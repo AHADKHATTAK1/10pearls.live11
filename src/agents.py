@@ -347,18 +347,27 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.35,
-                "max_tokens": 520,
+                "max_tokens": 1024,
             },
             timeout=25,
         )
         response.raise_for_status()
         payload = response.json()
         choices = payload.get("choices", [])
-        text = str(choices[0].get("message", {}).get("content") or "").strip() if choices else ""
-        if not text:
-            finish_reason = choices[0].get("finish_reason", "unknown") if choices else "no_choices"
-            raise ValueError(f"Groq returned an empty completion (finish_reason={finish_reason}).")
-        record.update(response=text, status="success", latency_ms=round((time.perf_counter() - started) * 1000))
+        choice = choices[0] if choices else {}
+        text = str(choice.get("message", {}).get("content") or "").strip()
+        finish_reason = choice.get("finish_reason")
+        terminal_text = text.rstrip().rstrip("*_`\"'”’)]}").rstrip()
+        if not terminal_text.endswith((".", "!", "?")) or finish_reason not in (None, "stop"):
+            raise ValueError(
+                f"Groq returned an incomplete completion (finish_reason={finish_reason or 'unknown'})."
+            )
+        record.update(
+            response=text,
+            finish_reason=finish_reason,
+            status="success",
+            latency_ms=round((time.perf_counter() - started) * 1000),
+        )
         store.append_jsonl("agent_calls", record)
         return text or None
     except Exception as exc:

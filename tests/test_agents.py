@@ -137,7 +137,7 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertEqual(user_payload["forecast_window"]["start_local"], expected_start)
         self.assertIn("one-line headline", system_prompt)
         self.assertIn("do not invent current conditions", system_prompt)
-        self.assertGreaterEqual(request["max_tokens"], 500)
+        self.assertGreaterEqual(request["max_tokens"], 1000)
 
     def test_empty_groq_completion_is_logged_as_a_failure(self):
         class CallStore:
@@ -159,6 +159,31 @@ class AgentGraphFallbackTests(unittest.TestCase):
 
         self.assertIsNone(result)
         self.assertEqual(store.records["agent_calls"][0]["status"], "failed")
+        self.assertEqual(store.records["failed_agent_calls"][0]["status"], "failed")
+        self.assertIn("finish_reason=length", store.records["failed_agent_calls"][0]["error"])
+
+    def test_truncated_groq_completion_is_logged_as_a_failure(self):
+        class CallStore:
+            def __init__(self):
+                self.records = {}
+
+            def append_jsonl(self, name, record):
+                self.records.setdefault(name, []).append(record)
+
+        response = Mock()
+        response.json.return_value = {
+            "choices": [{
+                "message": {"content": "From 9 p.m. tonight through tomorrow evening, the forecast is"},
+                "finish_reason": "length",
+            }],
+        }
+        store = CallStore()
+
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test-key"}, clear=True):
+            with patch.object(agents.requests, "post", return_value=response):
+                result = agents._call_groq("report prompt", store)
+
+        self.assertIsNone(result)
         self.assertEqual(store.records["failed_agent_calls"][0]["status"], "failed")
         self.assertIn("finish_reason=length", store.records["failed_agent_calls"][0]["error"])
 
