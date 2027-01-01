@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T16:37:03.791440+00:00",
+  "updated_at": "2027-01-01T16:47:41.590255+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T16:37:02.356908+00:00",
-  "alert_count": 1,
-  "report": "**Headline:** Islamabad Forecast: Dry, Cool, and High Air\u2011Quality Index for the Next 24\u202fHours  \n\nIslamabad will remain dry with temperatures ranging from about\u202f6\u202f\u00b0C in the early morning to 16\u202f\u00b0C in the afternoon, and a very low chance of rain. The air\u2011quality index is forecast to climb to a maximum of 143, with moderate winds from the west\u2011northwest (4.7\u20139.1\u202fmph). UV exposure will stay low (maximum\u202f\u2248\u202f2.5).  \n\nMorning (22:00\u202f\u2013\u202f06:00\u202fPKT): 6\u201312\u202f\u00b0C, 0\u202f% rain probability.  \nAfternoon (06:00\u202f\u2013\u202f18:00\u202fPKT): 13\u201316\u202f\u00b0C, 0\u202f% rain probability.  \nEvening/overnight (18:00\u202f\u2013\u202f21:00\u202fPKT): 6\u201312\u202f\u00b0C, 0\u202f% rain probability.  \n\nA very low\u2011humidity advisory (0\u202f% forecasted) warns of skin and eye irritation; outdoor workers should stay hydrated and use protective eyewear or moisturizers. The forecast values are estimates and may vary, so monitor local updates for any changes.",
+  "forecast_created_at": null,
+  "alert_count": 0,
+  "report": "The Islamabad forecast is unavailable because fresh hourly input data is not available.",
   "drift": {
-    "checked_at": "2027-01-01T16:37:03.785411+00:00",
+    "checked_at": "2027-01-01T16:46:56.452365+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": true,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T16:34:38.249431+00:00"
+  "previous_run_at": "2027-01-01T16:37:03.791440+00:00"
 }
