@@ -28,6 +28,7 @@ LOGGER = logging.getLogger(__name__)
 
 class AgentState(TypedDict, total=False):
     features: pd.DataFrame
+    store: LocalStore
     force_report: bool
     previous_state: dict[str, Any]
     forecast: list[dict[str, Any]]
@@ -71,6 +72,22 @@ def _current_provider_inputs(provider: pd.DataFrame, now: pd.Timestamp) -> pd.Da
     return current.sort_values("timestamp")
 
 
+def _recent_provider_window(provider: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
+    if provider.empty or not {"timestamp", "source"}.issubset(provider.columns):
+        return provider.iloc[0:0].copy()
+    current = provider.copy()
+    current["timestamp"] = pd.to_datetime(current["timestamp"], utc=True, format="mixed", errors="coerce")
+    current = current.dropna(subset=["timestamp"])
+    current = current.loc[
+        current["timestamp"].between(now - pd.Timedelta(hours=HORIZON - 1), now)
+        & current["source"].fillna("").astype(str).isin({"open_meteo_forecast", "openweather_forecast"})
+    ].sort_values("timestamp").drop_duplicates("timestamp", keep="last")
+    expected = pd.date_range(end=now, periods=HORIZON, freq="h", tz="UTC")
+    if not current["timestamp"].reset_index(drop=True).equals(pd.Series(expected)):
+        return current.iloc[0:0].copy()
+    return current.reset_index(drop=True)
+
+
 def _bounded(metric: str, value: float) -> float:
     if not math.isfinite(value):
         return value
@@ -93,6 +110,7 @@ def _future_model_predictions(
     metric: str,
     observed: pd.DataFrame,
     bundle: dict[str, Any] | None,
+    allow_sarimax: bool = True,
 ) -> tuple[list[float], str]:
     values = pd.to_numeric(observed.get(metric, pd.Series(dtype=float)), errors="coerce").dropna()
     family = "unavailable"
@@ -107,7 +125,7 @@ def _future_model_predictions(
                 prediction = np.asarray(estimator.predict(matrix.tail(HORIZON).to_numpy(dtype=float)), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
                     return [_bounded(metric, float(item)) for item in prediction], str(family)
-            if family == "sarimax" and estimator is not None:
+            if family == "sarimax" and estimator is not None and allow_sarimax:
                 prediction = np.asarray(estimator.forecast(steps=HORIZON), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
                     return [_bounded(metric, float(item)) for item in prediction], str(family)
@@ -132,33 +150,40 @@ def _future_model_predictions(
 
 
 def _forecast_node(state: AgentState) -> dict[str, Any]:
-    store = LocalStore()
+    store = state.get("store") or LocalStore()
     all_features = _normalise_features(state.get("features", pd.DataFrame()))
     if all_features.empty:
         all_features = _normalise_features(store.read("weather_features"))
     now = _now().floor("h")
     observed = all_features.loc[all_features["timestamp"] <= now].copy()
     inference_source = "source-verified historical inputs"
-    raw_history = source_verified_history(store.read("raw_observations"), as_of=now)
     provider = store.read("provider_forecast_features")
-    if not raw_history.empty:
-        current = _current_provider_inputs(provider, now)
-        if not current.empty:
-            inference_history = pd.concat([raw_history, current.tail(1)], ignore_index=True)
-            observed = add_features(inference_history)
-            observed = observed.loc[observed["timestamp"] <= now].copy()
-            inference_source = "latest provider current-hour inputs (inference only)"
+    current_window = _recent_provider_window(provider, now)
+    if not current_window.empty:
+        observed = add_features(current_window)
+        inference_source = "latest 24-hour provider input window (inference only)"
+    observed = observed.sort_values("timestamp").drop_duplicates("timestamp", keep="last")
+    input_rows = observed.tail(HORIZON).copy()
+    if len(input_rows) < HORIZON:
+        _log_decision(store, "forecast", "forecast_skipped", {
+            "reason": "Fewer than 24 timestamped inputs are available.",
+            "history_rows": len(input_rows),
+        })
+        return {"forecast": [], "engine": "langgraph"}
+    input_timestamps = pd.to_datetime(input_rows["timestamp"], utc=True, format="mixed", errors="coerce")
+    target_timestamps = input_timestamps + pd.Timedelta(hours=HORIZON)
     bundle, metadata = load_best()
     model_predictions: dict[str, list[float]] = {}
     model_names: dict[str, str] = {}
     for metric in METRIC_COLUMNS:
-        model_predictions[metric], model_names[metric] = _future_model_predictions(metric, observed, bundle)
+        model_predictions[metric], model_names[metric] = _future_model_predictions(
+            metric, observed, bundle, allow_sarimax=current_window.empty
+        )
 
-    next_hours = pd.date_range(now + pd.Timedelta(hours=1), periods=HORIZON, freq="h", tz="UTC")
     intervals = metadata.get("prediction_intervals", {})
     created_at = _now().isoformat()
     rows: list[dict[str, Any]] = []
-    for index, timestamp in enumerate(next_hours):
+    for index, timestamp in enumerate(target_timestamps):
         for metric in METRIC_COLUMNS:
             prediction = model_predictions[metric][index]
             family = model_names[metric]
@@ -240,7 +265,7 @@ def _alert_rules(forecast: pd.DataFrame) -> list[dict[str, Any]]:
 
 
 def _alert_node(state: AgentState) -> dict[str, Any]:
-    store = LocalStore()
+    store = state.get("store") or LocalStore()
     forecast = pd.DataFrame(state.get("forecast", []))
     alerts = _alert_rules(forecast)
     advisories = {
@@ -289,11 +314,23 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
             json={
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": "Write a concise, news-style forecast with a clear morning, afternoon, and overnight outlook. Lead with what residents should expect, then add practical advice. Do not invent observations; label all values as forecasts."},
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a careful local weather-desk editor. Write a polished, concise "
+                            "news bulletin with a one-line headline and two short paragraphs. Lead "
+                            "with the most useful outlook, then cover the forecast dayparts and "
+                            "practical advice. Use only facts and values in the supplied data; do "
+                            "not invent current conditions, causes, events, or source details. "
+                            "Clearly identify the local forecast window and describe values as "
+                            "forecasts, not observations. Mention uncertainty, omit unavailable "
+                            "metrics, and prioritize any supplied hazard alerts and audience advice."
+                        ),
+                    },
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.35,
-                "max_tokens": 420,
+                "max_tokens": 520,
             },
             timeout=25,
         )
@@ -367,20 +404,34 @@ def _deterministic_report(forecast: pd.DataFrame, alerts: list[dict[str, Any]]) 
 
 
 def _report_node(state: AgentState) -> dict[str, Any]:
-    store = LocalStore()
+    store = state.get("store") or LocalStore()
     should_write = bool(state.get("force_report") or state.get("new_alert"))
     reports = store.read_jsonl("weather_reports")
     if not should_write and reports:
         return {"report": str(reports[-1].get("report", ""))}
     forecast = pd.DataFrame(state.get("forecast", []))
     compact = forecast.groupby("metric", as_index=False)["forecast"].agg(["min", "max", "mean"]).reset_index().to_dict(orient="records") if not forecast.empty else []
+    timestamps = pd.to_datetime(forecast.get("timestamp", pd.Series(dtype=object)), utc=True, format="mixed", errors="coerce").dropna()
+    forecast_window = None
+    if not timestamps.empty:
+        local_times = timestamps.dt.tz_convert(SETTINGS.timezone)
+        forecast_window = {
+            "start_local": local_times.min().strftime("%Y-%m-%d %H:%M %Z"),
+            "end_local": local_times.max().strftime("%Y-%m-%d %H:%M %Z"),
+        }
     prompt = json.dumps({
         "city": SETTINGS.city,
+        "timezone": SETTINGS.timezone,
+        "forecast_window": forecast_window,
         "forecast_metrics_min_max_average": compact,
         "daypart_briefing": _deterministic_report(forecast, state.get("alerts", [])),
         "alerts": state.get("alerts", []),
         "audience_advisories": state.get("audience_advisories", {}),
-        "instruction": "Create a short news-style weather report for the next 24 hours, with clear source uncertainty and useful advice.",
+        "instruction": (
+            "Write about this forecast window only. Include a clear headline, a concise "
+            "morning/afternoon/evening outlook, practical advice, and relevant alerts. "
+            "Do not imply that forecast values are current observations."
+        ),
     }, ensure_ascii=False)
     report = _call_groq(prompt, store)
     status = "llm" if report else "deterministic_fallback"
@@ -400,8 +451,18 @@ def _ks_statistic(reference: np.ndarray, live: np.ndarray) -> float:
     return float(np.max(np.abs(ref_cdf - live_cdf)))
 
 
+def _has_fresh_history(frame: pd.DataFrame, now: pd.Timestamp | None = None) -> bool:
+    if frame.empty or "timestamp" not in frame:
+        return False
+    timestamps = pd.to_datetime(frame["timestamp"], utc=True, format="mixed", errors="coerce").dropna()
+    cutoff = (now or _now()).floor("h") - pd.Timedelta(hours=36)
+    return not timestamps.empty and timestamps.max() >= cutoff
+
+
 def _data_drift(frame: pd.DataFrame, metadata: dict[str, Any]) -> dict[str, dict[str, float]]:
     if len(frame) < 48:
+        return {}
+    if not _has_fresh_history(frame):
         return {}
     baseline = metadata.get("data_baseline", {})
     reference_frame = frame.iloc[:-24]
@@ -481,7 +542,7 @@ def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any
 
 
 def _drift_node(state: AgentState) -> dict[str, Any]:
-    store = LocalStore()
+    store = state.get("store") or LocalStore()
     frame = _normalise_features(state.get("features", pd.DataFrame()))
     now = _now().floor("h")
     observed = frame.loc[frame["timestamp"] <= now] if not frame.empty else frame
@@ -505,14 +566,36 @@ def _drift_node(state: AgentState) -> dict[str, Any]:
                 "score": values["ratio"], "threshold": model_threshold,
                 "action": "request_training",
             })
+    decisions = store.read_jsonl("agent_decisions")
+    completed = [
+        pd.to_datetime(record.get("timestamp"), utc=True, format="mixed", errors="coerce")
+        for record in decisions
+        if record.get("agent") == "drift"
+        and record.get("action") == "training_run_finished"
+        and record.get("details", {}).get("success")
+    ]
+    completed.extend(
+        pd.to_datetime(record.get("trained_at"), utc=True, format="mixed", errors="coerce")
+        for record in store.read_jsonl("training_runs")
+    )
+    latest_training = max((value for value in completed if pd.notna(value)), default=None)
+    cooldown_active = (
+        latest_training is not None
+        and _now() - latest_training < pd.Timedelta(hours=24)
+    )
+    triggered_training = bool(events) and not cooldown_active
     for event in events:
+        if cooldown_active:
+            event["action"] = "suppressed_training_cooldown"
         store.append_jsonl("drift_events", event)
     summary = {
         "checked_at": _now().isoformat(),
         "events_count": len(events),
-        "triggered_training": bool(events),
+        "triggered_training": triggered_training,
+        "training_cooldown_active": cooldown_active,
         "matched_forecast_target_pairs": matched_pairs,
         "matched_forecast_actual_pairs": matched_pairs,
+        "source_history_fresh": _has_fresh_history(observed, now),
         "data_drift": data_drift,
         "model_drift": model_drift,
         "events": events,
@@ -522,9 +605,10 @@ def _drift_node(state: AgentState) -> dict[str, Any]:
         "data_metrics_checked": len(data_drift),
         "model_metrics_checked": len(model_drift),
         "event_count": len(events),
-        "triggered_training": bool(events),
+        "triggered_training": triggered_training,
+        "training_cooldown_active": cooldown_active,
     })
-    return {"drift": summary, "triggered_training": bool(events)}
+    return {"drift": summary, "triggered_training": triggered_training}
 
 
 def _build_graph() -> Any:
@@ -543,11 +627,16 @@ def _build_graph() -> Any:
     return graph.compile()
 
 
-def run_agent_graph(features: pd.DataFrame, force_report: bool = False) -> dict[str, Any]:
-    store = LocalStore()
+def run_agent_graph(
+    features: pd.DataFrame,
+    force_report: bool = False,
+    store: LocalStore | None = None,
+) -> dict[str, Any]:
+    store = store or LocalStore()
     previous_state = store.read_json("forecast_state")
     initial: AgentState = {
         "features": features,
+        "store": store,
         "force_report": force_report,
         "previous_state": previous_state,
     }
@@ -563,6 +652,7 @@ def run_agent_graph(features: pd.DataFrame, force_report: bool = False) -> dict[
         result = graph.invoke(initial)
         engine = "langgraph"
     result["engine"] = engine
+    result.pop("store", None)
     store.write_json("forecast_state", {
         "updated_at": _now().isoformat(),
         "engine": engine,

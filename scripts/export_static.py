@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -13,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR, ROOT, SETTINGS
 from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS, source_verified_history
+from src.explain import compute_shap_explanation
+from src.models import load_best
 from src.store import LocalStore
 
 
@@ -45,15 +48,19 @@ def _json_safe(value: object) -> object:
 
 
 def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
-    data_drift = summary.get("data_drift") or {}
-    model_drift = summary.get("model_drift") or {}
+    checked_at = pd.to_datetime(summary.get("checked_at"), utc=True, format="mixed", errors="coerce")
+    checked_is_recent = pd.notna(checked_at) and checked_at >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=36)
+    stale = not summary.get("source_history_fresh", checked_is_recent)
+    data_drift = {} if stale else (summary.get("data_drift") or {})
+    model_drift = {} if stale else (summary.get("model_drift") or {})
     data_threshold = SETTINGS.drift_data_threshold
     model_threshold = SETTINGS.drift_model_ratio_threshold
     return {
         "checked_at": summary.get("checked_at"),
-        "events_count": summary.get("events_count", 0),
-        "triggered_training": summary.get("triggered_training", False),
-        "matched_forecast_target_pairs": summary.get("matched_forecast_target_pairs", summary.get("matched_forecast_actual_pairs", 0)),
+        "events_count": 0 if stale else summary.get("events_count", 0),
+        "triggered_training": False if stale else summary.get("triggered_training", False),
+        "matched_forecast_target_pairs": 0 if stale else summary.get("matched_forecast_target_pairs", summary.get("matched_forecast_actual_pairs", 0)),
+        "stale": stale,
         "data_drift": {
             metric: {
                 "score": _number(values.get("score")),
@@ -71,6 +78,61 @@ def _public_drift(summary: dict[str, Any]) -> dict[str, Any]:
             for metric, values in model_drift.items()
         },
     }
+
+
+def _api_failure_snapshot(
+    source_errors: dict[str, Any],
+    failed_calls: list[dict[str, Any]],
+    persistence_failures: list[dict[str, Any]],
+    model_metadata: dict[str, Any],
+) -> list[dict[str, str]]:
+    failures: list[dict[str, str]] = []
+
+    def add(service: str, message: object, fallback: str, timestamp: object = "") -> None:
+        error_name = str(message).split(":", 1)[0].strip()
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]*", error_name):
+            error_name = "ProviderError"
+        failures.append({
+            "service": service,
+            "timestamp": str(timestamp or ""),
+            "error_type": error_name,
+            "fallback": fallback,
+        })
+
+    source_fallbacks = {
+        "open_meteo": "Demo data may be used; check the current source before relying on forecasts.",
+        "open_meteo_air_quality": "Weather data remains available; AQI may be missing.",
+        "openweather": "Open-Meteo remains the primary weather source.",
+        "aqicn": "Open-Meteo air-quality data remains the fallback.",
+    }
+    for service, message in source_errors.items():
+        add(service, message, source_fallbacks.get(service, "The configured primary/fallback source remains in use."))
+
+    for call in failed_calls[-40:]:
+        add(
+            str(call.get("provider") or call.get("agent") or "agent_service"),
+            call.get("error", "Provider call failed"),
+            "The deterministic weather report is used.",
+            call.get("timestamp", ""),
+        )
+
+    for failure in persistence_failures[-40:]:
+        add(
+            "hopsworks_" + str(failure.get("operation", "persistence")),
+            failure.get("error", "Feature Store operation failed"),
+            "Local CSV/JSONL storage remains in use.",
+            failure.get("timestamp", ""),
+        )
+
+    registry_error = model_metadata.get("hopsworks_error")
+    if registry_error:
+        add(
+            "hopsworks_model_registry",
+            registry_error,
+            "The local model artifact remains in use.",
+            model_metadata.get("trained_at", ""),
+        )
+    return failures[-80:]
 
 
 def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFrame, str]:
@@ -106,6 +168,23 @@ def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFr
 def build_snapshot() -> dict[str, object]:
     store = LocalStore()
     features = source_verified_history(store.read("weather_features"))
+    model_bundle, model_metadata = load_best()
+    shap_result, shap_status = compute_shap_explanation(
+        model_bundle,
+        model_metadata,
+        features.tail(168),
+        "temperature",
+    )
+    shap_summary: dict[str, object] = {"metric": "temperature", "status": shap_status}
+    if shap_result:
+        shap_summary.update({
+            "method": shap_result["method"],
+            "base_value": shap_result["base_value"],
+            "predicted_value": shap_result["predicted_value"],
+            "top_feature": shap_result["top_feature"],
+            "global_importance": shap_result["global_importance"].to_dict(orient="records"),
+            "local_explanation": shap_result["local_explanation"].to_dict(orient="records"),
+        })
     forecast, forecast_source = _wide_forecast(store, features)
     input_source_columns = [column for column in forecast if column.endswith("_input_source")]
     forecast_input_source = (
@@ -179,6 +258,8 @@ def build_snapshot() -> dict[str, object]:
         call for call in store.read_jsonl("failed_agent_calls")
         if call.get("provider") or call.get("prompt")
     ]
+    imputation_report = store.read_json("imputation_report")
+    persistence_failures = store.read_jsonl("persistence_failures")
     drift_events = store.read_jsonl("drift_events")
     drift_summary = store.read_json("latest_drift_summary")
     metadata_path = MODELS_DIR / "model_metadata.json"
@@ -220,6 +301,12 @@ def build_snapshot() -> dict[str, object]:
             {key: call.get(key) for key in ("timestamp", "agent")}
             for call in failed_calls[-40:]
         ],
+        "api_failures": _api_failure_snapshot(
+            imputation_report.get("source_errors", {}),
+            failed_calls,
+            persistence_failures,
+            metadata,
+        ),
         "drift": _public_drift(drift_summary),
         "drift_events": [
             {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action", "score", "threshold")}
@@ -234,6 +321,7 @@ def build_snapshot() -> dict[str, object]:
         "training_sources": metadata.get("training_sources", {}),
         "prediction_intervals": metadata.get("prediction_intervals", {}),
         "model_artifact_available": bool(metadata.get("artifact_path")),
+        "shap_explanation": _json_safe(shap_summary),
     })
 
 

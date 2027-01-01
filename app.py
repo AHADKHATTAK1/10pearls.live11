@@ -91,13 +91,7 @@ else:
     forecasts = pd.DataFrame()
 
 if forecasts.empty:
-    observed = features.loc[features["timestamp"] <= now_hour] if not features.empty else features
-    last = observed.iloc[-1] if not observed.empty else pd.Series(dtype=float)
-    forecasts = pd.DataFrame([
-        {"timestamp": now_hour + pd.Timedelta(hours=step), "metric": metric,
-         "forecast": pd.to_numeric(pd.Series([last.get(metric)]), errors="coerce").iloc[0], "model": "last_verified_history_fallback"}
-        for step in range(24) for metric in METRIC_COLUMNS
-    ])
+    forecasts = pd.DataFrame(columns=["timestamp", "metric", "forecast", "model"])
 forecasts["timestamp"] = pd.to_datetime(forecasts["timestamp"], utc=True, format="mixed", errors="coerce")
 forecasts["forecast"] = pd.to_numeric(forecasts["forecast"], errors="coerce")
 for column in ("lower", "upper"):

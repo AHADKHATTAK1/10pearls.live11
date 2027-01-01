@@ -88,6 +88,7 @@ def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, fore
     }
     if forecast:
         params["forecast_days"] = 2
+        params["past_days"] = 1
     elif start and end:
         params.update(start_date=start, end_date=end)
     response = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", params=params, timeout=25)
@@ -101,10 +102,12 @@ def _fetch_open_meteo_aqi(start: str | None = None, end: str | None = None, fore
 
 
 def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast: bool = False) -> pd.DataFrame:
+    source_errors: dict[str, str] = {}
     params: dict[str, Any] = {"latitude": SETTINGS.lat, "longitude": SETTINGS.lon, "timezone": "UTC"}
     if forecast:
         params["hourly"] = "temperature_2m,precipitation,precipitation_probability,relative_humidity_2m,uv_index,wind_speed_10m,wind_direction_10m"
         params["forecast_days"] = 2
+        params["past_days"] = 1
         url = "https://api.open-meteo.com/v1/forecast"
         source = "open_meteo_forecast"
     else:
@@ -147,11 +150,12 @@ def fetch_open_meteo(start: str | None = None, end: str | None = None, forecast:
     try:
         air = _fetch_open_meteo_aqi(start, end, forecast)
         weather = weather.drop(columns=["aqi", "aqi_source"], errors="ignore").merge(air, on="timestamp", how="left")
-    except requests.RequestException:
+    except requests.RequestException as exc:
         # Weather remains usable when the separate air-quality service is down.
-        pass
+        source_errors["open_meteo_air_quality"] = f"{type(exc).__name__}: {exc}"
     if forecast:
         weather["source"] = "open_meteo_forecast"
+    weather.attrs["source_errors"] = source_errors
     return weather
 
 
@@ -274,6 +278,7 @@ def run_ingestion_with_metadata() -> tuple[pd.DataFrame, list[str], dict[str, An
     sources: list[str] = []
     try:
         raw = fetch_open_meteo(forecast=True)
+        errors.update(raw.attrs.get("source_errors", {}))
         sources.extend(["open_meteo_forecast", "open_meteo_air_quality"] if raw["aqi"].notna().any() else ["open_meteo_forecast"])
     except Exception as exc:
         raw = generate_demo_history(3).tail(48)

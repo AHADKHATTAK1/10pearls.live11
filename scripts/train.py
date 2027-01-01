@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR
 from src.data_pipeline import METRIC_COLUMNS, TRAINING_SOURCES_BY_METRIC, source_verified_history
-from src.hopsworks_store import is_configured, register_model
+from src.hopsworks_store import is_configured, last_error as hopsworks_last_error, register_model
 from src.sarimax_artifact import CompactSARIMAXArtifact
 from src.store import LocalStore
 
@@ -349,6 +349,9 @@ def train() -> dict[str, Any]:
                 str(registry_dir),
                 {"rmse": overall["rmse"], "mae": overall["mae"], "r2": overall["r2"], "nrmse": overall["nrmse"]},
             )
+        metadata["hopsworks_error"] = hopsworks_last_error() or None
+    else:
+        metadata["hopsworks_error"] = "HOPSWORKS_API_KEY and HOPSWORKS_PROJECT are not configured."
     (MODELS_DIR / "model_metadata.json").write_text(json.dumps(metadata, indent=2, default=str), encoding="utf-8")
     store.append_jsonl("training_runs", {
         "trained_at": trained_at,

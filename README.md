@@ -17,9 +17,10 @@ flowchart LR
   OAQ[Open-Meteo air quality] --> ING
   OW[Optional OpenWeather] --> ING
   AQ[Optional AQICN observation] --> ING
-  ING --> LOCAL[Local CSV and JSONL ledger]
-  LOCAL --> HOP[Optional Hopsworks Feature Store]
+  ING --> HOP[Hopsworks Feature Store when configured]
+  HOP -->|offline fallback| LOCAL[Local ignored CSV and JSONL ledger]
   LOCAL --> TRAIN[Daily and drift-triggered training]
+  HOP --> TRAIN
   TRAIN --> REG[Local artifact and optional Hopsworks Model Registry]
   LOCAL --> GRAPH[LangGraph: forecast, alert, report, drift]
   REG --> GRAPH
@@ -35,7 +36,7 @@ Use Python 3.12 or newer. In PowerShell:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
 Copy-Item .env.example .env
 python scripts/backfill.py
 python scripts/run_feature_pipeline.py
@@ -44,6 +45,8 @@ python scripts/run_agents.py --force-report
 python scripts/export_static.py
 streamlit run app.py
 ```
+
+`requirements.txt` stays lean for the Vercel inference function; `requirements-app.txt`, `requirements-pipeline.txt`, and `requirements-train.txt` add the local UI, automation, and training dependencies respectively.
 
 Streamlit opens at `http://localhost:8501`. To preview the Vercel files without deployment:
 
@@ -63,13 +66,15 @@ python -m unittest discover -s tests
 
 - **Historical weather inputs:** Open-Meteo Historical Weather reanalysis supplies estimated temperature, precipitation, humidity, and wind. Historical AQI is fetched separately from the Open-Meteo Air Quality archive and joined by UTC hour; these archive values are not represented as station observations.
 - **Forecast-only targets:** UV index and rain probability are sourced from the Historical Forecast archive and tagged per metric. These are archived forecast products, not observations. Validation scores for those metrics therefore measure forecast-archive targets; the dashboard identifies the source.
-- **Live forecasts:** the provider's future feed is written to `data/provider_forecast_features.csv`, never appended to `raw_observations.csv` or used as a training target. Training only accepts explicitly tagged historical sources and timestamps no later than the current UTC hour.
+- **Live forecasts:** the provider feed is stored separately from historical observations and is never used as a training target. On-demand inference uses a complete recent 24-hour provider input window and timestamps every prediction at its input time plus 24 hours.
 - **Missing values:** documented in `data/imputation_report.json`. Feature engineering uses forward-fill only, so later observations are never used to impute earlier rows. Leading gaps are left missing. Unverified legacy rows and provider forecasts are masked from history, EDA, drift, and training.
 - **Backfill:** `scripts/backfill.py` refreshes the configured historical window, replaces overlapping legacy rows with provenance-tagged data, and excludes the six-day period not yet available from reanalysis.
 
-API keys are optional for Open-Meteo. Create keys at [OpenWeather](https://openweathermap.org/appid), [AQICN](https://aqicn.org/data-platform/token/), and [Groq](https://console.groq.com/keys). Hopsworks project and API-key setup are documented [here](https://docs.hopsworks.ai/4.2/user_guides/projects/api_key/create_api_key/).
+Open-Meteo needs no key. Create optional keys at [OpenWeather](https://openweathermap.org/appid) and [AQICN](https://aqicn.org/data-platform/token/), and a Groq key at [Groq](https://console.groq.com/keys). Hopsworks project and API-key setup are documented [here](https://docs.hopsworks.ai/4.2/user_guides/projects/api_key/create_api_key/).
 
-Put local credentials in `.env` (never commit that file). For GitHub Actions, add repository secrets `OPENWEATHER_API_KEY`, `AQICN_API_KEY`, `GROQ_API_KEY`, and `HOPSWORKS_API_KEY`; add repository variables `GROQ_MODEL` and `HOPSWORKS_PROJECT`. Optional drift variables are `DRIFT_DATA_THRESHOLD` and `DRIFT_MODEL_RATIO_THRESHOLD`.
+Put local credentials in `.env` (never commit that file). GitHub Actions reads API secrets from the `groq api` environment; add `GROQ_API_KEY` and `HOPSWORKS_API_KEY` there, plus optional `OPENWEATHER_API_KEY` and `AQICN_API_KEY`. Add `HOPSWORKS_PROJECT` as a variable at repository or environment scope; `GROQ_MODEL`, `HOPSWORKS_HOST` (defaults to `eu-west.cloud.hopsworks.ai`), and `HOPSWORKS_PORT` (defaults to `443`) are non-secret variables. Optional drift variables are `DRIFT_DATA_THRESHOLD` and `DRIFT_MODEL_RATIO_THRESHOLD`. The report uses deterministic prose when the Groq secret is missing, and Hopsworks failures are logged while local storage remains the fallback. The live Vercel endpoint does not expose the Groq key or make LLM calls.
+
+There is no separate SQL database: the cloud data layer is Hopsworks Feature Store feature groups, accessed with the `hopsworks` Python client; model versions go to the Hopsworks Model Registry. Historical CSVs, provider feeds, and forecast ledgers are local-only and ignored by Git. When Hopsworks is configured, reads prefer its feature groups and local CSVs are a fallback; training artifacts continue to be written locally and registered remotely when the model registry is reachable. The daily backfill can rebuild history if a runner has no local copy and Hopsworks is unavailable.
 
 ## Training and promotion
 
@@ -81,23 +86,26 @@ The LangGraph workflow in `src/agents.py` runs four ordered nodes:
 
 1. **Forecast:** writes a 24-hour forecast ledger.
 2. **Alert:** evaluates fixed hazard rules and writes audience guidance.
-3. **Weather report:** calls Groq when `GROQ_API_KEY` is configured; a deterministic report is used otherwise.
+3. **Weather report:** calls Groq when `GROQ_API_KEY` is configured for a concise headline, local forecast-window/daypart outlook and hazard advice. The prompt forbids unsupported observations or invented details; a deterministic report is used otherwise.
 4. **Drift:** compares the recent data window with its historical baseline and compares realized forecast error with validation error when enough actual/forecast pairs exist. A threshold crossing requests one training run.
 
-Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forecasts, drift events and training runs are persisted in `data/`. When Hopsworks credentials and the SDK are available, feature/log writes and promoted models are also synced to Hopsworks. Without credentials, local storage remains active.
+Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forecasts, drift events and training runs are persisted in `data/`. Hopsworks is preferred for feature reads when configured; write failures are logged and local files remain an offline fallback. Model-registration status and errors are recorded in metadata. Drift checks require fresh source-verified observations, only compare forecasts created before their target timestamps, and apply a 24-hour retraining cooldown.
 
 ## Dashboards
 
-The Streamlit app provides the model-backed view for the single configured station (Islamabad by default). The Vercel static dashboard also supports live provider forecasts for cities worldwide; those views do not have Islamabad's trained models, historical analytics, agent alerts, or drift monitoring. The Islamabad view shows per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and current agent decisions. Streamlit includes SHAP permutation explanations for supported fitted models. The “Run live inference now” control regenerates predictions, alerts, the weather report, and drift checks.
+The Streamlit app and Vercel dashboard are limited to the configured station (Islamabad by default). Both show per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and agent decisions. The static export includes a precomputed SHAP permutation explanation for the temperature model. Vercel's “Run live inference now” button calls `/api/live`, which fetches the latest provider input window and runs the fitted models and alert rules.
 
-The Vercel static site contains `public/index.html`, styles/scripts, and the exported Islamabad `public/data.json` snapshot. City search uses Open-Meteo's public geocoding, weather, and air-quality APIs from the browser. The root `vercel.json` selects `public` as the output directory. The Vercel site is `https://10pearlslive11.vercel.app`; pushes—including hourly snapshot commits—can trigger redeployments when the repository is connected. Vercel does not host the persistent Streamlit server.
+The Vercel deployment serves `public/` plus the Python serverless function in `api/live.py`; the static JSON snapshot is refreshed by GitHub Actions. Vercel does not host the persistent Streamlit server. Automated GitHub pushes can trigger a Vercel redeployment when the repository is connected.
 
 ## Automation
 
-- `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, JSON export, and generated-data commit.
+- `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, export, and generated-metadata commit. Dataset CSVs are not added to Git.
 - `.github/workflows/daily-training.yml`: daily validation/training, forecast refresh, report generation, export, and generated-data commit.
 - `.github/workflows/tests.yml`: Python compilation and unit tests on pushes to `main` and pull requests.
+- Fresh, source-verified drift creates or updates a GitHub issue from the hourly and daily workflows. The workflow token needs `issues: write`; stale or unverified drift is ignored by the notifier.
 - Drift-triggered training can also run inside the hourly agent workflow.
+
+The static export includes sanitized provider, Groq, Hopsworks persistence, and Model Registry failures with their active fallbacks. Raw exception text is omitted from the public snapshot; the System health dashboard displays the summarized failures.
 
 GitHub Actions needs repository `contents: write` permission. Vercel’s Output Directory should remain `public`.
 

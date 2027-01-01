@@ -7,4 +7,7 @@ __pycache__/
 .streamlit/
 data/forecast_ledger.json
 data/*.sqlite
+data/*.csv
+data/*.parquet
+data/*.feather
 models/registry_candidate/

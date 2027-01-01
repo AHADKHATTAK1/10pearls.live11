@@ -9,7 +9,7 @@ from src.presentation import (
     failure_table,
     training_table,
 )
-from scripts.export_static import _public_drift
+from scripts.export_static import _api_failure_snapshot, _public_drift
 
 
 class PresentationTests(unittest.TestCase):
@@ -61,12 +61,56 @@ class PresentationTests(unittest.TestCase):
 
     def test_public_drift_export_includes_scores_thresholds_and_status(self):
         drift = _public_drift({
+            "source_history_fresh": True,
             "data_drift": {"aqi": {"score": 0.9}},
             "model_drift": {"temperature": {"ratio": 1.0}},
         })
 
         self.assertEqual(drift["data_drift"], {"aqi": {"score": 0.9, "threshold": 0.5, "flagged": True}})
         self.assertEqual(drift["model_drift"], {"temperature": {"score": 1.0, "threshold": 1.25, "flagged": False}})
+
+    def test_public_drift_hides_stale_data_and_training_recommendations(self):
+        drift = _public_drift({
+            "checked_at": "2026-12-01T00:00:00Z",
+            "events_count": 3,
+            "triggered_training": True,
+            "matched_forecast_target_pairs": 12,
+            "data_drift": {"aqi": {"score": 1.2}},
+        })
+
+        self.assertTrue(drift["stale"])
+        self.assertEqual(drift["events_count"], 0)
+        self.assertFalse(drift["triggered_training"])
+        self.assertEqual(drift["matched_forecast_target_pairs"], 0)
+        self.assertEqual(drift["data_drift"], {})
+
+    def test_api_failure_snapshot_lists_fallbacks_without_raw_errors(self):
+        failures = _api_failure_snapshot(
+            {"openweather": "HTTPError: request failed with appid=secret-value"},
+            [{
+                "provider": "groq",
+                "timestamp": "2026-12-25T18:00:00Z",
+                "error": "ConnectTimeout: authorization=secret-value",
+            }],
+            [{
+                "operation": "write",
+                "name": "weather_features",
+                "timestamp": "2026-12-25T18:00:00Z",
+                "error": "Timeout: private endpoint details",
+            }],
+            {"hopsworks_error": "RuntimeError: registry credentials invalid"},
+        )
+
+        self.assertEqual(
+            [failure["service"] for failure in failures],
+            ["openweather", "groq", "hopsworks_write", "hopsworks_model_registry"],
+        )
+        self.assertEqual(failures[0]["error_type"], "HTTPError")
+        self.assertIn("Open-Meteo", failures[0]["fallback"])
+        self.assertEqual(failures[1]["error_type"], "ConnectTimeout")
+        self.assertIn("Local", failures[2]["fallback"])
+        self.assertNotIn("secret-value", str(failures))
+        self.assertNotIn("private endpoint", str(failures))
 
 
 if __name__ == "__main__":

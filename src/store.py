@@ -1,9 +1,11 @@
 from pathlib import Path
 import json
+import logging
 import pandas as pd
 from .config import DATA_DIR
 
 FORECAST_LEDGER_RETENTION_DAYS = 120
+LOGGER = logging.getLogger(__name__)
 
 
 class LocalStore:
@@ -15,22 +17,42 @@ class LocalStore:
     def _jsonl(self, name): return self.root / f"{name}.jsonl"
     def read(self, name):
         path = self._csv(name)
+        cloud = None
+        try:
+            from .hopsworks_store import is_configured, read_feature_group
+            if is_configured():
+                cloud = read_feature_group(name)
+                if cloud is not None and not cloud.empty:
+                    return cloud
+                from .hopsworks_store import last_error
+                if last_error():
+                    self._record_persistence_failure("read", name, last_error())
+        except Exception as exc:
+            self._record_persistence_failure("read", name, f"{type(exc).__name__}: {exc}")
         if path.exists():
             return pd.read_csv(path)
-        try:
-            from .hopsworks_store import read_feature_group
-            cloud = read_feature_group(name)
-            return cloud if cloud is not None else pd.DataFrame()
-        except Exception:
-            return pd.DataFrame()
+        return cloud if cloud is not None else pd.DataFrame()
+
+    def _record_persistence_failure(self, operation, name, error):
+        LOGGER.warning("Hopsworks %s failed for %s; using the local fallback: %s", operation, name, error)
+        record = {
+            "timestamp": pd.Timestamp.now(tz="UTC").isoformat(),
+            "operation": operation,
+            "name": name,
+            "error": error,
+        }
+        with self._jsonl("persistence_failures").open("a", encoding="utf-8") as file:
+            file.write(json.dumps(record) + "\n")
+
     def write(self, name, frame):
         frame.to_csv(self._csv(name), index=False)
-        if name in {"raw_observations", "weather_features", "forecast_ledger_rows"}:
+        if name in {"raw_observations", "weather_features", "provider_forecast_features", "forecast_ledger_rows"}:
             try:
-                from .hopsworks_store import sync_frame
-                sync_frame(name, frame)
-            except Exception:
-                pass
+                from .hopsworks_store import is_configured, last_error, sync_frame
+                if is_configured() and not frame.empty and not sync_frame(name, frame):
+                    self._record_persistence_failure("write", name, last_error() or "sync_frame returned false")
+            except Exception as exc:
+                self._record_persistence_failure("write", name, f"{type(exc).__name__}: {exc}")
     def append(self, name, frame):
         combined = pd.concat([self.read(name), frame], ignore_index=True)
         if name == "forecast_ledger_rows" and "timestamp" in combined:
@@ -57,6 +79,8 @@ class LocalStore:
             f.write(json.dumps(value, default=str) + "\n")
         try:
             from .hopsworks_store import sync_log
-            sync_log(name, value)
-        except Exception:
-            pass
+            from .hopsworks_store import is_configured, last_error
+            if is_configured() and not sync_log(name, value):
+                self._record_persistence_failure("write_log", name, last_error() or "sync_log returned false")
+        except Exception as exc:
+            self._record_persistence_failure("write_log", name, f"{type(exc).__name__}: {exc}")

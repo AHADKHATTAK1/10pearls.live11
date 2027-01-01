@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 import pandas as pd
+import requests
 
 from src.data_pipeline import add_features, fetch_open_meteo, source_verified_history
 
@@ -64,6 +65,46 @@ class DataPipelineProvenanceTests(unittest.TestCase):
         self.assertEqual(frame.loc[0, "rain_probability_source"], "open_meteo_historical_forecast")
         self.assertEqual(frame.loc[0, "aqi_source"], "open_meteo_air_quality_archive")
         self.assertEqual(frame.loc[1, "uv_index"], 0.0)
+
+    def test_open_meteo_air_quality_failure_is_recorded_while_weather_survives(self):
+        payloads = [
+            {
+                "hourly": {
+                    "time": ["2026-12-10T00:00"],
+                    "temperature_2m": [4.0],
+                    "precipitation": [0.0],
+                    "relative_humidity_2m": [70],
+                    "wind_speed_10m": [8],
+                    "wind_direction_10m": [180],
+                }
+            },
+            {
+                "hourly": {
+                    "time": ["2026-12-10T00:00"],
+                    "precipitation_probability": [10],
+                    "uv_index": [0.0],
+                }
+            },
+        ]
+
+        class Response:
+            def __init__(self, value):
+                self.value = value
+
+            def raise_for_status(self):
+                return None
+
+            def json(self):
+                return self.value
+
+        with patch(
+            "src.data_pipeline.requests.get",
+            side_effect=[Response(value) for value in payloads] + [requests.Timeout("AQI timeout")],
+        ):
+            frame = fetch_open_meteo("2026-12-10", "2026-12-10")
+
+        self.assertEqual(frame.loc[0, "temperature"], 4.0)
+        self.assertEqual(frame.attrs["source_errors"]["open_meteo_air_quality"], "Timeout: AQI timeout")
 
     def test_source_verified_history_excludes_future_and_unverified_values_by_metric(self):
         now = pd.Timestamp.now(tz="UTC").floor("h")

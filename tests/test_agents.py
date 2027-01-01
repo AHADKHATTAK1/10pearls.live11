@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import Mock, patch
 
@@ -5,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from src import agents
+from src.data_pipeline import METRIC_COLUMNS, TRAINING_SOURCES_BY_METRIC
 
 
 class FakeStore:
@@ -97,6 +99,44 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertIn("Afternoon:", report)
         self.assertIn("Evening and overnight:", report)
 
+    def test_groq_report_prompt_includes_local_window_and_editorial_guardrails(self):
+        class ReportStore:
+            def __init__(self):
+                self.records = {}
+
+            def read_jsonl(self, name):
+                return self.records.get(name, [])
+
+            def append_jsonl(self, name, record):
+                self.records.setdefault(name, []).append(record)
+
+        forecast = [
+            {"timestamp": "2026-12-25T00:00:00Z", "metric": "temperature", "forecast": 18.0},
+            {"timestamp": "2026-12-25T01:00:00Z", "metric": "temperature", "forecast": 19.0},
+        ]
+        response = Mock()
+        response.json.return_value = {"choices": [{"message": {"content": "Forecast headline and bulletin."}}]}
+        expected_start = pd.Timestamp(forecast[0]["timestamp"]).tz_convert(agents.SETTINGS.timezone).strftime("%Y-%m-%d %H:%M %Z")
+        store = ReportStore()
+
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test-key"}), patch.object(agents.requests, "post", return_value=response) as post:
+            result = agents._report_node({
+                "store": store,
+                "forecast": forecast,
+                "alerts": [],
+                "audience_advisories": {},
+                "force_report": True,
+            })
+
+        request = post.call_args.kwargs["json"]
+        user_payload = json.loads(request["messages"][1]["content"])
+        system_prompt = request["messages"][0]["content"].lower()
+        self.assertEqual(result["report"], "Forecast headline and bulletin.")
+        self.assertEqual(user_payload["forecast_window"]["start_local"], expected_start)
+        self.assertIn("one-line headline", system_prompt)
+        self.assertIn("do not invent current conditions", system_prompt)
+        self.assertGreaterEqual(request["max_tokens"], 500)
+
 
 class ProviderForecastProvenanceTests(unittest.TestCase):
     def test_demo_fallback_is_not_used_as_a_current_provider_input(self):
@@ -111,6 +151,96 @@ class ProviderForecastProvenanceTests(unittest.TestCase):
 
         self.assertEqual(result["source"].tolist(), ["open_meteo_forecast"])
         self.assertEqual(result["temperature"].tolist(), [10.0])
+
+    def test_recent_provider_window_requires_a_complete_consecutive_day(self):
+        now = agents._now().floor("h")
+        timestamps = pd.date_range(end=now, periods=24, freq="h")
+        provider = pd.DataFrame({
+            "timestamp": timestamps,
+            "temperature": np.arange(24, dtype=float),
+            "source": "open_meteo_forecast",
+        })
+
+        result = agents._recent_provider_window(provider, now)
+        incomplete = agents._recent_provider_window(provider.iloc[1:], now)
+
+        self.assertEqual(len(result), 24)
+        self.assertTrue(incomplete.empty)
+
+
+class ForecastTimingAndDriftTests(unittest.TestCase):
+    class Store:
+        def __init__(self, features=None, training_runs=None):
+            self.features = features if features is not None else pd.DataFrame()
+            self.training_runs = training_runs or []
+            self.saved_forecast = pd.DataFrame()
+            self.saved_events = []
+            self.saved_json = {}
+
+        def read(self, name):
+            if name == "weather_features":
+                return self.features
+            return pd.DataFrame()
+
+        def append(self, name, frame):
+            if name == "forecast_ledger_rows":
+                self.saved_forecast = frame
+
+        def read_jsonl(self, name):
+            if name == "training_runs":
+                return self.training_runs
+            return []
+
+        def append_jsonl(self, name, value):
+            if name == "drift_events":
+                self.saved_events.append(value)
+
+        def write_json(self, name, value):
+            self.saved_json[name] = value
+
+    def test_forecast_targets_are_each_input_timestamp_plus_24_hours(self):
+        timestamps = pd.date_range("2026-12-10T00:00:00Z", periods=48, freq="h")
+        features = pd.DataFrame({"timestamp": timestamps})
+        for metric in METRIC_COLUMNS:
+            features[metric] = np.arange(len(timestamps), dtype=float)
+            features[f"{metric}_source"] = sorted(TRAINING_SOURCES_BY_METRIC[metric])[0]
+        store = self.Store(features)
+
+        with patch.object(agents, "LocalStore", return_value=store), patch.object(
+            agents, "load_best", return_value=(None, {})
+        ):
+            agents._forecast_node({"features": features, "store": store})
+
+        actual = pd.to_datetime(store.saved_forecast["timestamp"], utc=True).drop_duplicates().tolist()
+        expected = (timestamps[-24:] + pd.Timedelta(hours=24)).tolist()
+        self.assertEqual(actual, expected)
+
+    def test_recent_training_suppresses_repeated_drift_retraining(self):
+        now = agents._now()
+        store = self.Store(training_runs=[{"trained_at": (now - pd.Timedelta(hours=2)).isoformat()}])
+        features = pd.DataFrame({
+            "timestamp": pd.date_range(end=now.floor("h"), periods=48, freq="h"),
+            "temperature": np.arange(48, dtype=float),
+        })
+
+        with patch.object(agents, "LocalStore", return_value=store), patch.object(
+            agents, "load_best", return_value=(None, {})
+        ), patch.object(
+            agents, "_data_drift", return_value={"temperature": {"score": 1.0}}
+        ), patch.object(agents, "_model_drift", return_value=({}, 0)):
+            result = agents._drift_node({"features": features, "store": store})
+
+        self.assertFalse(result["triggered_training"])
+        self.assertEqual(store.saved_events[0]["action"], "suppressed_training_cooldown")
+
+    def test_stale_history_is_not_classified_as_live_data_drift(self):
+        now = agents._now()
+        stale = pd.DataFrame({
+            "timestamp": pd.date_range(end=now - pd.Timedelta(days=5), periods=72, freq="h"),
+            "temperature": np.arange(72, dtype=float),
+        })
+
+        self.assertEqual(agents._data_drift(stale, {}), {})
 
 
 if __name__ == "__main__":
