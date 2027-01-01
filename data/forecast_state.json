@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T16:47:41.590255+00:00",
+  "updated_at": "2027-01-01T17:26:32.649349+00:00",
   "engine": "langgraph",
   "forecast_created_at": null,
   "alert_count": 0,
   "report": "The Islamabad forecast is unavailable because fresh hourly input data is not available.",
   "drift": {
-    "checked_at": "2027-01-01T16:46:56.452365+00:00",
+    "checked_at": "2027-01-01T17:25:26.490786+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": true,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T16:37:03.791440+00:00"
+  "previous_run_at": "2027-01-01T16:47:41.590255+00:00"
 }

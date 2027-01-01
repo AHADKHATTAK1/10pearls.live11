@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:47:51.023618+00:00",
+  "generated_at": "2027-01-01T17:26:41.303953+00:00",
   "city": "Islamabad",
   "timezone": "Asia/Karachi",
   "source": "No current forecast snapshot",
@@ -50,17 +50,6 @@
   },
   "report": "The Islamabad forecast is unavailable because fresh hourly input data is not available.",
   "history": [
-    {
-      "timestamp": "2026-12-18T17:00:00+00:00",
-      "aqi": 152.0,
-      "temperature": 8.7,
-      "precipitation_mm": 0.0,
-      "rain_probability": 0.0,
-      "humidity": 75.0,
-      "uv_index": 0.0,
-      "wind_speed": 4.4,
-      "wind_direction": 348.0
-    },
     {
       "timestamp": "2026-12-18T18:00:00+00:00",
       "aqi": 153.0,
@@ -1632,61 +1621,6 @@
   ],
   "agent_decisions": [
     {
-      "timestamp": "2026-12-31T10:41:44.973480+00:00",
-      "agent": "forecast",
-      "action": "forecast_written",
-      "details": {
-        "created_at": "2026-12-31T10:41:44.897899+00:00",
-        "rows": 192,
-        "models": {
-          "aqi": "random_forest",
-          "temperature": "ridge",
-          "precipitation_mm": "sarimax",
-          "rain_probability": "sarimax",
-          "humidity": "ridge",
-          "uv_index": "random_forest",
-          "wind_speed": "random_forest",
-          "wind_direction": "sarimax"
-        },
-        "history_rows": 2953,
-        "input_source": "latest provider current-hour inputs (inference only)"
-      }
-    },
-    {
-      "timestamp": "2026-12-31T10:41:44.981009+00:00",
-      "agent": "alert",
-      "action": "alert_set_evaluated",
-      "details": {
-        "alert_count": 3,
-        "new_alert": true,
-        "audience_counts": {
-          "general_public": 1,
-          "sensitive_groups": 1,
-          "outdoor_workers": 3
-        }
-      }
-    },
-    {
-      "timestamp": "2026-12-31T10:41:44.995778+00:00",
-      "agent": "weather_report",
-      "action": "report_written",
-      "details": {
-        "status": "deterministic_fallback",
-        "alert_count": 3
-      }
-    },
-    {
-      "timestamp": "2026-12-31T10:41:45.301339+00:00",
-      "agent": "drift",
-      "action": "drift_checked",
-      "details": {
-        "data_metrics_checked": 8,
-        "model_metrics_checked": 0,
-        "event_count": 7,
-        "triggered_training": true
-      }
-    },
-    {
       "timestamp": "2026-12-31T18:40:03.417182+00:00",
       "agent": "forecast",
       "action": "forecast_written",
@@ -2719,6 +2653,50 @@
         "triggered_training": false,
         "training_cooldown_active": true
       }
+    },
+    {
+      "timestamp": "2027-01-01T17:21:13.665019+00:00",
+      "agent": "forecast",
+      "action": "forecast_skipped",
+      "details": {
+        "reason": "A complete, recent 24-hour input window is not available.",
+        "history_rows": 24,
+        "latest_input_timestamp": "2027-01-01T17:00:00+00:00"
+      }
+    },
+    {
+      "timestamp": "2027-01-01T17:22:40.807559+00:00",
+      "agent": "alert",
+      "action": "alert_set_evaluated",
+      "details": {
+        "alert_count": 0,
+        "new_alert": false,
+        "audience_counts": {
+          "general_public": 0,
+          "sensitive_groups": 0,
+          "outdoor_workers": 0
+        }
+      }
+    },
+    {
+      "timestamp": "2027-01-01T17:24:26.474919+00:00",
+      "agent": "weather_report",
+      "action": "report_unavailable",
+      "details": {
+        "reason": "No current 24-hour forecast is available."
+      }
+    },
+    {
+      "timestamp": "2027-01-01T17:25:26.491793+00:00",
+      "agent": "drift",
+      "action": "drift_checked",
+      "details": {
+        "data_metrics_checked": 0,
+        "model_metrics_checked": 0,
+        "event_count": 0,
+        "triggered_training": false,
+        "training_cooldown_active": true
+      }
     }
   ],
   "failed_calls": [
@@ -2749,12 +2727,6 @@
       "timestamp": "2027-01-01T16:34:33.447282+00:00",
       "error_type": "ValueError",
       "fallback": "The deterministic weather report is used."
-    },
-    {
-      "service": "hopsworks_read",
-      "timestamp": "2027-01-01T16:34:23.719791+00:00",
-      "error_type": "ProjectException",
-      "fallback": "Local JSON/JSONL storage remains in use."
     },
     {
       "service": "hopsworks_read",
@@ -2989,10 +2961,16 @@
       "timestamp": "2027-01-01T16:47:50.999581+00:00",
       "error_type": "AttributeError",
       "fallback": "Local JSON/JSONL storage remains in use."
+    },
+    {
+      "service": "hopsworks_read",
+      "timestamp": "2027-01-01T17:26:41.284575+00:00",
+      "error_type": "AttributeError",
+      "fallback": "Local JSON/JSONL storage remains in use."
     }
   ],
   "drift": {
-    "checked_at": "2027-01-01T16:46:56.452365+00:00",
+    "checked_at": "2027-01-01T17:25:26.490786+00:00",
     "events_count": 0,
     "triggered_training": false,
     "matched_forecast_target_pairs": 0,
@@ -3325,125 +3303,125 @@
     "global_importance": [
       {
         "feature": "hour_sin",
-        "mean_abs_shap": 0.8345896100361406
+        "mean_abs_shap": 0.83458961003614
       },
       {
         "feature": "temperature",
-        "mean_abs_shap": 0.7478234688432481
+        "mean_abs_shap": 0.7478234688432472
       },
       {
         "feature": "temperature_change_6h",
-        "mean_abs_shap": 0.509133375863322
+        "mean_abs_shap": 0.5091333758633234
       },
       {
         "feature": "hour_cos",
-        "mean_abs_shap": 0.4356359772070347
+        "mean_abs_shap": 0.43563597720703545
       },
       {
         "feature": "temperature_lag_24h",
-        "mean_abs_shap": 0.29270262588718066
+        "mean_abs_shap": 0.2927026258871823
       },
       {
         "feature": "rain_probability_rolling_std_24h",
-        "mean_abs_shap": 0.28324495141098255
+        "mean_abs_shap": 0.2832449514109831
       },
       {
         "feature": "uv_index_rolling_24h",
-        "mean_abs_shap": 0.28317709488900994
+        "mean_abs_shap": 0.28317709488901094
       },
       {
         "feature": "temperature_rolling_6h",
-        "mean_abs_shap": 0.2661242623492529
+        "mean_abs_shap": 0.26612426234925185
       },
       {
         "feature": "humidity_rolling_6h",
-        "mean_abs_shap": 0.25502781024492677
+        "mean_abs_shap": 0.2550278102449289
       },
       {
         "feature": "wind_direction_rolling_std_24h",
-        "mean_abs_shap": 0.21638584137301145
+        "mean_abs_shap": 0.21638584137301167
       },
       {
         "feature": "temperature_rolling_std_24h",
-        "mean_abs_shap": 0.18496389573461036
+        "mean_abs_shap": 0.18496389573461006
       },
       {
         "feature": "rain_probability_rolling_6h",
-        "mean_abs_shap": 0.16033832426162076
+        "mean_abs_shap": 0.16033832426162034
       },
       {
         "feature": "aqi_lag_24h",
-        "mean_abs_shap": 0.15561209351799563
+        "mean_abs_shap": 0.15561209351799643
       },
       {
         "feature": "uv_index_rolling_std_24h",
-        "mean_abs_shap": 0.15494645318884592
+        "mean_abs_shap": 0.15494645318884512
       },
       {
         "feature": "temperature_rolling_24h",
-        "mean_abs_shap": 0.12386729562290529
+        "mean_abs_shap": 0.1238672956229069
       }
     ],
     "local_explanation": [
       {
         "feature": "hour_sin",
-        "shap_value": -1.0483144681851941
+        "shap_value": -1.0483144681851888
       },
       {
         "feature": "temperature",
-        "shap_value": -0.3478886700449655
+        "shap_value": -0.34788867004496904
       },
       {
         "feature": "rain_probability_rolling_std_24h",
-        "shap_value": 0.2675940744412184
+        "shap_value": 0.26759407444121663
       },
       {
         "feature": "hour_cos",
-        "shap_value": -0.25528563702821927
+        "shap_value": -0.25528563702822016
       },
       {
         "feature": "uv_index_rolling_24h",
-        "shap_value": 0.24830949418802373
+        "shap_value": 0.2483094941880255
       },
       {
         "feature": "wind_direction_rolling_std_24h",
-        "shap_value": -0.19662324807490972
+        "shap_value": -0.1966232480749106
       },
       {
         "feature": "temperature_lag_24h",
-        "shap_value": -0.19599093955603575
+        "shap_value": -0.19599093955603752
       },
       {
         "feature": "rain_probability_rolling_6h",
-        "shap_value": 0.17598210508589673
+        "shap_value": 0.17598210508589762
       },
       {
         "feature": "wind_speed_rolling_std_24h",
-        "shap_value": 0.16998870829889157
+        "shap_value": 0.16998870829889068
       },
       {
         "feature": "temperature_rolling_24h",
-        "shap_value": 0.15571912905136198
+        "shap_value": 0.1557191290513611
       },
       {
         "feature": "temperature_rolling_std_24h",
-        "shap_value": 0.15306997021464053
+        "shap_value": 0.15306997021463786
       },
       {
         "feature": "uv_index_rolling_std_24h",
-        "shap_value": -0.1378044825669038
+        "shap_value": -0.13780448256690203
       },
       {
         "feature": "temperature_rolling_6h",
-        "shap_value": -0.13107189832993882
+        "shap_value": -0.13107189832994415
       },
       {
         "feature": "aqi_rolling_6h",
-        "shap_value": 0.12947046167585174
+        "shap_value": 0.12947046167585086
       },
       {
         "feature": "humidity_rolling_6h",
-        "shap_value": 0.11334375131093566
+        "shap_value": 0.11334375131093477
       }
     ]
   },
