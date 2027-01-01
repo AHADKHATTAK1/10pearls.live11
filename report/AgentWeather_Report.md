@@ -13,49 +13,49 @@ AgentWeather collects and aligns historical weather and air-quality archive valu
 
 ## Latest forecast snapshot
 
-The latest snapshot available on the draft branch was generated at **2027-01-01 13:28 UTC**. It contains 24 forecast hours (192 metric predictions) from the latest 24-hour provider input window. These are model forecasts, not observed values; the snapshot is not yet deployed to the production URL.
+The latest snapshot available on the draft branch was generated at **2027-01-01 14:15 UTC**. It contains 24 forecast hours (192 metric predictions) from the latest 24-hour provider input window. These are model forecasts, not observed values; the snapshot is not yet deployed to the production URL.
 
 | Dashboard card | Forecast summary |
 |---|---:|
-| Air quality | 142.71 US AQI |
-| Temperature | 9.07 °C; range 5.92–15.83 °C |
+| Air quality | 143.18 US AQI |
+| Temperature | 8.37 °C; range 5.89–15.93 °C |
 | Precipitation | 0.0 mm; 0% rain probability |
-| Humidity | 71.36% |
+| Humidity | 72.39% |
 | UV index | 2.51 |
-| Wind | 6.43 km/h; direction 314° |
+| Wind | 6.34 km/h; direction 320° |
 
-**Weather bulletin:** Islamabad is likely to stay mostly dry over the next 24 hours. Morning temperatures are expected between 6 and 12 °C, afternoon temperatures between 13 and 16 °C, and evening/overnight temperatures between 6 and 12 °C. Rain chances remain low; air quality may reach 143 US AQI. No configured hazard thresholds were crossed.
+**Groq weather bulletin:** “Islamabad Forecast: Mild, Mostly Dry with Moderate Air Pollution.” From 20:00 PKT on 1 January to 19:00 PKT on 2 January, temperatures are forecast between 6 and 16 °C, humidity between 54% and 75%, light winds around 5.6–6.9 km/h, and UV below 3. Air quality is forecast around 130–143 US AQI, with no precipitation. The outlook advises dressing in layers, staying hydrated, and respiratory-sensitive people limiting prolonged outdoor exposure during higher pollution.
 
 **Hourly forecast (Asia/Karachi):**
 
 | Time | AQI | Temp °C | Rain mm | Humidity % | UV | Wind km/h |
 |---|---:|---:|---:|---:|---:|---:|
-| Jan 1, 19:00 | 142 | 9.1 | 0.0 | 71 | 0.0 | 6.4 |
-| Jan 1, 20:00 | 143 | 8.5 | 0.0 | 72 | 0.0 | 6.3 |
-| Jan 1, 21:00 | 143 | 7.9 | 0.0 | 73 | 0.0 | 6.2 |
-| Jan 1, 22:00 | 142 | 7.3 | 0.0 | 73 | 0.0 | 6.2 |
-| Jan 1, 23:00 | 143 | 6.9 | 0.0 | 73 | 0.0 | 5.9 |
-| Jan 2, 00:00 | 130 | 7.7 | 0.0 | 74 | 0.0 | 6.2 |
-| Jan 2, 01:00 | 132 | 6.8 | 0.0 | 75 | 0.0 | 5.7 |
-| Jan 2, 02:00 | 131 | 6.6 | 0.0 | 75 | 0.0 | 5.5 |
-| Jan 2, 03:00 | 130 | 6.3 | 0.0 | 75 | 0.0 | 5.7 |
-| Jan 2, 04:00 | 130 | 6.1 | 0.0 | 75 | 0.0 | 5.7 |
-| Jan 2, 05:00 | 137 | 6.2 | 0.0 | 74 | 0.0 | 5.7 |
-| Jan 2, 06:00 | 136 | 5.9 | 0.0 | 75 | 0.0 | 6.0 |
-| Jan 2, 07:00 | 136 | 6.0 | 0.0 | 75 | 0.0 | 6.0 |
-| Jan 2, 08:00 | 133 | 6.7 | 0.0 | 75 | 0.1 | 5.5 |
-| Jan 2, 09:00 | 135 | 8.3 | 0.0 | 73 | 0.8 | 5.9 |
-| Jan 2, 10:00 | 132 | 10.4 | 0.0 | 66 | 1.6 | 5.9 |
-| Jan 2, 11:00 | 134 | 12.2 | 0.0 | 60 | 2.4 | 6.7 |
-| Jan 2, 12:00 | 137 | 13.9 | 0.0 | 59 | 2.4 | 7.0 |
-| Jan 2, 13:00 | 138 | 15.1 | 0.0 | 55 | 2.5 | 6.7 |
-| Jan 2, 14:00 | 136 | 15.8 | 0.0 | 54 | 2.5 | 6.2 |
-| Jan 2, 15:00 | 137 | 15.5 | 0.0 | 54 | 2.0 | 6.3 |
-| Jan 2, 16:00 | 136 | 14.6 | 0.0 | 55 | 1.2 | 6.4 |
-| Jan 2, 17:00 | 136 | 13.1 | 0.0 | 65 | 0.2 | 6.1 |
-| Jan 2, 18:00 | 135 | 11.8 | 0.0 | 68 | 0.0 | 5.6 |
+| Jan 1, 20:00 | 142 | 8.4 | 0.0 | 72 | 0.0 | 6.3 |
+| Jan 1, 21:00 | 143 | 7.8 | 0.0 | 73 | 0.0 | 6.1 |
+| Jan 1, 22:00 | 143 | 7.3 | 0.0 | 73 | 0.0 | 6.1 |
+| Jan 1, 23:00 | 143 | 6.8 | 0.0 | 73 | 0.0 | 5.9 |
+| Jan 2, 00:00 | 130 | 7.6 | 0.0 | 74 | 0.0 | 6.3 |
+| Jan 2, 01:00 | 130 | 7.1 | 0.0 | 75 | 0.0 | 5.9 |
+| Jan 2, 02:00 | 131 | 6.6 | 0.0 | 75 | 0.0 | 5.8 |
+| Jan 2, 03:00 | 131 | 6.3 | 0.0 | 75 | 0.0 | 5.9 |
+| Jan 2, 04:00 | 131 | 6.1 | 0.0 | 75 | 0.0 | 5.7 |
+| Jan 2, 05:00 | 131 | 6.1 | 0.0 | 74 | 0.0 | 5.7 |
+| Jan 2, 06:00 | 131 | 5.9 | 0.0 | 75 | 0.0 | 6.0 |
+| Jan 2, 07:00 | 131 | 6.0 | 0.0 | 75 | 0.0 | 6.1 |
+| Jan 2, 08:00 | 131 | 6.6 | 0.0 | 75 | 0.1 | 5.6 |
+| Jan 2, 09:00 | 131 | 8.3 | 0.0 | 74 | 0.8 | 5.8 |
+| Jan 2, 10:00 | 132 | 10.4 | 0.0 | 66 | 1.6 | 6.0 |
+| Jan 2, 11:00 | 132 | 12.2 | 0.0 | 61 | 2.4 | 6.6 |
+| Jan 2, 12:00 | 138 | 14.0 | 0.0 | 59 | 2.5 | 6.9 |
+| Jan 2, 13:00 | 138 | 15.2 | 0.0 | 55 | 2.5 | 6.5 |
+| Jan 2, 14:00 | 136 | 15.9 | 0.0 | 54 | 2.5 | 6.1 |
+| Jan 2, 15:00 | 136 | 15.6 | 0.0 | 54 | 2.0 | 6.3 |
+| Jan 2, 16:00 | 137 | 14.7 | 0.0 | 55 | 1.2 | 6.4 |
+| Jan 2, 17:00 | 136 | 13.2 | 0.0 | 62 | 0.2 | 6.1 |
+| Jan 2, 18:00 | 135 | 11.9 | 0.0 | 67 | 0.0 | 5.7 |
+| Jan 2, 19:00 | 137 | 11.1 | 0.0 | 70 | 0.0 | 5.6 |
 
-The latest snapshot recorded zero alerts. The Groq report request failed with an HTTP error, so the deterministic bulletin above was used. AQICN also failed with a value error and Open-Meteo air-quality data remained the fallback.
+The latest snapshot recorded zero alerts. The report was generated successfully by Groq using `openai/gpt-oss-20b`; an earlier request using the retired `llama-3.1-8b-instant` model returned HTTP 404. AQICN failed with a value error, so Open-Meteo air-quality data remained the fallback.
 
 ## Data sources and preparation
 
@@ -93,7 +93,7 @@ The final local LangGraph run produced 192 forecast rows (24 hours × 8 metrics)
 - **AQI:** “Air quality unhealthy for sensitive groups” at approximately 153 US AQI (threshold 151).
 - **Humidity:** “Very high humidity” at approximately 94% (threshold 90%).
 
-Rules also cover extreme/cold temperatures, heavy rain and rain probability, low humidity, UV and strong wind. Alerts include general-public, sensitive-group and outdoor-worker guidance. The report is deterministic when Groq is not configured; the latest local report used this fallback. The log retains eight historical provider-call records and has no recorded provider failures; no new LLM call was made in the final run.
+Rules also cover extreme/cold temperatures, heavy rain and rain probability, low humidity, UV and strong wind. Alerts include general-public, sensitive-group and outdoor-worker guidance. The historical local validation used the deterministic report fallback. In the latest hourly workflow, the Groq report call succeeded with `openai/gpt-oss-20b` in about 1.1 seconds; the earlier retired-model 404 remains in the historical failure log.
 
 ## Drift and monitoring
 
@@ -121,10 +121,10 @@ Historical features and forecast ledgers belong in Hopsworks Feature Store rathe
 - **Submission readiness:** Most requested components are implemented in the repository, but the complete system is not yet active in production. Python, scikit-learn, PyTorch LSTM, SARIMAX, feature engineering/backfill, time-based validation, naive-baseline comparisons, model promotion, the four-node LangGraph workflow, alerts, reports, drift checks, local fallbacks, SHAP/EDA, Streamlit, and GitHub Actions workflows are present.
 - **External integrations:** Hopsworks Feature Store feature groups and Model Registry adapters are implemented with the `hopsworks` Python client; this is not a separate SQL database. The login endpoint defaults to `eu-west.cloud.hopsworks.ai:443` and can be overridden with `HOPSWORKS_HOST` and `HOPSWORKS_PORT`. The latest workflow had `HOPSWORKS_API_KEY` but an empty `HOPSWORKS_PROJECT`, so cloud persistence/registration were not active. OpenWeather and AQICN are optional; Open-Meteo remains the primary source. The snapshot records sanitized Groq/AQICN failure types and their fallbacks without exposing credentials.
 - **Drift notifications:** Fresh source-verified drift now creates or updates a GitHub issue from both scheduled workflows, using the workflow token and `issues: write` permission. Stale or unverified drift does not create an issue. Repository Actions policy must permit the workflow token to write issues.
-- **Public deployment:** The Vercel Preview initially failed because `functions.api/live.py.includeFiles` was an array instead of the required string glob. The configuration was corrected, and the Preview check passed for commit `a17a8b9`. Draft PR #2 is still conflicted with the advanced `main` branch, so the current production URL has not been updated or verified.
-- **Credential handling:** The replacement `GROQ_API_KEY` is provided through the GitHub Actions environment, but the latest Groq request failed with an HTTP error and the report used its deterministic fallback. Rotate any key previously shared in chat; never store credentials in this report or repository.
+- **Public deployment:** The Vercel Preview initially failed because `functions.api/live.py.includeFiles` was an array instead of the required string glob. The configuration was corrected, and the Preview check passed for the latest forecast snapshot commit `a2d53fd`. Draft PR #2 is still conflicted with the advanced `main` branch, so the current production URL has not been updated or verified.
+- **Credential handling:** The GitHub Actions environment provides `GROQ_API_KEY`; the latest request succeeded using `openai/gpt-oss-20b`. The previous HTTP 404 was caused by the retired `llama-3.1-8b-instant` model, not the credential. Rotate any key previously shared in chat; never store credentials in this report or repository.
 - **Local Streamlit:** `http://127.0.0.1:8501` (`streamlit run app.py` from the repository root). No listener was running on port 8501 at the time of this report update.
 - **Local static/Vercel preview:** `http://127.0.0.1:8502` (`python -m http.server 8502 --directory public`). No listener was running on port 8502 at the time of this report update.
 - **Vercel:** `vercel.json` selects `public/`; the `api/live.py` function uses the string glob `{public/data.json,models/**}` to bundle the dashboard snapshot and model files. The corrected Preview deployment passed. The live endpoint does not make Groq calls; the news-style snapshot report is generated by the GitHub Actions pipeline. The public URL will reflect these changes only after the PR conflict is resolved, the PR is merged, and production deployment succeeds. Public URL: `https://10pearlslive11.vercel.app`.
-- **GitHub Actions:** Hourly ingestion/agent/export and daily training workflows are included. The `groq api` environment provides `GROQ_API_KEY` and `HOPSWORKS_API_KEY`; configured variables include `GROQ_MODEL`, `HOPSWORKS_HOST`, `HOPSWORKS_PORT`, and drift thresholds. In the latest snapshot Groq failed with `HTTPError`, AQICN failed with `ValueError`, and `HOPSWORKS_PROJECT` was empty; the corresponding fallbacks were used.
+- **GitHub Actions:** Hourly ingestion/agent/export and daily training workflows are included. The `groq api` environment provides `GROQ_API_KEY` and `HOPSWORKS_API_KEY`; `GROQ_MODEL` is now `openai/gpt-oss-20b`, and host/port and drift thresholds are configured. The latest report call succeeded; the previous retired-model failure remains in the historical failure log. AQICN still failed with `ValueError`, and `HOPSWORKS_PROJECT` was empty.
 - **Hopsworks:** The adapter supports Feature Store writes/reads and Model Registry registration, but the latest workflow did not have a project name, so cloud access was not active. Local persistence/backfill remains the fallback; registry registration status and errors are recorded in model metadata.
