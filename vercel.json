@@ -6,10 +6,7 @@
   "functions": {
     "api/live.py": {
       "maxDuration": 60,
-      "includeFiles": [
-        "public/data.json",
-        "models/**"
-      ]
+      "includeFiles": "{public/data.json,models/**}"
     }
   },
   "headers": [
