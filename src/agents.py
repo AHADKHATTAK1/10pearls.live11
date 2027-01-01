@@ -84,7 +84,9 @@ def _recent_provider_window(provider: pd.DataFrame, now: pd.Timestamp) -> pd.Dat
         & current["source"].fillna("").astype(str).isin({"open_meteo_forecast", "openweather_forecast"})
     ].sort_values("timestamp").drop_duplicates("timestamp", keep="last")
     expected = pd.date_range(end=now, periods=HORIZON, freq="h", tz="UTC")
-    if not current["timestamp"].reset_index(drop=True).equals(pd.Series(expected)):
+    actual_ns = [pd.Timestamp(value).value for value in current["timestamp"]]
+    expected_ns = [timestamp.value for timestamp in expected]
+    if actual_ns != expected_ns:
         return current.iloc[0:0].copy()
     return current.reset_index(drop=True)
 
@@ -197,6 +199,7 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
             upper = prediction + float(interval.get("upper_error", 0.0)) if math.isfinite(prediction) else float("nan")
             rows.append({
                 "timestamp": timestamp.isoformat(),
+                "input_timestamp": input_timestamps.iloc[index].isoformat(),
                 "forecast_created_at": created_at,
                 "metric": metric,
                 "forecast": prediction,
@@ -216,6 +219,8 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
         "models": model_names,
         "history_rows": len(observed),
         "input_source": inference_source,
+        "input_window_start": input_timestamps.iloc[0].isoformat(),
+        "input_window_end": input_timestamps.iloc[-1].isoformat(),
     })
     return {"forecast": forecast, "engine": "langgraph"}
 
@@ -490,6 +495,9 @@ def _data_drift(frame: pd.DataFrame, metadata: dict[str, Any]) -> dict[str, dict
 
 
 def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any]) -> tuple[dict[str, dict[str, float]], int]:
+    now = _now().floor("h")
+    if not _has_fresh_history(frame, now):
+        return {}, 0
     ledger = store.read("forecast_ledger_rows")
     if ledger.empty or not {"timestamp", "metric", "forecast"}.issubset(ledger.columns):
         return {}, 0
@@ -500,9 +508,10 @@ def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any
     ledger["forecast"] = pd.to_numeric(ledger["forecast"], errors="coerce")
     if "forecast_created_at" in ledger:
         ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, format="mixed", errors="coerce")
-    now = _now().floor("h")
     ledger = ledger.dropna(subset=["timestamp", "forecast"])
-    ledger = ledger.loc[ledger["timestamp"] <= now]
+    ledger = ledger.loc[
+        ledger["timestamp"].between(now - pd.Timedelta(hours=36), now)
+    ]
     validation = metadata.get("per_metric", {})
     if not validation:
         validation = metadata.get("validation_summary", {}).get("per_metric", {})

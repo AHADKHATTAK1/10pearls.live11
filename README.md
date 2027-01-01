@@ -17,8 +17,8 @@ flowchart LR
   OAQ[Open-Meteo air quality] --> ING
   OW[Optional OpenWeather] --> ING
   AQ[Optional AQICN observation] --> ING
-  ING --> HOP[Hopsworks Feature Store when configured]
-  HOP -->|offline fallback| LOCAL[Local ignored CSV and JSONL ledger]
+  ING -->   HOP[Hopsworks Feature Store when configured]
+  HOP -->|offline fallback| LOCAL[Local ignored JSON frames and JSONL ledger]
   LOCAL --> TRAIN[Daily and drift-triggered training]
   HOP --> TRAIN
   TRAIN --> REG[Local artifact and optional Hopsworks Model Registry]
@@ -72,13 +72,13 @@ python -m unittest discover -s tests
 
 Open-Meteo needs no key. Create optional keys at [OpenWeather](https://openweathermap.org/appid) and [AQICN](https://aqicn.org/data-platform/token/), and a Groq key at [Groq](https://console.groq.com/keys). Hopsworks project and API-key setup are documented [here](https://docs.hopsworks.ai/4.2/user_guides/projects/api_key/create_api_key/).
 
-Put local credentials in `.env` (never commit that file). GitHub Actions reads API secrets from the `groq api` environment; add `GROQ_API_KEY` and `HOPSWORKS_API_KEY` there, plus optional `OPENWEATHER_API_KEY` and `AQICN_API_KEY`. Add `HOPSWORKS_PROJECT` as a variable at repository or environment scope; `GROQ_MODEL` defaults to Groq's supported `openai/gpt-oss-20b`, while `HOPSWORKS_HOST` defaults to `eu-west.cloud.hopsworks.ai` and `HOPSWORKS_PORT` to `443`. These are non-secret variables. Optional drift variables are `DRIFT_DATA_THRESHOLD` and `DRIFT_MODEL_RATIO_THRESHOLD`. The report uses deterministic prose when the Groq secret is missing, and Hopsworks failures are logged while local storage remains the fallback. The live Vercel endpoint does not expose the Groq key or make LLM calls.
+Put local credentials in `.env` (never commit that file). GitHub Actions reads API secrets from the `groq api` environment; add `GROQ_API_KEY` and `HOPSWORKS_API_KEY` there, plus optional `OPENWEATHER_API_KEY` and `AQICN_API_KEY`. Add `HOPSWORKS_PROJECT` as a variable at repository or environment scope; workflows also accept that name as an environment secret when a project name was previously entered there. The variable is preferred, while the API key must always remain a secret. `GROQ_MODEL` defaults to Groq's supported `openai/gpt-oss-20b`; `HOPSWORKS_HOST` defaults to `eu-west.cloud.hopsworks.ai` and `HOPSWORKS_PORT` to `443`. Optional drift variables are `DRIFT_DATA_THRESHOLD` and `DRIFT_MODEL_RATIO_THRESHOLD`. The report uses deterministic prose when the Groq secret is missing, and Hopsworks failures are logged while local storage remains the fallback. The live Vercel endpoint does not expose the Groq key or make LLM calls.
 
-There is no separate SQL database: the cloud data layer is Hopsworks Feature Store feature groups, accessed with the `hopsworks` Python client; model versions go to the Hopsworks Model Registry. Historical CSVs, provider feeds, and forecast ledgers are local-only and ignored by Git. When Hopsworks is configured, reads prefer its feature groups and local CSVs are a fallback; training artifacts continue to be written locally and registered remotely when the model registry is reachable. The daily backfill can rebuild history if a runner has no local copy and Hopsworks is unavailable.
+There is no separate SQL database: the cloud data layer is Hopsworks Feature Store feature groups, accessed with the `hopsworks` Python client; model versions go to the Hopsworks Model Registry. Historical features, provider feeds, and forecast ledgers use ignored local JSON frames as a fallback and are not committed to Git. Existing ignored CSV frames are migrated to JSON frames on first access. When Hopsworks is configured, reads prefer its feature groups and local JSON frames are the fallback; training artifacts continue to be written locally and registered remotely when the model registry is reachable. The daily backfill can rebuild history if a runner has no local copy and Hopsworks is unavailable.
 
 ## Training and promotion
 
-`scripts/train.py` builds 24-hour targets and performs a time-ordered 80/20 validation split. It compares Ridge, Random Forest, SARIMAX, an LSTM, and (when PyTorch is installed) a compact attention-based Transformer against a 24-hour persistence baseline. RMSE, MAE, R², normalized RMSE, training source, and empirical 90% validation-residual intervals are recorded by metric and family. A new per-metric estimator is promoted only if it beats the naive baseline and the previously promoted estimator on validation. Artifacts and metadata are written under `models/`.
+`scripts/train.py` joins each target by its exact `input_timestamp + 24 hours`, so missing hours cannot silently shift the horizon. Provider forecasts and future/unverified values are excluded from historical training. It performs a time-ordered 80/20 validation split and compares Ridge, Random Forest, SARIMAX, an LSTM, and (when PyTorch is installed) a compact attention-based Transformer against a 24-hour persistence baseline. RMSE, MAE, R², normalized RMSE, training source, and empirical 90% validation-residual intervals are recorded by metric and family. A new per-metric estimator is promoted only if it beats the naive baseline and the previously promoted estimator on validation. Artifacts and metadata are written under `models/`.
 
 ## Agent graph and logs
 
@@ -93,13 +93,13 @@ Agent decisions, calls, LLM prompts/responses/latencies, failures, alerts, forec
 
 ## Dashboards
 
-The Streamlit app and Vercel dashboard are limited to the configured station (Islamabad by default). Both show per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and agent decisions. The static export includes a precomputed SHAP permutation explanation for the temperature model. Vercel's “Run live inference now” button calls `/api/live`, which fetches the latest provider input window and runs the fitted models and alert rules.
+The Streamlit app and Vercel dashboard are limited to the configured station (Islamabad by default). Both show per-metric model selection, naive-baseline comparisons, forecast ranges, all-metric EDA, drift scores and thresholds, and agent decisions. The static export includes precomputed SHAP and LIME explanations for the temperature model. Vercel's “Run live inference now” button calls `/api/live`, which fetches the latest provider input window, runs the fitted models and alert rules, and adds those live decisions to the activity tracker.
 
 The Vercel deployment serves `public/` plus the Python serverless function in `api/live.py`; the static JSON snapshot is refreshed by GitHub Actions. Vercel does not host the persistent Streamlit server. Automated GitHub pushes can trigger a Vercel redeployment when the repository is connected.
 
 ## Automation
 
-- `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, export, and generated-metadata commit. Dataset CSVs are not added to Git.
+- `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, export, and generated-metadata commit. Local feature frames are JSON and are not added to Git.
 - `.github/workflows/daily-training.yml`: daily validation/training, forecast refresh, report generation, export, and generated-data commit.
 - `.github/workflows/tests.yml`: Python compilation and unit tests on pushes to `main` and pull requests.
 - Fresh, source-verified drift creates or updates a GitHub issue from the hourly and daily workflows. The workflow token needs `issues: write`; stale or unverified drift is ignored by the notifier.

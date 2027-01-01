@@ -14,7 +14,7 @@ import streamlit as st
 from src.agents import run_agent_graph
 from src.config import MODELS_DIR, SETTINGS
 from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS, run_ingestion_with_metadata, source_verified_history
-from src.explain import compute_shap_explanation
+from src.explain import compute_lime_explanation, compute_shap_explanation
 from src.hopsworks_store import is_configured as hopsworks_configured
 from src.models import load_best
 from src.presentation import call_table, decision_table, drift_event_table, drift_table, failure_table, feature_label, training_table
@@ -374,6 +374,7 @@ with tabs[4]:
         metric=st.selectbox("Explain forecast metric",METRIC_COLUMNS,format_func=lambda name:METRIC_LABELS.get(name,name),key="explain_metric")
         with st.spinner("Calculating feature impact..."):
             explanation,status=compute_shap_explanation(model_bundle,model_metadata,features,target_metric=metric)
+            lime_explanation,lime_status=compute_lime_explanation(model_bundle,model_metadata,features,target_metric=metric)
         if explanation:
             st.caption(explanation.get("method","Permutation impact"))
             x1,x2,x3=st.columns(3)
@@ -393,6 +394,18 @@ with tabs[4]:
             st.dataframe(local,width="stretch",hide_index=True)
         else:
             st.info(status)
+        st.markdown("#### LIME local explanation")
+        if lime_explanation:
+            st.caption(f"{lime_explanation['method']} · estimate {lime_explanation['predicted_value']:.2f}{unit}")
+            lime_local = lime_explanation["local_explanation"].copy()
+            lime_local["feature"] = lime_local["feature"].map(feature_label)
+            lime_local = lime_local.rename(columns={
+                "feature": "Weather pattern",
+                "lime_weight": "Local contribution",
+            })
+            st.dataframe(lime_local,width="stretch",hide_index=True)
+        else:
+            st.info(lime_status)
     else:
         st.info("No fitted estimator is currently available to explain. Train a model and rerun this tab.")
 

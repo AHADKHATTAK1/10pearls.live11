@@ -9,7 +9,7 @@ from src.presentation import (
     failure_table,
     training_table,
 )
-from scripts.export_static import _api_failure_snapshot, _public_drift
+from scripts.export_static import _api_failure_snapshot, _public_drift, _public_drift_events
 
 
 class PresentationTests(unittest.TestCase):
@@ -83,6 +83,19 @@ class PresentationTests(unittest.TestCase):
         self.assertFalse(drift["triggered_training"])
         self.assertEqual(drift["matched_forecast_target_pairs"], 0)
         self.assertEqual(drift["data_drift"], {})
+
+    def test_public_drift_events_hide_legacy_events_when_source_history_is_stale(self):
+        events = [{
+            "timestamp": "2026-12-01T00:00:00Z",
+            "metric": "temperature",
+            "drift_type": "data",
+            "action": "request_training",
+            "score": 0.8,
+            "threshold": 0.5,
+        }]
+
+        self.assertEqual(_public_drift_events(events, {"checked_at": "2026-12-01T00:00:00Z"}), [])
+        self.assertEqual(len(_public_drift_events(events, {"source_history_fresh": True})), 1)
 
     def test_api_failure_snapshot_lists_fallbacks_without_raw_errors(self):
         failures = _api_failure_snapshot(

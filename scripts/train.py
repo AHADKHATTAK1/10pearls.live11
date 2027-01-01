@@ -33,6 +33,20 @@ def _sequence_batch(matrix: np.ndarray, targets: np.ndarray, origins: np.ndarray
     return np.stack([matrix[index - HORIZON + 1 : index + 1] for index in origins])
 
 
+def _targets_at_horizon(
+    timestamps: pd.Series,
+    values: pd.Series,
+    horizon: int = HORIZON,
+) -> np.ndarray:
+    """Align each target to the observation exactly horizon hours later."""
+    times = pd.DatetimeIndex(pd.to_datetime(timestamps, utc=True, format="mixed", errors="coerce"))
+    indexed_values = pd.Series(
+        pd.to_numeric(values, errors="coerce").to_numpy(dtype=float),
+        index=times,
+    )
+    return indexed_values.reindex(times + pd.Timedelta(hours=horizon)).to_numpy(dtype=float)
+
+
 def _circular_errors(metric: str, truth: np.ndarray, prediction: np.ndarray) -> np.ndarray:
     difference = np.asarray(prediction, dtype=float) - np.asarray(truth, dtype=float)
     if metric == "wind_direction":
@@ -179,7 +193,7 @@ def train() -> dict[str, Any]:
             pd.to_numeric(frame[metric], errors="coerce").where(source_mask)
             .to_numpy(dtype=float)
         )
-        target_series = pd.Series(series).shift(-HORIZON).to_numpy(dtype=float)
+        target_series = _targets_at_horizon(frame["timestamp"], pd.Series(series, index=frame.index))
         valid_origins = np.flatnonzero(np.isfinite(series) & np.isfinite(target_series))
         valid_origins = valid_origins[valid_origins >= HORIZON - 1]
         if len(valid_origins) < 48:

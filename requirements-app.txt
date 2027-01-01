@@ -2,6 +2,7 @@
 streamlit>=1.38
 torch>=2.2
 shap>=0.46
+lime>=0.2.0.1
 langgraph>=0.2
 langchain-core>=0.3
 plotly>=5.24

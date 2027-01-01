@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import MODELS_DIR, ROOT, SETTINGS
 from src.data_pipeline import METRIC_COLUMNS, METRIC_LABELS, source_verified_history
-from src.explain import compute_shap_explanation
+from src.explain import compute_lime_explanation, compute_shap_explanation
 from src.models import load_best
 from src.store import LocalStore
 
@@ -120,7 +120,7 @@ def _api_failure_snapshot(
         add(
             "hopsworks_" + str(failure.get("operation", "persistence")),
             failure.get("error", "Feature Store operation failed"),
-            "Local CSV/JSONL storage remains in use.",
+            "Local JSON/JSONL storage remains in use.",
             failure.get("timestamp", ""),
         )
 
@@ -133,6 +133,18 @@ def _api_failure_snapshot(
             model_metadata.get("trained_at", ""),
         )
     return failures[-80:]
+
+
+def _public_drift_events(
+    records: list[dict[str, Any]],
+    summary: dict[str, Any],
+) -> list[dict[str, Any]]:
+    if _public_drift(summary)["stale"]:
+        return []
+    return [
+        {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action", "score", "threshold")}
+        for event in records[-50:]
+    ]
 
 
 def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFrame, str]:
@@ -150,13 +162,14 @@ def _wide_forecast(store: LocalStore, features: pd.DataFrame) -> tuple[pd.DataFr
         ledger = ledger.loc[(ledger["timestamp"] >= now) & (ledger["timestamp"] <= now + pd.Timedelta(hours=24))]
         if not ledger.empty:
             forecast = ledger.pivot_table(index="timestamp", columns="metric", values="forecast", aggfunc="last")
-            for value_column in ("lower", "upper", "model", "input_source"):
+            for value_column in ("lower", "upper", "model", "input_source", "input_timestamp"):
                 if value_column in ledger:
                     suffix = {
                         "lower": "interval_low",
                         "upper": "interval_high",
                         "model": "model",
                         "input_source": "input_source",
+                        "input_timestamp": "input_timestamp",
                     }[value_column]
                     values = ledger.pivot_table(index="timestamp", columns="metric", values=value_column, aggfunc="last")
                     values.columns = [f"{metric}_{suffix}" for metric in values.columns]
@@ -184,6 +197,19 @@ def build_snapshot() -> dict[str, object]:
             "top_feature": shap_result["top_feature"],
             "global_importance": shap_result["global_importance"].to_dict(orient="records"),
             "local_explanation": shap_result["local_explanation"].to_dict(orient="records"),
+        })
+    lime_result, lime_status = compute_lime_explanation(
+        model_bundle,
+        model_metadata,
+        features.tail(168),
+        "temperature",
+    )
+    lime_summary: dict[str, object] = {"metric": "temperature", "status": lime_status}
+    if lime_result:
+        lime_summary.update({
+            "method": lime_result["method"],
+            "predicted_value": lime_result["predicted_value"],
+            "local_explanation": lime_result["local_explanation"].to_dict(orient="records"),
         })
     forecast, forecast_source = _wide_forecast(store, features)
     input_source_columns = [column for column in forecast if column.endswith("_input_source")]
@@ -308,10 +334,7 @@ def build_snapshot() -> dict[str, object]:
             metadata,
         ),
         "drift": _public_drift(drift_summary),
-        "drift_events": [
-            {key: event.get(key) for key in ("timestamp", "time", "metric", "drift_type", "action", "score", "threshold")}
-            for event in drift_events[-50:]
-        ],
+        "drift_events": _public_drift_events(drift_events, drift_summary),
         "model_metrics": model_metrics,
         "naive_baseline": metadata.get("validation_summary", {}).get("naive_baseline", {}),
         "selected_models": {
@@ -322,6 +345,7 @@ def build_snapshot() -> dict[str, object]:
         "prediction_intervals": metadata.get("prediction_intervals", {}),
         "model_artifact_available": bool(metadata.get("artifact_path")),
         "shap_explanation": _json_safe(shap_summary),
+        "lime_explanation": _json_safe(lime_summary),
     })
 
 

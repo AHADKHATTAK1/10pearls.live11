@@ -12,25 +12,51 @@ class LocalStore:
     def __init__(self, root: Path = DATA_DIR):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
-    def _csv(self, name): return self.root / f"{name}.csv"
+        self.frame_root = self.root / "local_frames"
+    def _frame_json(self, name): return self.frame_root / f"{name}.json"
+    def _legacy_csv(self, name): return self.root / f"{name}.csv"
     def _json(self, name): return self.root / f"{name}.json"
     def _jsonl(self, name): return self.root / f"{name}.jsonl"
+
+    def _read_local_frame(self, name):
+        frame_path = self._frame_json(name)
+        legacy_path = self._legacy_csv(name)
+        if frame_path.exists():
+            frame = pd.read_json(frame_path, orient="table")
+            if legacy_path.exists():
+                legacy_path.unlink()
+            return frame
+        if legacy_path.exists():
+            frame = pd.read_csv(legacy_path)
+            self._write_local_frame(name, frame)
+            return frame
+        return pd.DataFrame()
+
+    def _write_local_frame(self, name, frame):
+        self.frame_root.mkdir(parents=True, exist_ok=True)
+        frame.to_json(self._frame_json(name), orient="table", date_format="iso")
+        legacy_path = self._legacy_csv(name)
+        if legacy_path.exists():
+            legacy_path.unlink()
+
     def read(self, name):
-        path = self._csv(name)
         cloud = None
         try:
             from .hopsworks_store import is_configured, read_feature_group
             if is_configured():
                 cloud = read_feature_group(name)
                 if cloud is not None and not cloud.empty:
+                    if self._legacy_csv(name).exists():
+                        self._read_local_frame(name)
                     return cloud
                 from .hopsworks_store import last_error
                 if last_error():
                     self._record_persistence_failure("read", name, last_error())
         except Exception as exc:
             self._record_persistence_failure("read", name, f"{type(exc).__name__}: {exc}")
-        if path.exists():
-            return pd.read_csv(path)
+        local = self._read_local_frame(name)
+        if not local.empty:
+            return local
         return cloud if cloud is not None else pd.DataFrame()
 
     def _record_persistence_failure(self, operation, name, error):
@@ -45,7 +71,7 @@ class LocalStore:
             file.write(json.dumps(record) + "\n")
 
     def write(self, name, frame):
-        frame.to_csv(self._csv(name), index=False)
+        self._write_local_frame(name, frame)
         if name in {"raw_observations", "weather_features", "provider_forecast_features", "forecast_ledger_rows"}:
             try:
                 from .hopsworks_store import is_configured, last_error, sync_frame

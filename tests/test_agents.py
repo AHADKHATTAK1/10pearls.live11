@@ -216,6 +216,8 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
         actual = pd.to_datetime(store.saved_forecast["timestamp"], utc=True).drop_duplicates().tolist()
         expected = (timestamps[-24:] + pd.Timedelta(hours=24)).tolist()
         self.assertEqual(actual, expected)
+        input_times = pd.to_datetime(store.saved_forecast["input_timestamp"], utc=True).drop_duplicates().tolist()
+        self.assertEqual(actual, (pd.DatetimeIndex(input_times) + pd.Timedelta(hours=24)).tolist())
 
     def test_recent_training_suppresses_repeated_drift_retraining(self):
         now = agents._now()
@@ -243,6 +245,30 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
         })
 
         self.assertEqual(agents._data_drift(stale, {}), {})
+
+    def test_stale_actual_history_cannot_trigger_model_drift_from_old_pairs(self):
+        now = agents._now().floor("h")
+        stale_times = pd.date_range(end=now - pd.Timedelta(days=5), periods=72, freq="h")
+        frame = pd.DataFrame({"timestamp": stale_times, "temperature": np.arange(72, dtype=float)})
+        ledger = pd.DataFrame({
+            "timestamp": stale_times[-6:],
+            "forecast_created_at": stale_times[-6:] - pd.Timedelta(hours=24),
+            "metric": "temperature",
+            "forecast": np.arange(6, dtype=float),
+        })
+
+        class LedgerStore:
+            def read(self, name):
+                return ledger if name == "forecast_ledger_rows" else pd.DataFrame()
+
+        result, pairs = agents._model_drift(
+            LedgerStore(),
+            frame,
+            {"per_metric": {"temperature": {"rmse": 1.0}}},
+        )
+
+        self.assertEqual(result, {})
+        self.assertEqual(pairs, 0)
 
 
 if __name__ == "__main__":

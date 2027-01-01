@@ -7,8 +7,12 @@ import numpy as np
 import pandas as pd
 
 
-def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any], features: pd.DataFrame, target_metric: str):
-    """Return sampled global and latest-row SHAP values for active tabular estimators."""
+def _explanation_inputs(
+    model: dict[str, Any] | None,
+    meta: dict[str, Any],
+    features: pd.DataFrame,
+    target_metric: str,
+):
     if not model:
         return None, "No promoted model bundle is available. Run scripts/train.py."
     entry = model.get("models", {}).get(target_metric, {})
@@ -30,8 +34,29 @@ def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any],
     numeric = numeric.replace([np.inf, -np.inf], np.nan)
     medians = numeric.median().fillna(0.0)
     numeric = numeric.fillna(medians)
-    background = numeric.tail(min(168, len(numeric))).reset_index(drop=True)
-    latest = numeric.iloc[[-1]].copy()
+    return {
+        "estimator": estimator,
+        "feature_cols": feature_cols,
+        "background": numeric.tail(min(168, len(numeric))).reset_index(drop=True),
+        "latest": numeric.iloc[[-1]].copy(),
+    }, "ok"
+
+
+def compute_shap_explanation(
+    model: dict[str, Any] | None,
+    meta: dict[str, Any],
+    features: pd.DataFrame,
+    target_metric: str,
+):
+    """Return sampled global and latest-row SHAP values for active tabular estimators."""
+    inputs, status = _explanation_inputs(model, meta, features, target_metric)
+    if inputs is None:
+        return None, status
+
+    estimator = inputs["estimator"]
+    feature_cols = inputs["feature_cols"]
+    background = inputs["background"]
+    latest = inputs["latest"]
     try:
         import shap
 
@@ -50,7 +75,7 @@ def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any],
         baseline_values = np.asarray(global_shap.base_values, dtype=float).reshape(-1)
         predicted = float(np.asarray(estimator.predict(latest.to_numpy(dtype=float)), dtype=float).reshape(-1)[0])
     except ImportError:
-        return None, "SHAP is not installed in this environment. Install requirements.txt to enable explanations."
+        return None, "SHAP is not installed in this environment. Install requirements-pipeline.txt to enable explanations."
     except Exception as exc:
         return None, f"SHAP explanation failed: {type(exc).__name__}: {exc}"
 
@@ -69,5 +94,57 @@ def compute_shap_explanation(model: dict[str, Any] | None, meta: dict[str, Any],
         "predicted_value": predicted,
         "top_feature": top_feature,
         "global_importance": global_df,
+        "local_explanation": local_df,
+    }, "ok"
+
+
+def compute_lime_explanation(
+    model: dict[str, Any] | None,
+    meta: dict[str, Any],
+    features: pd.DataFrame,
+    target_metric: str,
+):
+    """Return local LIME feature weights for an active tabular estimator."""
+    inputs, status = _explanation_inputs(model, meta, features, target_metric)
+    if inputs is None:
+        return None, status
+
+    estimator = inputs["estimator"]
+    feature_cols = inputs["feature_cols"]
+    background = inputs["background"]
+    latest = inputs["latest"]
+    try:
+        from lime.lime_tabular import LimeTabularExplainer
+
+        explainer = LimeTabularExplainer(
+            training_data=background.to_numpy(dtype=float),
+            feature_names=feature_cols,
+            mode="regression",
+            discretize_continuous=False,
+            random_state=42,
+        )
+        explanation = explainer.explain_instance(
+            latest.to_numpy(dtype=float).reshape(-1),
+            estimator.predict,
+            num_features=min(15, len(feature_cols)),
+            num_samples=256,
+        )
+        weights = explanation.local_exp.get(1) or next(iter(explanation.local_exp.values()), [])
+        local_df = pd.DataFrame(
+            [
+                {"feature": feature_cols[index], "lime_weight": float(weight)}
+                for index, weight in weights
+                if 0 <= index < len(feature_cols)
+            ],
+            columns=["feature", "lime_weight"],
+        ).sort_values("lime_weight", key=lambda values: values.abs(), ascending=False).reset_index(drop=True)
+        predicted = float(np.asarray(estimator.predict(latest.to_numpy(dtype=float)), dtype=float).reshape(-1)[0])
+    except ImportError:
+        return None, "LIME is not installed in this environment. Install requirements-pipeline.txt to enable explanations."
+    except Exception as exc:
+        return None, f"LIME explanation failed: {type(exc).__name__}: {exc}"
+    return {
+        "method": "LIME tabular explainer",
+        "predicted_value": predicted,
         "local_explanation": local_df,
     }, "ok"

@@ -42,12 +42,18 @@ class LiveInferenceEndpointTests(unittest.TestCase):
         payload = json.loads(request.wfile.getvalue())
         forecast = payload["forecast"]
         actual = pd.to_datetime([row["timestamp"] for row in forecast], utc=True)
+        inputs = pd.to_datetime([row["input_timestamp"] for row in forecast], utc=True)
         expected = input_times + pd.Timedelta(hours=24)
 
         self.assertEqual(len(forecast), 24)
         self.assertEqual(actual.tolist(), expected.tolist())
+        self.assertEqual(actual.tolist(), (inputs + pd.Timedelta(hours=24)).tolist())
         self.assertEqual(payload["city"], "Islamabad")
         self.assertIn("24-hour provider input", payload["forecast_input_source"])
+        self.assertEqual(
+            {record["action"] for record in payload["agent_decisions"]},
+            {"forecast_written", "alert_set_evaluated"},
+        )
 
 
 if __name__ == "__main__":

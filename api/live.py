@@ -135,6 +135,9 @@ class handler(BaseHTTPRequestHandler):
                         expanded.columns = [f"{metric}_{suffix}" for metric in expanded.columns]
                         wide = wide.join(expanded, how="left")
                 wide = wide.reset_index().sort_values("timestamp")
+                if "input_timestamp" in forecast:
+                    input_times = forecast[["timestamp", "input_timestamp"]].drop_duplicates("timestamp")
+                    wide = wide.merge(input_times, on="timestamp", how="left")
                 alerts = alert_result.get("alerts", [])
                 payload = {
                     "generated_at": _now().isoformat(),
@@ -147,6 +150,7 @@ class handler(BaseHTTPRequestHandler):
                     "metrics": _metric_snapshot(wide),
                     "alerts": alerts,
                     "audience_advisories": alert_result.get("audience_advisories", {}),
+                    "agent_decisions": store.read_jsonl("agent_decisions"),
                     "report": _deterministic_report(forecast, alerts),
                 }
                 self._respond(200, payload)
