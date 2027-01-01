@@ -102,7 +102,7 @@ The Vercel deployment serves `public/` plus the Python serverless function in `a
 ## Automation
 
 - `.github/workflows/hourly.yml`: hourly provider-feed refresh kept separate from historical archives, agent run/report, export, and generated-metadata commit. Local feature frames are JSON and are not added to Git.
-- `.github/workflows/daily-training.yml`: daily validation/training, forecast refresh, report generation, export, and generated-data commit.
+- `.github/workflows/daily-training.yml`: daily historical backfill and model promotion, followed by a fresh provider-input ingestion for inference, report generation, export, and generated-data commit.
 - `.github/workflows/tests.yml`: Python compilation and unit tests on pushes to `main` and pull requests.
 - Fresh, source-verified drift creates or updates a GitHub issue from the hourly and daily workflows. The workflow token needs `issues: write`; stale or unverified drift is ignored by the notifier.
 - Drift-triggered training can also run inside the hourly agent workflow.
