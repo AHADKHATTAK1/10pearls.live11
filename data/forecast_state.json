@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T15:45:35.964626+00:00",
+  "updated_at": "2027-01-01T15:49:43.818456+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T15:45:34.785392+00:00",
+  "forecast_created_at": "2027-01-01T15:49:42.399689+00:00",
   "alert_count": 0,
-  "report": "**Islamabad Forecast: Dry, Mild, and Moderate Air Quality for 24\u202fHours**\n\nFrom 9\u202fp.m. PKT on Jan\u202f1 to 8\u202fp.m. PKT on Jan\u202f2, Islamabad is",
+  "report": "**Headline:** Islamabad to stay dry and mild, air quality may reach moderate\u2011level AQI 143\n\n**Bulletin:**  \nOver the next 24\u202fhours (21:00\u202fPKT\u202fJan\u202f1\u202f\u2013\u202f20:00\u202fPKT\u202fJan\u202f2) Islamabad will remain dry, with temperatures ranging from about 6\u202f\u00b0C in the early morning and evening to a high of 16\u202f\u00b0C in the afternoon. Humidity will hover between 54\u202f% and 75\u202f%, wind will come from the west\u2011north\u2011west at 5.5\u20136.8\u202fkm\u202fh\u207b\u00b9, and the UV index will stay below 2.5. The forecasted air\u2011quality index could reach a moderate value of 143, but no hazard thresholds are currently exceeded and no weather alerts are issued.\n\nThe day will unfold as follows: a cool, dry morning (6\u201312\u202f\u00b0C, low rain chance), a mild afternoon (13\u201316\u202f\u00b0C, low rain chance), and a cool evening/overnight (6\u201312\u202f\u00b0C, low rain chance). With no precipitation expected, the main practical consideration is the elevated AQI; residents are advised to limit prolonged outdoor activity if they are sensitive to air\u2011quality changes. The forecast values are estimates, so actual conditions may vary.",
   "drift": {
-    "checked_at": "2027-01-01T15:45:35.962586+00:00",
+    "checked_at": "2027-01-01T15:49:43.816685+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": false,
@@ -16,5 +16,5 @@
     "model_drift": {},
     "events": []
   },
-  "previous_run_at": "2027-01-01T15:41:47.603198+00:00"
+  "previous_run_at": "2027-01-01T15:45:35.964626+00:00"
 }
