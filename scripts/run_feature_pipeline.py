@@ -36,8 +36,8 @@ else:
             snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
             raw = pd.DataFrame(snapshot.get("history", []))
             for metric in METRIC_COLUMNS:
-                sources = snapshot.get("training_sources", {}).get(metric) or sorted(TRAINING_SOURCES_BY_METRIC[metric])
-                raw[f"{metric}_source"] = sources[0]
+                metric_sources = snapshot.get("training_sources", {}).get(metric) or sorted(TRAINING_SOURCES_BY_METRIC[metric])
+                raw[f"{metric}_source"] = metric_sources[0]
             if not raw.empty:
                 raw["source"] = "verified_snapshot_fallback"
 

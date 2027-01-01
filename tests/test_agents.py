@@ -139,6 +139,30 @@ class AgentGraphFallbackTests(unittest.TestCase):
         self.assertIn("do not invent current conditions", system_prompt)
         self.assertGreaterEqual(request["max_tokens"], 500)
 
+    def test_empty_forecast_does_not_reuse_or_generate_a_news_report(self):
+        class ReportStore:
+            def __init__(self):
+                self.records = {"weather_reports": [{"report": "Stale report", "status": "llm"}]}
+
+            def read_jsonl(self, name):
+                return self.records.get(name, [])
+
+            def append_jsonl(self, name, record):
+                self.records.setdefault(name, []).append(record)
+
+        store = ReportStore()
+        with patch.object(agents, "_call_groq") as call_groq:
+            result = agents._report_node({
+                "store": store,
+                "forecast": [],
+                "alerts": [],
+                "force_report": True,
+            })
+
+        self.assertIn("unavailable", result["report"])
+        self.assertEqual(store.records["weather_reports"][-1]["status"], "unavailable")
+        call_groq.assert_not_called()
+
 
 class ProviderForecastProvenanceTests(unittest.TestCase):
     def test_demo_fallback_is_not_used_as_a_current_provider_input(self):
@@ -177,6 +201,7 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
             self.training_runs = training_runs or []
             self.saved_forecast = pd.DataFrame()
             self.saved_events = []
+            self.saved_decisions = []
             self.saved_json = {}
 
         def read(self, name):
@@ -196,12 +221,14 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
         def append_jsonl(self, name, value):
             if name == "drift_events":
                 self.saved_events.append(value)
+            elif name == "agent_decisions":
+                self.saved_decisions.append(value)
 
         def write_json(self, name, value):
             self.saved_json[name] = value
 
     def test_forecast_targets_are_each_input_timestamp_plus_24_hours(self):
-        timestamps = pd.date_range("2026-12-10T00:00:00Z", periods=48, freq="h")
+        timestamps = pd.date_range(end=agents._now().floor("h"), periods=48, freq="h")
         features = pd.DataFrame({"timestamp": timestamps})
         for metric in METRIC_COLUMNS:
             features[metric] = np.arange(len(timestamps), dtype=float)
@@ -218,6 +245,25 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
         self.assertEqual(actual, expected)
         input_times = pd.to_datetime(store.saved_forecast["input_timestamp"], utc=True).drop_duplicates().tolist()
         self.assertEqual(actual, (pd.DatetimeIndex(input_times) + pd.Timedelta(hours=24)).tolist())
+
+    def test_stale_history_is_not_used_for_a_current_forecast(self):
+        now = agents._now().floor("h")
+        timestamps = pd.date_range(end=now - pd.Timedelta(hours=5), periods=48, freq="h")
+        features = pd.DataFrame({"timestamp": timestamps})
+        for metric in METRIC_COLUMNS:
+            features[metric] = np.arange(len(timestamps), dtype=float)
+            features[f"{metric}_source"] = sorted(TRAINING_SOURCES_BY_METRIC[metric])[0]
+        store = self.Store(features)
+
+        with patch.object(agents, "LocalStore", return_value=store), patch.object(
+            agents, "load_best"
+        ) as load_best:
+            result = agents._forecast_node({"features": features, "store": store})
+
+        self.assertEqual(result["forecast"], [])
+        self.assertTrue(store.saved_forecast.empty)
+        self.assertEqual(store.saved_decisions[-1]["action"], "forecast_skipped")
+        load_best.assert_not_called()
 
     def test_recent_training_suppresses_repeated_drift_retraining(self):
         now = agents._now()
@@ -269,6 +315,32 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
 
         self.assertEqual(result, {})
         self.assertEqual(pairs, 0)
+
+    def test_recent_forecasts_are_matched_to_actuals_by_target_timestamp(self):
+        now = agents._now().floor("h")
+        target_times = pd.date_range(end=now, periods=6, freq="h")
+        actual_values = np.arange(6, dtype=float) + 10
+        frame = pd.DataFrame({"timestamp": target_times, "temperature": actual_values})
+        ledger = pd.DataFrame({
+            "timestamp": target_times,
+            "forecast_created_at": target_times - pd.Timedelta(hours=24),
+            "metric": "temperature",
+            "forecast": actual_values + 1,
+        })
+
+        class LedgerStore:
+            def read(self, name):
+                return ledger if name == "forecast_ledger_rows" else pd.DataFrame()
+
+        result, pairs = agents._model_drift(
+            LedgerStore(),
+            frame,
+            {"per_metric": {"temperature": {"rmse": 1.0}}},
+        )
+
+        self.assertEqual(pairs, 6)
+        self.assertEqual(result["temperature"]["pairs"], 6)
+        self.assertEqual(result["temperature"]["recent_rmse"], 1.0)
 
 
 if __name__ == "__main__":

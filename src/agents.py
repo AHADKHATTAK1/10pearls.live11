@@ -174,6 +174,17 @@ def _forecast_node(state: AgentState) -> dict[str, Any]:
         })
         return {"forecast": [], "engine": "langgraph"}
     input_timestamps = pd.to_datetime(input_rows["timestamp"], utc=True, format="mixed", errors="coerce")
+    expected_inputs = pd.date_range(end=input_timestamps.iloc[-1], periods=HORIZON, freq="h", tz="UTC")
+    if (
+        not pd.DatetimeIndex(input_timestamps).equals(expected_inputs)
+        or input_timestamps.iloc[-1] < now - pd.Timedelta(hours=1)
+    ):
+        _log_decision(store, "forecast", "forecast_skipped", {
+            "reason": "A complete, recent 24-hour input window is not available.",
+            "history_rows": len(input_rows),
+            "latest_input_timestamp": input_timestamps.iloc[-1].isoformat(),
+        })
+        return {"forecast": [], "engine": "langgraph"}
     target_timestamps = input_timestamps + pd.Timedelta(hours=HORIZON)
     bundle, metadata = load_best()
     model_predictions: dict[str, list[float]] = {}
@@ -411,11 +422,23 @@ def _deterministic_report(forecast: pd.DataFrame, alerts: list[dict[str, Any]]) 
 
 def _report_node(state: AgentState) -> dict[str, Any]:
     store = state.get("store") or LocalStore()
+    forecast = pd.DataFrame(state.get("forecast", []))
+    if forecast.empty:
+        report = f"The {SETTINGS.city} forecast is unavailable because fresh hourly input data is not available."
+        store.append_jsonl("weather_reports", {
+            "timestamp": _now().isoformat(),
+            "report": report,
+            "status": "unavailable",
+            "alerts": [],
+        })
+        _log_decision(store, "weather_report", "report_unavailable", {
+            "reason": "No current 24-hour forecast is available.",
+        })
+        return {"report": report}
     should_write = bool(state.get("force_report") or state.get("new_alert"))
     reports = store.read_jsonl("weather_reports")
     if not should_write and reports:
         return {"report": str(reports[-1].get("report", ""))}
-    forecast = pd.DataFrame(state.get("forecast", []))
     compact = forecast.groupby("metric", as_index=False)["forecast"].agg(["min", "max", "mean"]).reset_index().to_dict(orient="records") if not forecast.empty else []
     timestamps = pd.to_datetime(forecast.get("timestamp", pd.Series(dtype=object)), utc=True, format="mixed", errors="coerce").dropna()
     forecast_window = None
