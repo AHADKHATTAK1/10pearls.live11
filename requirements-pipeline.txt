@@ -7,6 +7,6 @@ scikit-learn>=1.5
 scipy>=1.13
 statsmodels>=0.14
 langgraph>=0.2
-hopsworks>=4.1
+hopsworks[python]>=5.2,<5.3
 shap>=0.46
 lime>=0.2.0.1
