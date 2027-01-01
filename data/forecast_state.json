@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T12:56:51.363548+00:00",
+  "updated_at": "2027-01-01T13:07:15.500013+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T12:56:50.956225+00:00",
+  "forecast_created_at": "2027-01-01T13:07:15.209880+00:00",
   "alert_count": 0,
-  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 6 to 12 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 16 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 6 to 10 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 142. No configured hazard thresholds are currently crossed.",
+  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 6 to 12 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 16 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 6 to 12 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 143. No configured hazard thresholds are currently crossed.",
   "drift": {
-    "checked_at": "2027-01-01T12:56:51.361460+00:00",
+    "checked_at": "2027-01-01T13:07:15.498366+00:00",
     "events_count": 0,
     "triggered_training": false,
     "training_cooldown_active": false,
