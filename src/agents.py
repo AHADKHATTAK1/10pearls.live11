@@ -533,8 +533,6 @@ def _data_drift(frame: pd.DataFrame, metadata: dict[str, Any]) -> dict[str, dict
 
 def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any]) -> tuple[dict[str, dict[str, float]], int]:
     now = _now().floor("h")
-    if not _has_fresh_history(frame, now):
-        return {}, 0
     ledger = store.read("forecast_ledger_rows")
     if ledger.empty or not {"timestamp", "metric", "forecast"}.issubset(ledger.columns):
         return {}, 0
@@ -546,8 +544,9 @@ def _model_drift(store: LocalStore, frame: pd.DataFrame, metadata: dict[str, Any
     if "forecast_created_at" in ledger:
         ledger["forecast_created_at"] = pd.to_datetime(ledger["forecast_created_at"], utc=True, format="mixed", errors="coerce")
     ledger = ledger.dropna(subset=["timestamp", "forecast"])
+    # Historical archive values are delayed; compare the latest available overlap, not only the last 36 hours.
     ledger = ledger.loc[
-        ledger["timestamp"].between(now - pd.Timedelta(hours=36), now)
+        ledger["timestamp"].between(now - pd.Timedelta(days=14), now)
     ]
     validation = metadata.get("per_metric", {})
     if not validation:

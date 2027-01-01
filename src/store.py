@@ -40,6 +40,11 @@ class LocalStore:
             legacy_path.unlink()
 
     def read(self, name):
+        if name == "provider_forecast_features":
+            # Use this run's freshly ingested provider window instead of an eventually consistent cloud copy.
+            local = self._read_local_frame(name)
+            if not local.empty:
+                return local
         cloud = None
         try:
             from .hopsworks_store import is_configured, read_feature_group

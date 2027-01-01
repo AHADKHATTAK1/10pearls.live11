@@ -216,7 +216,17 @@ def fetch_aqicn(timeout: float = 15) -> pd.DataFrame:
         raise ValueError(f"AQICN returned status {payload.get('status', 'unknown')}")
     data = payload["data"]
     measured = data.get("time", {}).get("s")
-    timestamp = pd.to_datetime(measured, unit="s", utc=True) if measured else _utc_now()
+    if measured:
+        epoch = pd.to_numeric(measured, errors="coerce")
+        if pd.notna(epoch):
+            timestamp = pd.to_datetime(epoch, unit="s", utc=True)
+        else:
+            timestamp = pd.Timestamp(measured)
+            if timestamp.tzinfo is None:
+                timestamp = timestamp.tz_localize(SETTINGS.timezone)
+            timestamp = timestamp.tz_convert("UTC")
+    else:
+        timestamp = _utc_now()
     return pd.DataFrame([{
         "timestamp": timestamp.floor("h"),
         "aqi": data.get("aqi"),

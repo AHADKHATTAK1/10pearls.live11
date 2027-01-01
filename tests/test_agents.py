@@ -340,7 +340,7 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
 
         self.assertEqual(agents._data_drift(stale, {}), {})
 
-    def test_stale_actual_history_cannot_trigger_model_drift_from_old_pairs(self):
+    def test_archive_delayed_actuals_match_forecasts_within_lookback(self):
         now = agents._now().floor("h")
         stale_times = pd.date_range(end=now - pd.Timedelta(days=5), periods=72, freq="h")
         frame = pd.DataFrame({"timestamp": stale_times, "temperature": np.arange(72, dtype=float)})
@@ -348,7 +348,7 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
             "timestamp": stale_times[-6:],
             "forecast_created_at": stale_times[-6:] - pd.Timedelta(hours=24),
             "metric": "temperature",
-            "forecast": np.arange(6, dtype=float),
+            "forecast": np.arange(66, 72, dtype=float),
         })
 
         class LedgerStore:
@@ -361,8 +361,9 @@ class ForecastTimingAndDriftTests(unittest.TestCase):
             {"per_metric": {"temperature": {"rmse": 1.0}}},
         )
 
-        self.assertEqual(result, {})
-        self.assertEqual(pairs, 0)
+        self.assertEqual(pairs, 6)
+        self.assertEqual(result["temperature"]["pairs"], 6)
+        self.assertEqual(result["temperature"]["recent_rmse"], 0.0)
 
     def test_recent_forecasts_are_matched_to_actuals_by_target_timestamp(self):
         now = agents._now().floor("h")

@@ -127,7 +127,7 @@
           var contentType = response.headers.get("content-type") || "unknown content type";
           throw new Error(
             "Weather service returned non-JSON (HTTP " + response.status + ", " +
-            contentType + "). Use `vercel dev` instead of a static-only preview for API features."
+            contentType + "). Run `python scripts/dev_server.py` for local API features."
           );
         }
         if (!response.ok) throw new Error(payload.error || "Request failed (" + response.status + ")");
@@ -178,7 +178,7 @@
           var contentType = response.headers.get("content-type") || "unknown content type";
           throw new Error(
             "City search returned non-JSON (HTTP " + response.status + ", " +
-            contentType + "). Use `vercel dev` for local API functions."
+            contentType + "). Run `python scripts/dev_server.py` for local API functions."
           );
         }
         if (!response.ok) throw new Error(payload.error || "Search failed (" + response.status + ")");

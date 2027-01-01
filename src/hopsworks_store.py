@@ -88,6 +88,9 @@ def read_feature_group(name: str, version: int = 1) -> pd.DataFrame | None:
         return None
     try:
         group = _project().get_feature_store().get_feature_group(name=name, version=version)
+        if group is None:
+            _LAST_ERROR = f"Feature group {name} version {version} was not found."
+            return None
         data = group.read()
         if isinstance(data, pd.DataFrame):
             _LAST_ERROR = ""
