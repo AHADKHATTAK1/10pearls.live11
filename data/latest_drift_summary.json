@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T01:04:30.377188+00:00",
+  "checked_at": "2027-01-01T08:09:41.255226+00:00",
   "events_count": 8,
   "triggered_training": true,
   "matched_forecast_target_pairs": 0,
@@ -65,7 +65,7 @@
   "model_drift": {},
   "events": [
     {
-      "timestamp": "2027-01-01T01:04:30.374352+00:00",
+      "timestamp": "2027-01-01T08:09:41.252190+00:00",
       "metric": "aqi",
       "drift_type": "data",
       "score": 0.875,
@@ -73,7 +73,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374383+00:00",
+      "timestamp": "2027-01-01T08:09:41.252220+00:00",
       "metric": "temperature",
       "drift_type": "data",
       "score": 1.2451286667067265,
@@ -81,7 +81,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374390+00:00",
+      "timestamp": "2027-01-01T08:09:41.252227+00:00",
       "metric": "precipitation_mm",
       "drift_type": "data",
       "score": 0.6620333259312482,
@@ -89,7 +89,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374395+00:00",
+      "timestamp": "2027-01-01T08:09:41.252232+00:00",
       "metric": "rain_probability",
       "drift_type": "data",
       "score": 2.546924613930806,
@@ -97,7 +97,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374400+00:00",
+      "timestamp": "2027-01-01T08:09:41.252237+00:00",
       "metric": "humidity",
       "drift_type": "data",
       "score": 1.7386026888616466,
@@ -105,7 +105,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374405+00:00",
+      "timestamp": "2027-01-01T08:09:41.252241+00:00",
       "metric": "uv_index",
       "drift_type": "data",
       "score": 0.6237484692886482,
@@ -113,7 +113,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374410+00:00",
+      "timestamp": "2027-01-01T08:09:41.252245+00:00",
       "metric": "wind_speed",
       "drift_type": "data",
       "score": 0.7603850940952993,
@@ -121,7 +121,7 @@
       "action": "request_training"
     },
     {
-      "timestamp": "2027-01-01T01:04:30.374414+00:00",
+      "timestamp": "2027-01-01T08:09:41.252250+00:00",
       "metric": "wind_direction",
       "drift_type": "data",
       "score": 1.0257033606822636,

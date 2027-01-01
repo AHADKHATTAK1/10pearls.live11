@@ -1,11 +1,11 @@
 {
-  "updated_at": "2027-01-01T01:04:30.379040+00:00",
+  "updated_at": "2027-01-01T08:09:41.268786+00:00",
   "engine": "langgraph",
-  "forecast_created_at": "2027-01-01T01:04:30.037693+00:00",
+  "forecast_created_at": "2027-01-01T08:09:40.920950+00:00",
   "alert_count": 2,
-  "report": "Islamabad is likely to stay mostly dry over the next 24 hours. Morning: temperatures from 8 to 11 \u00b0C and rain chances remain low. Afternoon: temperatures from 13 to 14 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 8 to 14 \u00b0C and rain chances remain low. Air quality may reach a US AQI of 146. UV exposure peaks near 3, so shade and sun protection are sensible around midday. Advisory: Humidity reaches 99%; take rest breaks and stay hydrated during outdoor work.; Humidity falls to 15%; drink water and consider skin/eye irritation precautions.",
+  "report": "Showers may affect Islamabad over the next 24 hours. Morning: temperatures from 8 to 11 \u00b0C and rain chances remain low. Afternoon: temperatures from 8 to 15 \u00b0C and rain chances remain low. Evening and overnight: temperatures from 11 to 14 \u00b0C and showers are possible. Air quality may reach a US AQI of 146. UV exposure peaks near 3, so shade and sun protection are sensible around midday. Advisory: Humidity reaches 99%; take rest breaks and stay hydrated during outdoor work.; Humidity falls to 1%; drink water and consider skin/eye irritation precautions.",
   "drift": {
-    "checked_at": "2027-01-01T01:04:30.377188+00:00",
+    "checked_at": "2027-01-01T08:09:41.255226+00:00",
     "events_count": 8,
     "triggered_training": true,
     "matched_forecast_target_pairs": 0,
@@ -71,7 +71,7 @@
     "model_drift": {},
     "events": [
       {
-        "timestamp": "2027-01-01T01:04:30.374352+00:00",
+        "timestamp": "2027-01-01T08:09:41.252190+00:00",
         "metric": "aqi",
         "drift_type": "data",
         "score": 0.875,
@@ -79,7 +79,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374383+00:00",
+        "timestamp": "2027-01-01T08:09:41.252220+00:00",
         "metric": "temperature",
         "drift_type": "data",
         "score": 1.2451286667067265,
@@ -87,7 +87,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374390+00:00",
+        "timestamp": "2027-01-01T08:09:41.252227+00:00",
         "metric": "precipitation_mm",
         "drift_type": "data",
         "score": 0.6620333259312482,
@@ -95,7 +95,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374395+00:00",
+        "timestamp": "2027-01-01T08:09:41.252232+00:00",
         "metric": "rain_probability",
         "drift_type": "data",
         "score": 2.546924613930806,
@@ -103,7 +103,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374400+00:00",
+        "timestamp": "2027-01-01T08:09:41.252237+00:00",
         "metric": "humidity",
         "drift_type": "data",
         "score": 1.7386026888616466,
@@ -111,7 +111,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374405+00:00",
+        "timestamp": "2027-01-01T08:09:41.252241+00:00",
         "metric": "uv_index",
         "drift_type": "data",
         "score": 0.6237484692886482,
@@ -119,7 +119,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374410+00:00",
+        "timestamp": "2027-01-01T08:09:41.252245+00:00",
         "metric": "wind_speed",
         "drift_type": "data",
         "score": 0.7603850940952993,
@@ -127,7 +127,7 @@
         "action": "request_training"
       },
       {
-        "timestamp": "2027-01-01T01:04:30.374414+00:00",
+        "timestamp": "2027-01-01T08:09:41.252250+00:00",
         "metric": "wind_direction",
         "drift_type": "data",
         "score": 1.0257033606822636,
@@ -136,5 +136,5 @@
       }
     ]
   },
-  "previous_run_at": "2027-01-01T01:03:32.603966+00:00"
+  "previous_run_at": "2027-01-01T08:09:24.451819+00:00"
 }
