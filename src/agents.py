@@ -129,6 +129,23 @@ def _inference_matrix(
     return matrix.fillna(matrix.median()).fillna(0.0)
 
 
+def _validated_predictions(
+    metric: str,
+    prediction: np.ndarray,
+    values: pd.Series,
+    family: str,
+) -> tuple[list[float], str]:
+    if metric == "humidity":
+        recent = values.tail(HORIZON).to_numpy(dtype=float)
+        if len(recent) == HORIZON:
+            margin = 20.0
+            lower, upper = max(0.0, float(recent.min()) - margin), min(100.0, float(recent.max()) + margin)
+            if np.any((prediction < lower) | (prediction > upper)):
+                LOGGER.warning("Humidity model %s left the recent input range; using the labeled 24-hour persistence fallback.", family)
+                return [_bounded(metric, float(value)) for value in recent], f"naive_24h_fallback_after_{family}"
+    return [_bounded(metric, float(item)) for item in prediction], family
+
+
 def _future_model_predictions(
     metric: str,
     observed: pd.DataFrame,
@@ -146,18 +163,18 @@ def _future_model_predictions(
                 matrix = _inference_matrix(metric, observed, feature_cols, estimator)
                 prediction = np.asarray(estimator.predict(matrix.tail(HORIZON).to_numpy(dtype=float)), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
-                    return [_bounded(metric, float(item)) for item in prediction], str(family)
+                    return _validated_predictions(metric, prediction, values, str(family))
             if family == "sarimax" and estimator is not None and allow_sarimax:
                 prediction = np.asarray(estimator.forecast(steps=HORIZON), dtype=float).reshape(-1)
                 if len(prediction) == HORIZON:
-                    return [_bounded(metric, float(item)) for item in prediction], str(family)
+                    return _validated_predictions(metric, prediction, values, str(family))
             if family in {"lstm", "attention"} and estimator is not None:
                 matrix = _inference_matrix(metric, observed, feature_cols, estimator).to_numpy(dtype=float)
                 if len(matrix) >= 2 * HORIZON - 1:
                     sequences = np.stack([matrix[i - HORIZON + 1:i + 1] for i in range(len(matrix) - HORIZON, len(matrix))])
                     prediction = np.asarray(estimator.predict_sequences(sequences), dtype=float).reshape(-1)
                     if len(prediction) == HORIZON:
-                        return [_bounded(metric, float(item)) for item in prediction], str(family)
+                        return _validated_predictions(metric, prediction, values, str(family))
         except Exception:
             LOGGER.exception("Inference failed for %s model %s; using the labeled 24-hour persistence fallback.", metric, family)
     if values.empty:
