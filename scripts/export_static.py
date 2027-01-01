@@ -313,6 +313,7 @@ def build_snapshot() -> dict[str, object]:
         "alerts": latest_alert.get("alerts", []),
         "audience_advisories": latest_alert.get("audience_advisories", {}),
         "report": report.get("report", "The weather report will appear after the first agent run."),
+        "report_status": report.get("status", "unavailable"),
         "history": history,
         "eda": {"labels": METRIC_LABELS, "stats": stats},
         "agent_calls": [

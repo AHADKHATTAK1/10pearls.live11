@@ -310,7 +310,7 @@ def _alert_node(state: AgentState) -> dict[str, Any]:
     return {"alerts": alerts, "audience_advisories": advisories, "new_alert": new_alert}
 
 
-def _call_groq(prompt: str, store: LocalStore) -> str | None:
+def _call_groq(prompt: str, store: LocalStore, timeout: float = 25) -> str | None:
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         return None
@@ -349,7 +349,7 @@ def _call_groq(prompt: str, store: LocalStore) -> str | None:
                 "temperature": 0.35,
                 "max_tokens": 1024,
             },
-            timeout=25,
+            timeout=timeout,
         )
         response.raise_for_status()
         payload = response.json()
@@ -476,7 +476,7 @@ def _report_node(state: AgentState) -> dict[str, Any]:
             "Do not imply that forecast values are current observations."
         ),
     }, ensure_ascii=False)
-    report = _call_groq(prompt, store)
+    report = _call_groq(prompt, store, timeout=float(state.get("groq_timeout", 25)))
     status = "llm" if report else "deterministic_fallback"
     report = report or _deterministic_report(forecast, state.get("alerts", []))
     record = {"timestamp": _now().isoformat(), "report": report, "status": status, "alerts": state.get("alerts", [])}

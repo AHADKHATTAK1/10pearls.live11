@@ -7,6 +7,9 @@
     "api/live.py": {
       "maxDuration": 60,
       "includeFiles": "{public/data.json,models/**}"
+    },
+    "api/cities.py": {
+      "maxDuration": 10
     }
   },
   "headers": [
