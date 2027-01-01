@@ -6,3 +6,5 @@ joblib>=1.4
 statsmodels>=0.14
 requests>=2.32
 python-dotenv>=1.0
+shap>=0.46
+lime>=0.2.0.1
