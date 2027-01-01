@@ -48,13 +48,13 @@ streamlit run app.py
 
 `requirements.txt` stays lean for the Vercel inference function; `requirements-app.txt`, `requirements-pipeline.txt`, and `requirements-train.txt` add the local UI, automation, and training dependencies respectively.
 
-Streamlit opens at `http://localhost:8501`. For a static-only visual preview (API-backed city search and live inference are not available):
+Streamlit opens at `http://localhost:8501`. For the complete local dashboard, including API-backed worldwide search and live inference:
 
 ```powershell
-python -m http.server 8502 --directory public
+python scripts/dev_server.py
 ```
 
-For the complete local dashboard, install the Vercel CLI and run `vercel dev` from the repository root. This serves the Python API functions as well as `public/`.
+The server opens at `http://127.0.0.1:8765`. `python -m http.server --directory public` is only a static visual preview; it cannot handle the API POST routes.
 
 ## Tests
 
