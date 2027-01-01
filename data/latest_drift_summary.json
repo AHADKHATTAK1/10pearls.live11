@@ -1,8 +1,8 @@
 {
-  "checked_at": "2027-01-01T15:49:43.816685+00:00",
+  "checked_at": "2027-01-01T16:09:53.266581+00:00",
   "events_count": 0,
   "triggered_training": false,
-  "training_cooldown_active": false,
+  "training_cooldown_active": true,
   "matched_forecast_target_pairs": 0,
   "matched_forecast_actual_pairs": 0,
   "source_history_fresh": false,
